@@ -16,11 +16,11 @@ name = "lyr"
 path = "src/main.rs"
 
 [dependencies]
-anyhow = { version = "1.0.104" }
-clap = { version = "4.6.7", features = ["derive"] }
+anyhow = { version = "1.0.105" }
+clap = { version = "4.6.10", features = ["derive"] }
 crcbl-shell = "=0.22.0"
 hjkl-xdg = "0.46.0"
-interprocess = "2.4.7"
+interprocess = "2.4.10"
 jiff = "1.0.3"
 lyr-config.workspace = true
 lyr-core.workspace = true

@@ -81,6 +81,9 @@ and this project adheres to
 - Built on hjkl 0.46.0 (from 0.45.0) for `hjkl-config` and `hjkl-xdg`. hjkl's
   changes are in its terminal layer, so the config and path crates behave as
   before.
+- Built on zbus 6.5.0 (from 6.2.1) and toml 1.2.3 (from 1.2.0). Some malformed
+  config files, and keys nested past toml's recursion limit, are now refused
+  with an error where toml's parser used to overflow lyr's stack.
 
 ### Fixed
 

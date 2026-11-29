@@ -23,12 +23,12 @@ crcbl-image = { version = "=0.22.0", features = ["png", "svg", "xpm", "theme", "
 futures-util = { version = "0.3.34", default-features = false, features = ["alloc"] }
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["sync"] }
-zbus = { version = "6.2.1", default-features = false, features = ["tokio", "proxy", "service"] }
+zbus = { version = "6.5.0", default-features = false, features = ["tokio", "proxy", "service"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
 tempfile = "3.27.0"
 tokio = { version = "1.54.1", features = ["rt", "macros", "sync", "time"] }
-zbus = { version = "6.2.1", default-features = false, features = ["tokio", "proxy", "service", "p2p", "object-manager"] }
+zbus = { version = "6.5.0", default-features = false, features = ["tokio", "proxy", "service", "p2p", "object-manager"] }
 
 [target."cfg(windows)".dependencies]
 crcbl-notify = "=0.22.0"
