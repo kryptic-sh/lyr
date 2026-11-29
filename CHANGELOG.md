@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-29
+
 ### Breaking
 
 - For users of the library crates: `lyr_config::Position` gains `Left` and
@@ -44,16 +46,24 @@ and this project adheres to
   wide, the label shows its compact form, or else each line too wide is cut with
   an ellipsis. The workspaces and tray stack one button a row, the whole row the
   button's to click, a name too wide cut with an ellipsis and a tray picture too
-  wide shrunk to the bar; a separator lies across the bar. The volume, battery,
-  network, Bluetooth and power-profile modules have a compact form, their icon
-  alone, wherever their format shows `{icon}` beside more. Menus open beside a
-  side bar, away from its edge: the clock panel and the Wi-Fi, Bluetooth and
-  audio menus a gap past the bar, level with their module and moved up to stay
-  on the output, and the power menu, tray menus and tooltips to its right or
-  left. A reload moves the bars between any two edges in place, closing any
-  menu, panel or tooltip open beside them. `lyr import-waybar` carries a side
+  wide shrunk to the bar; a separator lies across the bar. The volume, mic,
+  battery, network, Bluetooth and power-profile modules have a compact form: the
+  icon alone wherever the format shows `{icon}` beside more (the mic has no
+  icon), or, for a format with no `{icon}`, the glyph written before its first
+  value (the mic its microphone, a muted volume its muted speaker). Text that
+  holds a letter or digit (`BAT {capacity}%`) is not taken for a glyph, since it
+  says nothing without its value. Menus open beside a side bar, away from its
+  edge: the clock panel and the Wi-Fi, Bluetooth and audio menus a gap past the
+  bar, level with their module and moved up to stay on the output, the power
+  menu and tooltips to its right or left, and a tray item's menu level with the
+  item clicked. A reload moves the bars between any two edges in place, closing
+  any menu, panel or tooltip open beside them; until a moved bar's new size
+  arrives it is hit-tested over nothing, so a click or hover then does not land
+  on a module laid out for the old edge. `lyr import-waybar` carries a side
   bar's `position` and its `width`, and lists its `height` (in waybar, the bar's
-  length) as not carried, as it does a top or bottom bar's `width`.
+  length) as not carried, as it does a top or bottom bar's `width`. For users of
+  the library crates: `lyr_config::Format` gains `lead`, and
+  `lyr_render::surface::Surface` gains `awaits_size`.
 - On Windows, the clock panel lists Windows' own notifications under the
   calendar, polled through crcbl-notify once Windows' notification-access
   privacy setting allows it. A notification Windows cannot describe is left out,
@@ -89,10 +99,10 @@ and this project adheres to
 
 ### Changed
 
-- On a top or bottom bar, the battery, power-profile, network, Bluetooth and
-  volume modules now show their icon alone where zones meet and their whole
-  label does not fit, instead of being dropped, wherever their format shows
-  `{icon}` beside more.
+- On a top or bottom bar, the volume, mic, battery, network, Bluetooth and
+  power-profile modules, where zones meet and their whole label does not fit,
+  now show their compact form (described under the side bar, above) instead of
+  being dropped.
 - The Bluetooth menu's on/off switch is labelled "Bluetooth", not "Power", as
   the Wi-Fi menu's is labelled "Wi-Fi". While Bluetooth is off the menu shows
   only that switch and "Bluetooth is off", hiding the other switches and the
@@ -117,26 +127,11 @@ and this project adheres to
 
 ### Fixed
 
-- On a bar too narrow for a module's text, a format with no `{icon}` falls back
-  to the glyph written before its first value, as one with `{icon}` falls back
-  to the icon: the mic shows its microphone, and a muted volume its muted
-  speaker, rather than the glyph over a cut-off percentage. Text that holds a
-  letter or digit (`BAT {capacity}%`) is not taken for a glyph, since it says
-  nothing without its value. For users of the library crates:
-  `lyr_config::Format` gains `lead`, and `lyr_core::audio::mic` fills its view's
-  `compact`.
-- On a side bar, a tray item's menu opens level with the item clicked, beside
-  the bar, rather than at the top of the tray's column, which on a long tray
-  could be far from it.
 - On a short output, the clock panel opens on the month rather than the year
   when the year's calendar would leave the notification centre too little room
   for its own title and Do Not Disturb row (as on a 720-tall output under a top
   bar, where the centre was one row high). A right click still switches to the
   year.
-- A click or hover in the moment after a reload moves the bar to another edge no
-  longer lands on a module laid out for the old edge, or opens a menu placed for
-  it: until the bar's new size arrives it is hit-tested over nothing. For users
-  of the library crates: `lyr_render::surface::Surface` gains `awaits_size`.
 - `[bar] output` matches an output by its connector (`DP-2`, `HDMI-A-1`) as well
   as by the name the window system shows, which on some backends is the
   monitor's model or a made-up `wl-output-N`, so a connector name now picks the
@@ -637,7 +632,8 @@ and this project adheres to
   tables. An invalid config is an error naming the key, such as
   ``theme.border: `teal` is not a colour``.
 
-[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/kryptic-sh/lyr/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/kryptic-sh/lyr/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kryptic-sh/lyr/compare/v0.4.0...v0.5.0
