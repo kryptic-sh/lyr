@@ -10,6 +10,11 @@ and this project adheres to
 
 ### Breaking
 
+- For users of the library crates: `lyr_config::Position` gains `Left` and
+  `Right`, `lyr_config::Bar` the `width` field, and `lyr_core::draw::Bar` the
+  `orientation` field, so an exhaustive match on `Position` needs the new arms.
+  The `View` of `lyr_core::audio`, `battery`, `bluetooth`, `network` and
+  `power_profile` gains the `compact` field.
 - The clock and calendar are built on jiff instead of chrono, which is
   unmaintained (RUSTSEC-2026-0543). `clock.format` keeps its strftime codes,
   with `%c`, `%x`, `%X` and `%r` printed as before, but a few change: `%+` and
@@ -28,6 +33,27 @@ and this project adheres to
 
 ### Added
 
+- A bar on the left or right edge: `[bar] position = "left"` or `"right"` runs
+  the bar down that side of each output, reserving its width (an AppBar on
+  Windows, an exclusive zone on Wayland). The new `[bar] width` sets a side
+  bar's width, as `height` sets a top or bottom bar's, and defaults to 140, wide
+  enough for the default clock's date and time on a line each. Zones run top to
+  bottom with the centre centred; each module is one line of text tall, its text
+  level and centred. A label too wide for one line wraps at its spaces, each
+  line centred and the box a line taller for each; where a word is still too
+  wide, the label shows its compact form, or else each line too wide is cut with
+  an ellipsis. The workspaces and tray stack one button a row, the whole row the
+  button's to click, a name too wide cut with an ellipsis and a tray picture too
+  wide shrunk to the bar; a separator lies across the bar. The volume, battery,
+  network, Bluetooth and power-profile modules have a compact form, their icon
+  alone, wherever their format shows `{icon}` beside more. Menus open beside a
+  side bar, away from its edge: the clock panel and the Wi-Fi, Bluetooth and
+  audio menus a gap past the bar, level with their module and moved up to stay
+  on the output, and the power menu, tray menus and tooltips to its right or
+  left. A reload moves the bars between any two edges in place, closing any
+  menu, panel or tooltip open beside them. `lyr import-waybar` carries a side
+  bar's `position` and its `width`, and lists its `height` (in waybar, the bar's
+  length) as not carried, as it does a top or bottom bar's `width`.
 - On Windows, the clock panel lists Windows' own notifications under the
   calendar, polled through crcbl-notify once Windows' notification-access
   privacy setting allows it. A notification Windows cannot describe is left out,
@@ -63,13 +89,17 @@ and this project adheres to
 
 ### Changed
 
+- On a top or bottom bar, the battery, power-profile, network, Bluetooth and
+  volume modules now show their icon alone where zones meet and their whole
+  label does not fit, instead of being dropped, wherever their format shows
+  `{icon}` beside more.
 - The Bluetooth menu's on/off switch is labelled "Bluetooth", not "Power", as
   the Wi-Fi menu's is labelled "Wi-Fi". While Bluetooth is off the menu shows
   only that switch and "Bluetooth is off", hiding the other switches and the
   devices, as the Wi-Fi menu does.
 - A time zone change shows on the clock at the next tick on every platform, and
   at once on Linux when timedate1 reports it, rather than after a second.
-- Built on crcbl 0.22.0 (from 0.17.2). On Wayland, a menu or panel that changes
+- Built on crcbl 0.22.0 (from 0.17.1). On Wayland, a menu or panel that changes
   size shows its next frame at the new size, where Hyprland used to stretch the
   old frame into it for a moment (a shrinking menu's rows squeezed). The bar's
   system fonts are now memory-mapped instead of copied onto the heap wherever
@@ -78,9 +108,9 @@ and this project adheres to
   shown turned upright, as an image viewer shows it, rather than as stored. For
   users of the library crates: `lyr_shell::bars::Bars` takes a
   `crcbl_shell::Shell`, so callers move to crcbl-shell 0.22 with it.
-- Built on hjkl 0.46.0 (from 0.45.0) for `hjkl-config` and `hjkl-xdg`. hjkl's
-  changes are in its terminal layer, so the config and path crates behave as
-  before.
+- Built on hjkl 0.46.0 (from 0.44.0) for `hjkl-config` and `hjkl-xdg`. hjkl's
+  changes are in its editor and terminal layer, so the config and path crates
+  behave as before.
 - Built on zbus 6.5.0 (from 6.2.1) and toml 1.2.3 (from 1.2.0). Some malformed
   config files, and keys nested past toml's recursion limit, are now refused
   with an error where toml's parser used to overflow lyr's stack.
@@ -118,50 +148,6 @@ and this project adheres to
 - On Linux, answering a pairing question in the Bluetooth menu (a confirmation
   or a PIN) reaches BlueZ at once. Before, the answer waited behind the pairing
   that asked it, so BlueZ gave up and the pairing failed though it was answered.
-
-## [0.7.0] - 2026-11-05
-
-### Breaking
-
-- For users of the library crates: `lyr_config::Position` gains `Left` and
-  `Right`, `lyr_config::Bar` the `width` field, and `lyr_core::draw::Bar` the
-  `orientation` field, so an exhaustive match on `Position` needs the new arms.
-  The `View` of `lyr_core::audio`, `battery`, `bluetooth`, `network` and
-  `power_profile` gains the `compact` field.
-
-### Added
-
-- A bar on the left or right edge: `[bar] position = "left"` or `"right"` runs
-  the bar down that side of each output, reserving its width (an AppBar on
-  Windows, an exclusive zone on Wayland). The new `[bar] width` sets a side
-  bar's width, as `height` sets a top or bottom bar's, and defaults to 140, wide
-  enough for the default clock's date and time on a line each. Zones run top to
-  bottom with the centre centred; each module is one line of text tall, its text
-  level and centred. A label too wide for one line wraps at its spaces, each
-  line centred and the box a line taller for each; where a word is still too
-  wide, the label shows its compact form, or else each line too wide is cut with
-  an ellipsis. The workspaces and tray stack one button a row, the whole row the
-  button's to click, a name too wide cut with an ellipsis and a tray picture too
-  wide shrunk to the bar; a separator lies across the bar. The volume, battery,
-  network, Bluetooth and power-profile modules have a compact form, their icon
-  alone, wherever their format shows `{icon}` beside more. Menus open beside a
-  side bar, away from its edge: the clock panel and the Wi-Fi, Bluetooth and
-  audio menus a gap past the bar, level with their module and moved up to stay
-  on the output, and the power menu, tray menus and tooltips to its right or
-  left. A reload moves the bars between any two edges in place, closing any
-  menu, panel or tooltip open beside them. `lyr import-waybar` carries a side
-  bar's `position` and its `width`, and lists its `height` (in waybar, the bar's
-  length) as not carried, as it does a top or bottom bar's `width`.
-
-### Changed
-
-- On a top or bottom bar, the battery, power-profile, network, Bluetooth and
-  volume modules now show their icon alone where zones meet and their whole
-  label does not fit, instead of being dropped, wherever their format shows
-  `{icon}` beside more.
-- Built on crcbl 0.17.2 (from 0.17.1) and hjkl 0.45.0 (from 0.44.0) for
-  `hjkl-config` and `hjkl-xdg`. hjkl's changes are all in its editor, so the
-  config and path crates behave as before.
 
 ## [0.6.0] - 2026-11-04
 
@@ -651,8 +637,7 @@ and this project adheres to
   tables. An invalid config is an error naming the key, such as
   ``theme.border: `teal` is not a colour``.
 
-[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...HEAD
-[0.7.0]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...v0.7.0
+[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...HEAD
 [0.6.0]: https://github.com/kryptic-sh/lyr/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/kryptic-sh/lyr/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kryptic-sh/lyr/compare/v0.4.0...v0.5.0

@@ -3,6 +3,22 @@
 Work raised and not finished, decisions still open, and gaps in what has been
 verified. Delete an entry when it ships; `git log` keeps the history.
 
+## The next release
+
+- **0.7.0 was bumped but never tagged: the next cut ships it as bumped.**
+  (2026-11-05; decided 2026-11-29.) `chore: bump version` (b5b83f3) set the
+  workspace to 0.7.0, but no `v0.7.0` tag, GitHub release or crates.io version
+  exists; the last release is 0.6.0. The owner chose to release 0.7.0 next from
+  main rather than tag the old commit or skip to 0.8.0, so the changelog's 0.7.0
+  entries were folded into `[Unreleased]`, compared against `v0.6.0`. Side bars
+  were never released (every tag through v0.6.0 has only `Top` and `Bottom`), so
+  the cut's changelog audit folds the side-bar entries under `### Fixed` (a tray
+  menu's placement, a click after a reload to another edge) into the side-bar
+  entry under `### Added`. The cut keeps the version as it is (no bump), moves
+  `[Unreleased]` under `## [0.7.0] - <date>`, adds the `[0.7.0]` link, tags that
+  commit `v0.7.0` once main's CI is green, and checks every publish target: the
+  GitHub release, crates.io (all seven crates), AUR, Homebrew and Scoop.
+
 ## Deferred: questions for the owner
 
 Each item below waits on a decision that is the owner's to make, and is deferred
@@ -504,19 +520,6 @@ implementation follows meanwhile.
   lyr take over once that daemon goes, though not while it stays up.
 
 ## Dependency updates that cannot land alone
-
-- **0.7.0 is bumped but not tagged: tag it, or skip to the next cut?**
-  (2026-11-05, re-checked 2026-11-17.) **Q:** The commit 0.7.0 describes is
-  `build(deps): update crcbl to 0.17.2 and hjkl to 0.45` (be22b4a); its CI run
-  had only its two macOS jobs unassigned ("not acquired by Runner", GitHub's
-  capacity), every other job green. It no longer builds on stable as CI runs it:
-  Rust 1.100 (2026-11-09) fails it on clippy's `map_unwrap_or` and cargo's
-  `redundant_homepage`, fixed on main by `fix: build clean on Rust 1.100`. Main
-  has since moved to crcbl 0.22.0 and hjkl 0.46.0, under `[Unreleased]`. Either
-  tag be22b4a `v0.7.0` without a green run on today's toolchain, or fold those
-  entries into 0.7.0 (or cut 0.7.1 from main) so the tag gets a green run. Then
-  check every publish target: the GitHub release, crates.io (all seven crates),
-  AUR, Homebrew and Scoop.
 
 - **`windows` 0.62 stays in the tree through crcbl's Windows crates.** lyr's own
   Windows code is on windows-rs 0.100's crates (`windows-core`,
