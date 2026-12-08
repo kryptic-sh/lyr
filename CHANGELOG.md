@@ -14,6 +14,12 @@ and this project adheres to
   ends its session — including while all bars are hidden with `lyr toggle` — and
   removes its control socket (`lyr.sock`) on shutdown, so logging back in starts
   a new lyr instead of failing as already running.
+- `lyr-wm`'s Hyprland backend now handles Hyprland 0.57's string-addressed named
+  workspaces in both JSON snapshots (`j/workspaces`, `j/activeworkspace`,
+  `j/clients`, where `id` is omitted in favour of `address` and `type`) and
+  `.socket2.sock` workspace events (`workspacev2`, `createworkspacev2`,
+  `destroyworkspacev2`, `renameworkspace`, `focusedmonv2`, `moveworkspacev2`,
+  `movewindowv2`), while keeping compatibility with Hyprland 0.56 and earlier.
 
 ## [0.7.0] - 2026-11-29
 
