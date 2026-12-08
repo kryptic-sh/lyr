@@ -513,6 +513,76 @@ jobs:
           wait_pid_exit "$sway_pid" "sway"
           sway_pid=""
 
+  # lyr_wm::hyprland and lyr itself against a real Hyprland: no GPU on the
+  # runner and no current Lua-capable Hyprland in Ubuntu, so vkms provides a
+  # virtual display and an Arch container pinned to an Arch Linux Archive
+  # snapshot runs Hyprland on Mesa's software renderer while lyr draws on
+  # lavapipe.
+  hyprland-e2e:
+    name: hyprland e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          toolchain: stable
+          cache: false
+      - run: rustup update --no-self-update stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: hyprland-e2e
+      # The runner's kernel builds vkms as a module, in the `-extra` package
+      # on some images.
+      - name: Load vkms
+        timeout-minutes: 5
+        run: |
+          sudo modprobe vkms || {
+            sudo apt-get update -q
+            sudo apt-get install -yq "linux-modules-extra-$(uname -r)"
+            sudo modprobe vkms
+          }
+          ls -l /dev/dri
+      # The Arch packages, kept between runs: the Archive is the only source
+      # for a dated snapshot and it is slow, so each date is fetched once.
+      # Keyed on the harness holding the date, and saved even on failure.
+      - name: Restore the Arch packages
+        id: pacman-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/pacman-pkg
+          key:
+            hyprland-pacman-${{ hashFiles('.github/scripts/hyprland-ci.sh') }}
+      - name: Run the suite under Hyprland
+        id: run-suite
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacman-pkg"
+          rm -f "$RUNNER_TEMP/pacman-pkg/.pacman-ok"
+          status=0
+          docker run --rm --privileged \
+            -v /dev/dri:/dev/dri \
+            -v "$RUNNER_TEMP/pacman-pkg:/var/cache/pacman/pkg" \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            -v "$HOME/.cargo:$HOME/.cargo" \
+            -v "$HOME/.rustup:$HOME/.rustup" \
+            -w "$GITHUB_WORKSPACE" \
+            -e CI_USER_UID="$(id -u)" -e CI_USER_HOME="$HOME" -e RUSTFLAGS \
+            archlinux:latest .github/scripts/hyprland-ci.sh || status=$?
+          if [ -f "$RUNNER_TEMP/pacman-pkg/.pacman-ok" ]; then
+            rm -f "$RUNNER_TEMP/pacman-pkg/.pacman-ok"
+            echo "pacman-ok=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$status"
+      - name: Save the Arch packages
+        if: >-
+          always() && steps.pacman-cache.outputs.cache-hit != 'true' &&
+          steps.pacman-cache.outputs.cache-primary-key != '' &&
+          steps.run-suite.outputs.pacman-ok == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/pacman-pkg
+          key: ${{ steps.pacman-cache.outputs.cache-primary-key }}
+
   build:
     name: Build ${{ matrix.target }}
     needs: [test]
@@ -713,6 +783,7 @@ jobs:
         nerd-font,
         render,
         sway-e2e,
+        hyprland-e2e,
       ]
     # A tag's push, or a re-run dispatched on the tag: never a branch.
     if: >-
@@ -1050,6 +1121,7 @@ jobs:
         nerd-font,
         render,
         sway-e2e,
+        hyprland-e2e,
         build,
         smoke-cross,
         package,
