@@ -314,9 +314,36 @@ expect_bar() {
     local deadline=$(( $(date +%s) + 30 ))
     until [ "$(reserved 2>/dev/null || true)" = "$want_reserved" ] \
         && { [ -z "$at" ] || [ "$(pixel "$px" "$py" 2>/dev/null || true)" = "$want_colour" ]; }; do
-        if ! is_alive "$hypr_pid" \
-            || { [ -n "$lyr_pid" ] && ! is_alive "$lyr_pid"; } \
-            || [ "$(date +%s)" -ge "$deadline" ]; then
+        local hypr_dead=0 lyr_dead=0 timed_out=0
+        if [ -z "$hypr_pid" ] || ! is_alive "$hypr_pid"; then
+            hypr_dead=1
+        fi
+        if [ -n "$lyr_pid" ] && ! is_alive "$lyr_pid"; then
+            lyr_dead=1
+        fi
+        if [ "$(date +%s)" -ge "$deadline" ]; then
+            timed_out=1
+        fi
+        if [ "$hypr_dead" -ne 0 ] || [ "$lyr_dead" -ne 0 ] || [ "$timed_out" -ne 0 ]; then
+            if [ "$hypr_dead" -ne 0 ]; then
+                if [ -n "$hypr_pid" ]; then
+                    local hypr_rc=0
+                    wait "$hypr_pid" || hypr_rc=$?
+                    echo "[$session] $label: Hyprland exited with status $hypr_rc" >&2
+                    hypr_pid=""
+                else
+                    echo "[$session] $label: Hyprland is not running" >&2
+                fi
+            fi
+            if [ "$lyr_dead" -ne 0 ]; then
+                local rc=0
+                wait "$lyr_pid" || rc=$?
+                echo "[$session] $label: lyr exited with status $rc" >&2
+                lyr_pid=""
+            fi
+            if [ "$hypr_dead" -eq 0 ] && [ "$lyr_dead" -eq 0 ] && [ "$timed_out" -ne 0 ]; then
+                echo "[$session] $label: timed out after 30s" >&2
+            fi
             echo "[$session] $label: expected reserved '$want_reserved' and colour '$want_colour' at '$at', got reserved '$(reserved 2>/dev/null || echo unavailable)'" >&2
             if [ -n "$at" ]; then
                 echo "[$session] $label: pixel at ($px,$py) is '$(pixel "$px" "$py" 2>/dev/null || echo unavailable)'" >&2
@@ -329,9 +356,14 @@ expect_bar() {
     echo "[$session] $label: $want_reserved"
 }
 
+# Disable Mesa's implicit device-select layer (which probes Wayland/DRM even
+# when VK_DRIVER_FILES pins lavapipe) and enable loader warnings + backtraces.
 start_lyr() {
     local cfg="$1"
-    dbus-run-session -- "$lyr" -c "$cfg" >"$work/lyr-${session}.log" 2>&1 &
+    NODEVICE_SELECT=1 \
+        VK_LOADER_DEBUG=error,warn \
+        RUST_BACKTRACE=1 \
+        dbus-run-session -- "$lyr" -c "$cfg" >"$work/lyr-${session}.log" 2>&1 &
     lyr_pid=$!
 }
 
