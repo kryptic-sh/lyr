@@ -84,6 +84,9 @@ pub enum Update {
     /// menu's object path, and the menu read again.
     #[cfg(target_os = "linux")]
     TrayMenuLaidOut(String, String, lyr_core::tray::menu::Entry),
+    /// The compositor closed its IPC stream or the Wayland display socket.
+    #[cfg(target_os = "linux")]
+    CompositorExited,
 }
 
 /// What the bar asks of a tray item, by its bus name and object path.
@@ -548,11 +551,13 @@ impl Commands {
 /// Starts every source this platform has. A source that cannot start, or
 /// stops, logs why and its module stays out of the bar. With
 /// `replace_notifications`, lyr takes the notification daemon's name from
-/// whoever has it.
+/// whoever has it. With `watch_wayland`, Linux also watches the Wayland
+/// display socket for EOF so lyr exits when the compositor ends its session.
 #[cfg_attr(not(target_os = "linux"), allow(unused_variables))]
 pub fn start(
     waker: Option<ShellWaker>,
     replace_notifications: bool,
+    watch_wayland: bool,
 ) -> std::io::Result<(mpsc::Receiver<Update>, Commands)> {
     let (sender, receiver) = mpsc::channel();
     #[cfg(target_os = "linux")]
@@ -584,6 +589,7 @@ pub fn start(
                 tray: tray_requests,
             },
             replace_notifications,
+            watch_wayland,
             waker,
         )?;
         Ok((
@@ -1789,6 +1795,9 @@ mod windows {
 
 #[cfg(target_os = "linux")]
 mod linux {
+    use std::ffi::OsString;
+    use std::io;
+    use std::path::{Path, PathBuf};
     use std::sync::mpsc;
 
     use crcbl_shell::ShellWaker;
@@ -1846,6 +1855,7 @@ mod linux {
         sender: mpsc::Sender<Update>,
         requests: Requests,
         replace_notifications: bool,
+        watch_wayland: bool,
         waker: Option<ShellWaker>,
     ) -> std::io::Result<()> {
         let Requests {
@@ -1873,6 +1883,13 @@ mod linux {
                     if let Some(theme) = lyr_sources::learn_icon_theme().await {
                         tracing::info!("icons: GNOME's icon theme, {theme}");
                     }
+                    let wayland_sender = sender.clone();
+                    let wayland_waker = waker.clone();
+                    let wayland_watch = async move {
+                        if watch_wayland {
+                            wayland(wayland_sender, wayland_waker).await;
+                        }
+                    };
                     tokio::join!(
                         battery(sender.clone(), waker.clone()),
                         network(sender.clone(), wifi, wifi_menu, waker.clone()),
@@ -1888,6 +1905,7 @@ mod linux {
                             waker.clone(),
                         ),
                         tray(sender.clone(), tray_requests, waker.clone()),
+                        wayland_watch,
                         workspaces(sender, focus, waker),
                         power_menu(power),
                         notices(notice_requests),
@@ -2494,7 +2512,14 @@ mod linux {
             loop {
                 tokio::select! {
                     state = changes.next() => {
-                        let Some(state) = state? else { break };
+                        let Some(state) = state? else {
+                            tracing::info!(
+                                "workspaces: {} closed its connection; exiting",
+                                compositor.name()
+                            );
+                            deliver(&sender, waker.as_ref(), Update::CompositorExited);
+                            break;
+                        };
                         if !deliver(&sender, waker.as_ref(), Update::Workspaces(state)) {
                             break;
                         }
@@ -2525,6 +2550,94 @@ mod linux {
         };
         if let Err(error) = run.await {
             tracing::warn!("workspaces: {error}");
+        }
+    }
+
+    /// Resolves the Wayland display socket path following `libwayland-client`:
+    /// returns `None` when `WAYLAND_SOCKET` names an inherited descriptor,
+    /// otherwise joins `WAYLAND_DISPLAY` (defaulting to `wayland-0`) with
+    /// `XDG_RUNTIME_DIR` unless `WAYLAND_DISPLAY` is already absolute.
+    fn wayland_socket_path(var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+        if var("WAYLAND_SOCKET").is_some_and(|socket| !socket.is_empty()) {
+            return None;
+        }
+        let display = var("WAYLAND_DISPLAY")
+            .filter(|display| !display.is_empty())
+            .unwrap_or_else(|| OsString::from("wayland-0"));
+        let display_path = PathBuf::from(&display);
+        if display_path.is_absolute() {
+            return Some(display_path);
+        }
+        let runtime = var("XDG_RUNTIME_DIR").filter(|dir| !dir.is_empty())?;
+        Some(Path::new(&runtime).join(display_path))
+    }
+
+    /// Watches the Wayland display socket for EOF or disconnect so lyr still
+    /// exits cleanly when the compositor ends its session with no windows open
+    /// (for example while bars are hidden with `lyr toggle`).
+    async fn wayland(sender: mpsc::Sender<Update>, waker: Option<ShellWaker>) {
+        let Some(path) = wayland_socket_path(|name| std::env::var_os(name)) else {
+            return;
+        };
+        watch_wayland_path(path, sender, waker).await;
+    }
+
+    async fn watch_wayland_path(
+        path: PathBuf,
+        sender: mpsc::Sender<Update>,
+        waker: Option<ShellWaker>,
+    ) {
+        let stream = match tokio::net::UnixStream::connect(&path).await {
+            Ok(stream) => stream,
+            Err(error) => {
+                tracing::debug!(
+                    "wayland: cannot watch display socket {}: {error}",
+                    path.display()
+                );
+                return;
+            }
+        };
+        let mut buf = [0_u8; 64];
+        loop {
+            if let Err(error) = stream.readable().await {
+                tracing::debug!(
+                    "wayland: display socket {} poll failed: {error}",
+                    path.display()
+                );
+                return;
+            }
+            match stream.try_read(&mut buf) {
+                Ok(0) => {
+                    tracing::info!("wayland: display socket closed; exiting");
+                    deliver(&sender, waker.as_ref(), Update::CompositorExited);
+                    return;
+                }
+                Ok(_) => {}
+                Err(error)
+                    if matches!(
+                        error.kind(),
+                        io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
+                    ) => {}
+                Err(error)
+                    if matches!(
+                        error.kind(),
+                        io::ErrorKind::ConnectionReset
+                            | io::ErrorKind::BrokenPipe
+                            | io::ErrorKind::UnexpectedEof
+                    ) =>
+                {
+                    tracing::info!("wayland: display socket disconnected ({error}); exiting");
+                    deliver(&sender, waker.as_ref(), Update::CompositorExited);
+                    return;
+                }
+                Err(error) => {
+                    tracing::debug!(
+                        "wayland: display socket {} read failed: {error}",
+                        path.display()
+                    );
+                    return;
+                }
+            }
         }
     }
 
@@ -2601,12 +2714,138 @@ mod linux {
     #[cfg(test)]
     mod tests {
         use std::cell::RefCell;
+        use std::ffi::OsString;
+        use std::path::PathBuf;
+        use std::time::Duration;
 
         use lyr_core::bluetooth_menu::{DeviceAction, Reply};
         use lyr_sources::bluetooth::linux::agent::Questions;
+        use tokio::net::UnixListener;
         use tokio::sync::{mpsc, oneshot};
 
-        use super::{BluetoothRequest, answer_first};
+        use super::{
+            BluetoothRequest, Update, answer_first, watch_wayland_path, wayland_socket_path,
+        };
+
+        /// The variables `pairs` set, and no others.
+        fn vars(pairs: &[(&str, &str)]) -> impl Fn(&str) -> Option<OsString> {
+            let pairs: Vec<(String, OsString)> = pairs
+                .iter()
+                .map(|&(name, value)| (name.to_owned(), value.into()))
+                .collect();
+            move |name| {
+                pairs
+                    .iter()
+                    .find(|(key, _)| key == name)
+                    .map(|(_, value)| value.clone())
+            }
+        }
+
+        #[test]
+        fn wayland_socket_path_follows_libwayland_env_rules() {
+            assert_eq!(
+                wayland_socket_path(vars(&[
+                    ("WAYLAND_SOCKET", "5"),
+                    ("WAYLAND_DISPLAY", "wayland-1"),
+                    ("XDG_RUNTIME_DIR", "/run/user/1000"),
+                ])),
+                None,
+                "inherited socket fd is skipped"
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[
+                    ("WAYLAND_SOCKET", ""),
+                    ("XDG_RUNTIME_DIR", "/run/user/1000"),
+                ])),
+                Some(PathBuf::from("/run/user/1000/wayland-0")),
+                "empty WAYLAND_SOCKET and unset WAYLAND_DISPLAY default to wayland-0"
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[
+                    ("WAYLAND_DISPLAY", ""),
+                    ("XDG_RUNTIME_DIR", "/run/user/1000"),
+                ])),
+                Some(PathBuf::from("/run/user/1000/wayland-0")),
+                "empty WAYLAND_DISPLAY defaults to wayland-0"
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[
+                    ("WAYLAND_DISPLAY", "wayland-2"),
+                    ("XDG_RUNTIME_DIR", "/run/user/1000"),
+                ])),
+                Some(PathBuf::from("/run/user/1000/wayland-2"))
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[("WAYLAND_DISPLAY", "/tmp/custom-wl")])),
+                Some(PathBuf::from("/tmp/custom-wl")),
+                "absolute WAYLAND_DISPLAY needs no XDG_RUNTIME_DIR"
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[("WAYLAND_DISPLAY", "wayland-1")])),
+                None,
+                "relative WAYLAND_DISPLAY without XDG_RUNTIME_DIR"
+            );
+            assert_eq!(
+                wayland_socket_path(vars(&[
+                    ("WAYLAND_DISPLAY", "wayland-1"),
+                    ("XDG_RUNTIME_DIR", ""),
+                ])),
+                None,
+                "empty XDG_RUNTIME_DIR"
+            );
+        }
+
+        #[test]
+        fn wayland_watcher_fires_only_when_peer_closes() {
+            let dir = tempfile::tempdir().expect("tempdir");
+            let path = dir.path().join("wayland-test");
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .expect("runtime");
+            runtime.block_on(async {
+                let listener = UnixListener::bind(&path).expect("bind");
+                let (sender, receiver) = std::sync::mpsc::channel();
+                let watcher = tokio::spawn(watch_wayland_path(path.clone(), sender, None));
+                let (peer, _) = listener.accept().await.expect("accept");
+                tokio::time::sleep(Duration::from_millis(30)).await;
+                assert!(
+                    receiver.try_recv().is_err(),
+                    "must not exit while compositor holds socket open"
+                );
+                peer.try_write(b"hi").expect("write");
+                tokio::time::sleep(Duration::from_millis(30)).await;
+                assert!(
+                    receiver.try_recv().is_err(),
+                    "non-EOF bytes must not trigger exit"
+                );
+                drop(peer);
+                drop(listener);
+                tokio::time::timeout(Duration::from_secs(2), watcher)
+                    .await
+                    .expect("watcher finished promptly")
+                    .expect("watcher task succeeded");
+                assert!(matches!(receiver.try_recv(), Ok(Update::CompositorExited)));
+            });
+        }
+
+        #[test]
+        fn wayland_watcher_does_not_fire_when_connect_fails() {
+            let dir = tempfile::tempdir().expect("tempdir");
+            let missing = dir.path().join("no-such-wayland");
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .expect("runtime");
+            runtime.block_on(async {
+                let (sender, receiver) = std::sync::mpsc::channel();
+                watch_wayland_path(missing, sender, None).await;
+                assert!(
+                    receiver.try_recv().is_err(),
+                    "connect failure must not emit CompositorExited"
+                );
+            });
+        }
 
         /// Nothing reads the queued `Pair` here, as nothing does while
         /// BlueZ waits on the agent: the answer must get through regardless.

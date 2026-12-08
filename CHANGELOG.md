@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- On Linux, lyr now exits cleanly when the Wayland compositor disconnects or
+  ends its session — including while all bars are hidden with `lyr toggle` — and
+  removes its control socket (`lyr.sock`) on shutdown, so logging back in starts
+  a new lyr instead of failing as already running.
+
 ## [0.7.0] - 2026-11-29
 
 ### Breaking

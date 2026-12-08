@@ -23,7 +23,7 @@ use std::sync::PoisonError;
 use std::time::{Duration, Instant};
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellEvent, WindowId};
+use crcbl_shell::{Shell, ShellBackend, ShellEvent, WindowId};
 use jiff::ZonedDateTime;
 use lyr_config::{Config, Platform};
 use lyr_core::clock::Tick;
@@ -135,8 +135,10 @@ pub fn run(config_path: Option<&Path>, log_stats: bool) -> anyhow::Result<()> {
     crate::gpu::remember();
 
     // Read once: a reload does not hand the daemon's name over.
-    let (updates, commands) = sources::start(shell.waker(), config.notifications.replace)
-        .context("starting the sources")?;
+    let watch_wayland = shell.backend() == ShellBackend::Wayland;
+    let (updates, commands) =
+        sources::start(shell.waker(), config.notifications.replace, watch_wayland)
+            .context("starting the sources")?;
     let mut app = App {
         config_path: config_path.map(Path::to_path_buf),
         config,
@@ -172,6 +174,16 @@ pub fn run(config_path: Option<&Path>, log_stats: bool) -> anyhow::Result<()> {
         if log_stats {
             app.stats.log_if_due(Instant::now());
         }
+        let pending_updates: Vec<_> = updates.try_iter().collect();
+        #[cfg(target_os = "linux")]
+        if pending_updates
+            .iter()
+            .any(|update| matches!(update, Update::CompositorExited))
+        {
+            tracing::info!("compositor exited; shutting down");
+            requests.close();
+            return app.shutdown(shell.as_mut(), true);
+        }
         if app.wifi_wake().is_some_and(|wake| Instant::now() >= wake) {
             // The wait for a scan is up.
             app.refresh_wifi_menu(shell.as_mut())?;
@@ -192,11 +204,10 @@ pub fn run(config_path: Option<&Path>, log_stats: bool) -> anyhow::Result<()> {
             quit |= app.request(shell.as_mut(), incoming)?;
         }
         if quit {
-            app.toasts.close(shell.as_mut())?;
-            app.close_menus(shell.as_mut())?;
-            return app.close_all(shell.as_mut());
+            requests.close();
+            return app.shutdown(shell.as_mut(), false);
         }
-        while let Ok(update) = updates.try_recv() {
+        for update in pending_updates {
             #[cfg(target_os = "linux")]
             if let Update::TrayMenu(read) = update {
                 app.open_tray_menu(shell.as_mut(), read)?;
@@ -236,7 +247,13 @@ pub fn run(config_path: Option<&Path>, log_stats: bool) -> anyhow::Result<()> {
         }
         let events = crate::keys::settled_focus(events);
         let instant = Instant::now();
+        let backend = shell.backend();
         for event in &events {
+            if events::compositor_lost_window(backend, &app.bars, event) {
+                tracing::info!("Wayland display lost; shutting down");
+                requests.close();
+                return app.shutdown(shell.as_mut(), true);
+            }
             app.observe(event);
             app.event(shell.as_mut(), event, instant)?;
         }
@@ -546,9 +563,6 @@ impl App {
             .for_each(|window| window.dirty = true);
     }
 
-    /// Closes every panel and popup that is open: the clock panel, the
-    /// Bluetooth, Wi-Fi and audio menus, the power menu and a tray menu.
-    /// Opening one closes the rest (`docs/plan/10-popups-and-menus.md`).
     /// Whether a panel, a menu or the toasts are open: what a bar shows
     /// besides itself and its tooltips.
     const fn popups_open(&self) -> bool {
@@ -582,25 +596,34 @@ impl App {
             || self.tray_menu.is_some()
     }
 
+    /// Closes every panel and popup that is open: the clock panel, the
+    /// Bluetooth, Wi-Fi and audio menus, the power menu and a tray menu.
+    /// Opening one closes the rest (`docs/plan/10-popups-and-menus.md`).
     fn close_menus(&mut self, shell: &mut dyn Shell) -> anyhow::Result<()> {
+        self.close_menus_with(shell, false)
+    }
+
+    /// Closes every open panel and menu, skipping `shell.destroy_window` when
+    /// `window_gone` is set.
+    fn close_menus_with(&mut self, shell: &mut dyn Shell, window_gone: bool) -> anyhow::Result<()> {
         self.opened_from = None;
         if let Some(panel) = self.clock_panel.take() {
-            panel.close(shell, false)?;
+            panel.close(shell, window_gone)?;
         }
         if let Some(menu) = self.bluetooth_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         if let Some(menu) = self.wifi_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         if let Some(menu) = self.audio_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         if let Some(menu) = self.power_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         if let Some(menu) = self.tray_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         Ok(())
     }
@@ -608,18 +631,39 @@ impl App {
     /// Closes the power menu and every bar: their tooltips and surfaces
     /// first, then their windows.
     fn close_all(&mut self, shell: &mut dyn Shell) -> anyhow::Result<()> {
+        self.close_all_with(shell, false)
+    }
+
+    /// Closes the power menu and every bar, skipping `shell.destroy_window`
+    /// when `window_gone` is set.
+    fn close_all_with(&mut self, shell: &mut dyn Shell, window_gone: bool) -> anyhow::Result<()> {
         if let Some(menu) = self.power_menu.take() {
-            menu.close(shell, false)?;
+            menu.close(shell, window_gone)?;
         }
         for (_, mut window) in self.windows.drain() {
-            window.tooltips.close(shell)?;
+            if window_gone {
+                window.tooltips.destroyed()?;
+            } else {
+                window.tooltips.close(shell)?;
+            }
             window.surface.destroy()?;
         }
-        for (_, bar) in self.bars.windows().collect::<Vec<_>>() {
-            shell.destroy_window(bar)?;
+        if !window_gone {
+            for (_, bar) in self.bars.windows().collect::<Vec<_>>() {
+                shell.destroy_window(bar)?;
+            }
         }
         self.bars = Bars::default();
         Ok(())
+    }
+
+    /// Tears down every toast, menu, tooltip and bar before exiting: with
+    /// `window_gone`, only their GPU surfaces are destroyed because the
+    /// compositor is already gone.
+    fn shutdown(&mut self, shell: &mut dyn Shell, window_gone: bool) -> anyhow::Result<()> {
+        self.toasts.close(shell, window_gone)?;
+        self.close_menus_with(shell, window_gone)?;
+        self.close_all_with(shell, window_gone)
     }
 
     /// Brings the bars in step with `bar` and the outputs, or with `event`

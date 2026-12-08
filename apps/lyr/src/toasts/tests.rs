@@ -304,3 +304,47 @@ fn the_close_button_shows_under_the_pointer_and_dismisses() {
         .expect("clicked");
     assert_eq!(setup.pump(up), Some(Clicked::Dismiss(id)));
 }
+
+#[test]
+fn close_with_window_gone_skips_destroying_the_shell_window() {
+    let mut setup = setup();
+    let start = Instant::now();
+    setup.notify("hello", start);
+    let window = setup.sync(start).expect("a panel");
+    // Simulate the compositor having already destroyed the window: calling
+    // `shell.destroy_window(window)` again would return `InvalidWindow`.
+    setup
+        .shell
+        .destroy_window(window)
+        .expect("compositor destroyed");
+    setup
+        .toasts
+        .close(&mut setup.shell, true)
+        .expect("close with window_gone succeeds");
+    assert!(!setup.toasts.is_open());
+    assert!(!setup.toasts.owns(window));
+
+    // And when the shell window is still live, `window_gone = true` leaves it
+    // untouched whereas `window_gone = false` destroys it.
+    let later = start + Duration::from_secs(1);
+    setup.notify("second", later);
+    let live = setup.sync(later).expect("a second panel");
+    setup
+        .toasts
+        .close(&mut setup.shell, true)
+        .expect("close without destroying");
+    assert!(setup.shell.title(live).is_ok(), "window left untouched");
+    setup.shell.destroy_window(live).expect("clean up");
+
+    let even_later = later + Duration::from_secs(1);
+    setup.notify("third", even_later);
+    let destroyed = setup.sync(even_later).expect("a third panel");
+    setup
+        .toasts
+        .close(&mut setup.shell, false)
+        .expect("close destroying window");
+    assert!(
+        setup.shell.title(destroyed).is_err(),
+        "window destroyed when window_gone is false"
+    );
+}

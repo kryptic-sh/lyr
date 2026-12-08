@@ -84,26 +84,66 @@ pub enum ListenError {
     Io { path: PathBuf, source: io::Error },
 }
 
+/// The bound control socket: delivers incoming requests and, on Unix, removes
+/// the socket file once closed or dropped.
+pub struct Listener {
+    requests: mpsc::Receiver<Incoming>,
+    #[cfg(unix)]
+    _socket: SocketGuard,
+}
+
+impl Listener {
+    /// Returns the next waiting request without blocking.
+    pub fn try_recv(&self) -> Result<Incoming, mpsc::TryRecvError> {
+        self.requests.try_recv()
+    }
+
+    /// Blocks until the next request arrives.
+    #[cfg(test)]
+    pub fn recv(&self) -> Result<Incoming, mpsc::RecvError> {
+        self.requests.recv()
+    }
+
+    /// Closes the request channel and, on Unix, removes the socket file so a
+    /// new lyr can bind the path right away.
+    pub fn close(self) {}
+}
+
+/// Removes the bound Unix socket path once on drop.
+#[cfg(unix)]
+struct SocketGuard(PathBuf);
+
+#[cfg(unix)]
+impl Drop for SocketGuard {
+    fn drop(&mut self) {
+        if let Err(error) = std::fs::remove_file(&self.0)
+            && error.kind() != io::ErrorKind::NotFound
+        {
+            tracing::warn!("removing control socket {}: {error}", self.0.display());
+        }
+    }
+}
+
 /// Binds the socket at `path` and serves it on a thread of its own, handing
-/// each request to the returned receiver and waking the main loop through
+/// each request to the returned listener and waking the main loop through
 /// `waker`.
 ///
 /// # Errors
 ///
 /// When another lyr already answers there, or the socket cannot be bound.
-pub fn listen(
-    path: PathBuf,
-    waker: Option<ShellWaker>,
-) -> Result<mpsc::Receiver<Incoming>, ListenError> {
+pub fn listen(path: PathBuf, waker: Option<ShellWaker>) -> Result<Listener, ListenError> {
     let io = |source| ListenError::Io {
         path: path.clone(),
         source,
     };
     let name = || path.clone().to_fs_name::<GenericFilePath>();
+    // `reclaim_name(false)`: `SocketGuard` owns unlinking the Unix path so the
+    // detached accept thread never touches it after a new lyr binds the same
+    // path.
     let bind = || {
         ListenerOptions::new()
             .name(name()?)
-            .reclaim_name(true)
+            .reclaim_name(false)
             .create_sync()
     };
     // Asked first: a Windows pipe name takes a second listener without
@@ -120,6 +160,8 @@ pub fn listen(
         }
         other => other.map_err(io)?,
     };
+    #[cfg(unix)]
+    let socket = SocketGuard(path.clone());
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt as _;
@@ -140,7 +182,11 @@ pub fn listen(
             }
         })
         .map_err(io)?;
-    Ok(receiver)
+    Ok(Listener {
+        requests: receiver,
+        #[cfg(unix)]
+        _socket: socket,
+    })
 }
 
 /// Reads one request from `stream`, hands it to the main loop and writes the
@@ -221,9 +267,14 @@ mod tests {
         let path = unique("single");
         let _first = listen(path.clone(), None).expect("listening");
         assert!(matches!(
-            listen(path, None),
+            listen(path.clone(), None),
             Err(ListenError::AlreadyRunning(_))
         ));
+        #[cfg(unix)]
+        assert!(
+            path.exists(),
+            "AlreadyRunning must not unlink the running bar's socket"
+        );
     }
 
     #[cfg(unix)]
@@ -242,6 +293,23 @@ mod tests {
         });
         assert_eq!(send(path, Request::Quit).expect("sent"), OK);
         main_loop.join().expect("answered");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn dropping_the_listener_removes_the_socket_and_allows_rebind() {
+        let path = unique("rebind");
+        let first = listen(path.clone(), None).expect("first listen");
+        assert!(path.exists(), "socket created on bind");
+        first.close();
+        assert!(!path.exists(), "socket removed on close");
+        let second = listen(path.clone(), None).expect("immediate rebind after close");
+        let main_loop = std::thread::spawn(move || {
+            second.recv().expect("a request").reply(OK);
+        });
+        assert_eq!(send(path.clone(), Request::Quit).expect("sent"), OK);
+        main_loop.join().expect("answered");
+        assert!(!path.exists(), "socket removed when listener drops");
     }
 
     #[test]

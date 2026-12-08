@@ -209,7 +209,7 @@ impl Toasts {
         );
         self.relabel_at = self.stack.next_label_change(now);
         if size.height == 0.0 {
-            return self.close(shell);
+            return self.close(shell, false);
         }
         if let Some(panel) = &mut self.panel {
             // The new size comes back as the window's next `Resized`.
@@ -330,13 +330,16 @@ impl Toasts {
         self.panel.is_some()
     }
 
-    /// Closes the panel, if it is open.
-    pub fn close(&mut self, shell: &mut dyn Shell) -> anyhow::Result<()> {
+    /// Closes the panel, if it is open: its surface, then its window unless
+    /// the window system has closed it already (`window_gone`).
+    pub fn close(&mut self, shell: &mut dyn Shell, window_gone: bool) -> anyhow::Result<()> {
         if let Some(panel) = self.panel.take() {
             if let Some(surface) = panel.surface {
                 surface.destroy()?;
             }
-            shell.destroy_window(panel.window)?;
+            if !window_gone {
+                shell.destroy_window(panel.window)?;
+            }
         }
         Ok(())
     }

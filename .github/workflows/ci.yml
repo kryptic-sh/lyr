@@ -369,6 +369,149 @@ jobs:
             expect "$want" "$at" "$colour" "$name"
           done
           "$lyr" quit
+      - name: Test logout and re-login on headless sway
+        run: |
+          runtime="$(mktemp -d)"
+          chmod 700 "$runtime"
+          export XDG_RUNTIME_DIR="$runtime"
+          export XDG_CONFIG_HOME="$runtime/config" XDG_DATA_HOME="$runtime/data"
+          export XDG_STATE_HOME="$runtime/state" XDG_CACHE_HOME="$runtime/cache"
+          export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1
+          export WLR_RENDERER_ALLOW_SOFTWARE=1 WLR_HEADLESS_OUTPUTS=1
+          lyr="$PWD/target/debug/lyr"
+          export VK_DRIVER_FILES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json)"
+          test -f "$VK_DRIVER_FILES"
+          echo 'output HEADLESS-1 mode 1280x720@60Hz position 0 0' > "$runtime/sway.conf"
+          cfg="$runtime/lyr.toml"
+          printf '[bar]\nposition = "top"\nheight = 30\n[layout]\nleft = ["workspaces"]\ncenter = ["clock"]\nright = []\n[theme]\nbar_background = "#ff00ff"\n' > "$cfg"
+          sway_pid=""
+          lyr_pid=""
+          session=""
+          trap '"$lyr" quit 2>/dev/null || true; [ -n "$lyr_pid" ] && kill "$lyr_pid" 2>/dev/null || true; [ -n "$sway_pid" ] && kill "$sway_pid" 2>/dev/null || true' EXIT
+          area() {
+            swaymsg -t get_workspaces -r | jq -r '.[0].rect | "\(.x) \(.y) \(.width) \(.height)"'
+          }
+          pixel() {
+            grim -g "$1,$2 1x1" -t ppm - | tail -c 3 | od -An -tx1 | tr -d ' \n'
+          }
+          # Linux keeps exited children as zombies until `wait`, and `kill -0`
+          # still succeeds on a zombie.
+          is_alive() {
+            local pid="$1"
+            kill -0 "$pid" 2>/dev/null || return 1
+            if [ -r "/proc/$pid/status" ] && grep -q '^State:[[:space:]]*Z' "/proc/$pid/status"; then
+              return 1
+            fi
+            return 0
+          }
+          dump_logs() {
+            if [ -f "$runtime/lyr-${session}.log" ]; then
+              echo "=== lyr-${session}.log ==="
+              cat "$runtime/lyr-${session}.log"
+            fi
+            if [ -f "$runtime/sway-${session}.log" ]; then
+              echo "=== sway-${session}.log ==="
+              cat "$runtime/sway-${session}.log"
+            fi
+          }
+          start_sway() {
+            session="$1"
+            unset WAYLAND_DISPLAY DISPLAY SWAYSOCK
+            sway --config "$runtime/sway.conf" > "$runtime/sway-${session}.log" 2>&1 &
+            sway_pid=$!
+            deadline=$(( $(date +%s) + 20 ))
+            until SWAYSOCK="$(ls "$runtime"/sway-ipc.*."$sway_pid".sock 2>/dev/null | head -n 1)" \
+              && [ -n "$SWAYSOCK" ] \
+              && WAYLAND_DISPLAY="$(cd "$runtime" && ls wayland-* 2>/dev/null | grep -v '\.lock$' | head -n 1)" \
+              && [ -n "$WAYLAND_DISPLAY" ]; do
+              if ! is_alive "$sway_pid" || [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "sway ($session) did not start"
+                dump_logs
+                exit 1
+              fi
+              sleep 0.1
+            done
+            export SWAYSOCK WAYLAND_DISPLAY
+          }
+          start_lyr() {
+            dbus-run-session -- "$lyr" -c "$cfg" > "$runtime/lyr-${session}.log" 2>&1 &
+            lyr_pid=$!
+          }
+          expect() {
+            deadline=$(( $(date +%s) + 30 ))
+            until [ "$(area 2>/dev/null || true)" = "$1" ] && { [ -z "$2" ] || [ "$(pixel $2 2>/dev/null || true)" = "$3" ]; }; do
+              if ! is_alive "$sway_pid" \
+                || { [ -n "$lyr_pid" ] && ! is_alive "$lyr_pid"; } \
+                || [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "[$session] expected '$1' and $3 at '$2', the area is '$(area 2>/dev/null || echo unavailable)'"
+                [ -z "$2" ] || echo "and the pixel there is $(pixel $2 2>/dev/null || echo unavailable)"
+                dump_logs
+                exit 1
+              fi
+              sleep 0.2
+            done
+            echo "$4: $1"
+          }
+          wait_pid_exit() {
+            local pid="$1" label="$2" deadline=$(( $(date +%s) + 10 ))
+            while is_alive "$pid"; do
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "[$session] $label (pid $pid) did not exit within 10s"
+                dump_logs
+                exit 1
+              fi
+              sleep 0.1
+            done
+            local status=0
+            wait "$pid" || status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "[$session] $label exited with status $status"
+              dump_logs
+              exit 1
+            fi
+          }
+          exit_sway_and_expect_lyr_exit() {
+            swaymsg -q exit || true
+            wait_pid_exit "$sway_pid" "sway"
+            sway_pid=""
+            wait_pid_exit "$lyr_pid" "lyr"
+            lyr_pid=""
+            if [ -e "$runtime/lyr.sock" ]; then
+              echo "[$session] control socket was not removed on exit"
+              dump_logs
+              exit 1
+            fi
+            echo "[$session] lyr exited cleanly on compositor logout"
+          }
+          # 1. Visible bar: sway exits -> lyr exits cleanly on its own.
+          start_sway s1
+          expect '0 0 1280 720' '' '' 's1 no bar'
+          start_lyr
+          expect '0 30 1280 690' '1100 2' ff00ff 's1 visible bar'
+          exit_sway_and_expect_lyr_exit
+          # 2. Re-login in the same XDG_RUNTIME_DIR, hide the bar via `lyr toggle`,
+          #    then sway exits -> lyr still exits cleanly with zero open windows.
+          start_sway s2
+          start_lyr
+          expect '0 30 1280 690' '1100 2' ff00ff 's2 re-login bar'
+          "$lyr" toggle
+          expect '0 0 1280 720' '' '' 's2 hidden bar'
+          exit_sway_and_expect_lyr_exit
+          # 3. Re-login after hidden-bar logout, confirm bar opens and quits cleanly.
+          start_sway s3
+          start_lyr
+          expect '0 30 1280 690' '1100 2' ff00ff 's3 re-login after hidden logout'
+          "$lyr" quit
+          wait_pid_exit "$lyr_pid" "lyr"
+          lyr_pid=""
+          if [ -e "$runtime/lyr.sock" ]; then
+            echo "[$session] control socket was not removed on lyr quit"
+            dump_logs
+            exit 1
+          fi
+          swaymsg -q exit || true
+          wait_pid_exit "$sway_pid" "sway"
+          sway_pid=""
 
   build:
     name: Build ${{ matrix.target }}

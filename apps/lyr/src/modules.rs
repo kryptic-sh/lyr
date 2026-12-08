@@ -168,9 +168,9 @@ impl Data {
             Update::AudioNodes(nodes) => self.audio_nodes = Some(nodes),
             #[cfg(windows)]
             Update::ActiveWindow(active) => self.active_window = Some(active),
-            // The bar opens it, and changes it in place.
+            // The bar opens it, and changes it in place; the loop handles compositor exit.
             #[cfg(target_os = "linux")]
-            Update::TrayMenu(_) | Update::TrayMenuLaidOut(..) => {}
+            Update::TrayMenu(_) | Update::TrayMenuLaidOut(..) | Update::CompositorExited => {}
             // The toasts follow each change; the bell reads the store.
             #[cfg(target_os = "linux")]
             Update::Notification(_) => {}

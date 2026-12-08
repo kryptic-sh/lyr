@@ -4,9 +4,10 @@
 use std::time::Instant;
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellEvent, WindowId};
+use crcbl_shell::{Shell, ShellBackend, ShellEvent, WindowId};
 use lyr_core::hit::Regions;
 use lyr_render::surface::Surface;
+use lyr_shell::bars::Bars;
 
 use lyr_config::{Builtin, Platform};
 use lyr_core::centre::Target;
@@ -796,6 +797,19 @@ impl App {
     }
 }
 
+/// Whether `event` shows that the Wayland compositor dropped a live bar window
+/// without a preceding `CloseRequested` (as `crcbl_shell` emits when the
+/// Wayland display connection is lost). Checked before `Bars::handle` forgets
+/// the window.
+pub(super) fn compositor_lost_window(
+    backend: ShellBackend,
+    bars: &Bars,
+    event: &ShellEvent,
+) -> bool {
+    backend == ShellBackend::Wayland
+        && matches!(*event, ShellEvent::WindowDestroyed { window } if bars.contains(window))
+}
+
 /// The token the window system makes from the click just received in
 /// `window`, for the application whose action it invokes; `None` where it
 /// has none (Wayland without xdg-activation, X11) or gave none.
@@ -807,5 +821,106 @@ fn activation_token(shell: &mut dyn Shell, window: Option<WindowId>) -> Option<S
             tracing::warn!("activation token: {error}");
             None
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crcbl_shell::{
+        HeadlessShell, MonitorId, MonitorInfo, PhysicalRect, Shell, ShellBackend, ShellError,
+        ShellEvent, WindowDesc,
+    };
+    use lyr_config::{Bar, Layer, Position};
+    use lyr_shell::bars::Bars;
+
+    use super::compositor_lost_window;
+
+    fn bar_config() -> Bar {
+        Bar {
+            position: Position::Top,
+            height: 30,
+            width: 40,
+            output: Vec::new(),
+            layer: Layer::Top,
+        }
+    }
+
+    fn one_monitor() -> HeadlessShell {
+        HeadlessShell::new().with_monitors(vec![MonitorInfo {
+            id: MonitorId(1),
+            name: "DP-1".to_owned(),
+            connector: Some("DP-1".to_owned()),
+            bounds: PhysicalRect::new(0, 0, 1920, 1080),
+            work_area: PhysicalRect::new(0, 0, 1920, 1080),
+            scale_factor: 1.0,
+            refresh_millihertz: 60_000,
+            is_primary: true,
+        }])
+    }
+
+    #[test]
+    fn unexpected_window_destroyed_on_wayland_live_bar_signals_loss() {
+        let mut shell = one_monitor();
+        let mut bars = Bars::default();
+        let config = bar_config();
+        bars.sync(&mut shell, &config, |_, _| Ok::<(), ShellError>(()))
+            .expect("sync");
+        let (_, bar) = bars.windows().next().expect("one bar");
+        let destroyed = ShellEvent::WindowDestroyed { window: bar };
+
+        assert!(
+            compositor_lost_window(ShellBackend::Wayland, &bars, &destroyed),
+            "live Wayland bar destroyed without CloseRequested"
+        );
+        for other in [
+            ShellBackend::Win32,
+            ShellBackend::AppKit,
+            ShellBackend::X11,
+            ShellBackend::Headless,
+        ] {
+            assert!(
+                !compositor_lost_window(other, &bars, &destroyed),
+                "non-Wayland backend {other:?} must not trigger Wayland loss"
+            );
+        }
+        assert!(
+            !compositor_lost_window(
+                ShellBackend::Wayland,
+                &bars,
+                &ShellEvent::CloseRequested { window: bar },
+            ),
+            "CloseRequested is a normal close, not display loss"
+        );
+
+        let popup = shell
+            .create_window(&WindowDesc::default())
+            .expect("popup window");
+        assert!(
+            !compositor_lost_window(
+                ShellBackend::Wayland,
+                &bars,
+                &ShellEvent::WindowDestroyed { window: popup },
+            ),
+            "non-bar window destruction must not trigger loss"
+        );
+
+        // Normal monitor unplug / compositor-requested close: CloseRequested
+        // forgets the bar first, so the following WindowDestroyed is no longer
+        // unexpected.
+        shell.request_close(bar).expect("request_close");
+        let mut events = Vec::new();
+        shell.pump(&mut |event| events.push(event));
+        for event in &events {
+            assert!(
+                !compositor_lost_window(ShellBackend::Wayland, &bars, event),
+                "normal close event {event:?} must not trigger loss"
+            );
+            bars.handle(&mut shell, &config, event, |_, _| Ok::<(), ShellError>(()))
+                .expect("handle close sequence");
+        }
+        assert!(
+            !compositor_lost_window(ShellBackend::Wayland, &bars, &destroyed),
+            "WindowDestroyed after CloseRequested must not trigger loss"
+        );
     }
 }
