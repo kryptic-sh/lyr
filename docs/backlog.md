@@ -505,6 +505,15 @@ implementation follows meanwhile.
 
 ## Dependency updates that cannot land alone
 
+- **Waiting major updates in the Windows crate family (checked at `v0.7.1`,
+  2026-12-09).** Held out of the `v0.7.1` cut as their own breaking migration
+  slice: `windows-core`, `windows-collections`, and `windows-future` (`0.100.0`
+  -> `0.101.0`), `windows-bindgen` (`0.100.0` -> `0.103.1`), and `windows-sys`
+  (`0.61.2` -> `0.101.0`, used in `crates/lyr-sources/Cargo.toml` and
+  `apps/lyr/Cargo.toml`). Move them together and regenerate
+  `lyr_sources::bluetooth::windows::bindings` with the updated
+  `windows-bindgen`, checking whether the default or module style compiles now
+  (below).
 - **`windows` 0.62 stays in the tree through crcbl's Windows crates.** lyr's own
   Windows code is on windows-rs 0.100's crates (`windows-core`,
   `windows-collections`, `windows-future`), with the Bluetooth source's WinRT
