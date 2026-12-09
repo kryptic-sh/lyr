@@ -8,6 +8,14 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-09
+
+### Changed
+
+- Built on zbus 6.6.0 (from 6.5.0), jiff 1.1.1 (from 1.0.3) and serde_json
+  1.0.157 (from 1.0.154, addressing RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659).
+
 ### Fixed
 
 - On Linux, lyr now exits cleanly when the Wayland compositor disconnects or
@@ -645,7 +653,8 @@ and this project adheres to
   tables. An invalid config is an error naming the key, such as
   ``theme.border: `teal` is not a colour``.
 
-[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/kryptic-sh/lyr/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/kryptic-sh/lyr/compare/v0.5.0...v0.5.1
