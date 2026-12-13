@@ -24,10 +24,12 @@ Checks only, no deploy steps. `.github/workflows/ci.yml`, triggered on
 
 Conventions carried over from tmxr: `RUSTFLAGS=-D warnings`,
 `CARGO_TERM_COLOR=always`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`, a concurrency
-group that cancels superseded non-tag runs, `fail-fast: false` matrices,
-`actions/checkout@v7`, `actions-rust-lang/setup-rust-toolchain@v2` with
-`toolchain: stable` + `rustup update`, `Swatinem/rust-cache@v2`, and
-`taiki-e/install-action` for nextest, machete, deny and audit.
+group that cancels a pull request's superseded runs (only those now, see Phase
+2b), `fail-fast: false` matrices, `actions/checkout@v7`,
+`actions-rust-lang/setup-rust-toolchain@v2` with `toolchain: stable` +
+`rustup update`, `Swatinem/rust-cache@v2` on the matrix jobs, and
+`taiki-e/install-action` for nextest; machete, deny and audit are the shared
+actions now (Phase 2b).
 
 Also: `.github/workflows/cron.yml` (`cargo deny` on Mondays at 06:00 UTC),
 `.github/dependabot.yml`, `CODEOWNERS`, the PR and issue templates, and
@@ -55,20 +57,21 @@ tmxr's release jobs, renamed for lyr, in `.github/workflows/ci.yml`:
 - `build`, on every push that is not a pull request: Linux gnu (x86_64 and
   aarch64, glibc 2.28 through `cargo zigbuild`), Windows MSVC, and macOS aarch64
   and x86_64 at a deployment target of 11.0 (crcbl's Metal floor); the tag ↔
-  `Cargo.toml` version check; `.tar.gz` / `.zip` + `.sha256`. The three it
-  builds natively run `lyr --version` there; `smoke-cross` checks the other two
-  archives' `.sha256` and runs `lyr --version` from them on an arm64 Linux and
-  an Intel Mac runner, and publishing waits on it. No musl build: crcbl
-  `dlopen`s libwayland and the Vulkan loader, which a static musl binary cannot.
+  `Cargo.toml` version check (now `preflight`, Phase 2b); `.tar.gz` / `.zip` +
+  `.sha256`. The three it builds natively run `lyr --version` there;
+  `smoke-cross` checks the other two archives' `.sha256` and runs
+  `lyr --version` from them on an arm64 Linux and an Intel Mac runner, and
+  publishing waits on it. No musl build: crcbl `dlopen`s libwayland and the
+  Vulkan loader, which a static musl binary cannot.
 - `package`: `cargo package --workspace`, every crate built from its package as
   `cargo publish` builds it, so a crate that cannot publish fails on main rather
   than stranding the crates after it on a tag.
-- On a `v*` tag: `publish-github-release`, `publish-crates` (topological `ORDER`
-  with the drift check; the app is `lyr-bin` on crates.io, since `lyr` there is
-  another project's, and its binary is still `lyr`), `aur-bin` (`lyr-bin`),
-  `brew-tap` (`kryptic-sh/homebrew-tap`), `scoop-bucket`
-  (`kryptic-sh/scoop-bucket`), and the `tag-release-status` aggregate that fails
-  the tag run if any job did not succeed.
+- On a `v*` tag: `github-release`, `publish-crates` (the app is `lyr-bin` on
+  crates.io, since `lyr` there is another project's, and its binary is still
+  `lyr`), `aur-bin` (`lyr-bin`), `brew-tap` (`kryptic-sh/homebrew-tap`),
+  `scoop-bucket` (`kryptic-sh/scoop-bucket`), and the `tag-release-status`
+  aggregate that fails the tag run if any job did not succeed; see Phase 2b for
+  how they are wired.
 - `pkg/` templates: `aur/`, `homebrew/`, `scoop/`. The AUR package depends on
   what lyr opens at run time: `wayland`, `vulkan-icd-loader`, `libxkbcommon` and
   `fontconfig`.
@@ -78,6 +81,37 @@ Not carried from tmxr: `.deb` / `.rpm` / Alpine packages, and the binary's
 dependencies; see the backlog). The org secrets `AUR_SSH_KEY`, `BREW_SSH_KEY`,
 `SCOOP_SSH_KEY` and `CARGO_REGISTRY_TOKEN` are visible to every repo in the org.
 The site entry on kryptic-sh.github.io is the owner's.
+
+## Phase 2b — the shared actions
+
+The checks and the release call the shared composite actions of
+[kryptic-sh/actions](https://github.com/kryptic-sh/actions), pinned to an exact
+tag (Dependabot's `github-actions` ecosystem bumps it), as tmxr and gpur do
+(tmxr's `docs/plan/14-ci-and-release.md` describes the pattern):
+
+- Checks: `cargo-deny`, `cargo-audit` and `machete` replace the hand-run tools,
+  in `ci.yml` and `cron.yml`; `rust-setup` replaces the toolchain steps on the
+  Linux-only jobs and follows `rust-toolchain.toml`. The matrix jobs that
+  include macOS or Windows keep `setup-rust-toolchain` until `rust-setup`
+  supports them.
+- Verdicts: `ci-verdict` is `CI result` (every check job succeeds) and
+  `tag-release status` (every job succeeds on a tag).
+- Release, on a `v*` ref only (a `workflow_dispatch` from a branch publishes
+  nothing). `preflight` checks the tag against the workspace version and
+  dry-runs `github-release`. `build` needs `preflight` and `test`, and each leg
+  only uploads a workflow artifact (archive and `.sha256`). `github-release`
+  needs `build`, `smoke-cross`, `package` and every check job, then downloads
+  the artifacts and creates the release with the changelog's notes and every
+  file in one step. Then `publish-crates` (`crates-publish`, with the order from
+  `cargo metadata`, in `environment: release`), then `aur-bin`, `brew-tap` and
+  `scoop-bucket` (hand-written until the shared actions exist) in
+  `environment: release`.
+- `rehearse-release` runs on every push to `main`: `github-release` and
+  `crates-publish` in dry-run mode, so a packaging or changelog problem shows
+  before a tag.
+
+The `release` environment must exist, restricted to `v*` tags; it holds no
+secrets yet (see the backlog).
 
 ## Phase 3 — later
 

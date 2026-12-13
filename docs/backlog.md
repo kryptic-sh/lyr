@@ -503,6 +503,61 @@ implementation follows meanwhile.
   another daemon exits; queueing for it (watching `NameOwnerChanged`) would let
   lyr take over once that daemon goes, though not while it stays up.
 
+## CI
+
+- **The AUR, Homebrew and Scoop jobs are still hand-written in `ci.yml`**
+  (`aur-bin`, `brew-tap`, `scoop-bucket`). The rest of the release is on the
+  shared actions of kryptic-sh/actions (pinned `v0.5.0`), whose phase 03
+  (`aur-bin`, `brew-tap`, `scoop-bucket`) has no tagged release: `aur-bin` is on
+  its main branch untagged, `brew-tap` and `scoop-bucket` are in progress. The
+  jobs keep their steps, gated on `publish-crates` and run in
+  `environment: release`; swap them for the shared actions once those are
+  tagged, keeping the `pkg/aur`, `pkg/homebrew` and `pkg/scoop` templates. Their
+  `curl -sL` of the `.sha256` files has no `-f`, so a 404 page's first word
+  becomes the checksum, which the non-empty test accepts; the shared actions
+  replace that step.
+- **`rust-setup` is used on the Linux-only jobs only** (`fmt`, `nerd-font`,
+  `render`, `sway-e2e`, `hyprland-e2e`, `package`, `publish-crates`,
+  `rehearse-release`). The matrix jobs that include macOS or Windows (`clippy`,
+  `test`, `leak-guard`, `smoke`, `build`) keep `setup-rust-toolchain`,
+  `rustup update` and `rust-cache`, because the shared actions are Linux-only.
+  Move them once kryptic-sh/actions supports macOS and Windows.
+- **The `release` environment holds no secrets yet.** It exists with a `v*` tag
+  deployment policy; `publish-crates`, `aur-bin`, `brew-tap` and `scoop-bucket`
+  run in it, so until it has them they fall back to the repo and org secrets.
+  The owner moves `CARGO_REGISTRY_TOKEN`, `AUR_SSH_KEY`, `BREW_SSH_KEY` and
+  `SCOOP_SSH_KEY` into it with
+  `gh secret set <NAME> --env release -R kryptic-sh/lyr`.
+- **A full re-run of a release fails at `github-release` on purpose.** The job
+  does not set `overwrite`, so once it has succeeded, a re-run of the whole
+  workflow or a `workflow_dispatch` from the tag fails there, before the crates
+  or the package channels run, rather than replacing published binaries and
+  `.sha256` files with rebuilt ones (which would break the AUR, Homebrew and
+  Scoop checksums). A first run that fails at or before `github-release` leaves
+  no release; either way, recover with "Re-run failed jobs". A
+  `workflow_dispatch` from a branch builds but publishes nothing. Unverified
+  against a real re-run, and the migration as a whole is unverified until a tag
+  runs it: only a push to `main` exercises the rehearsal.
+- **`crates-publish@v0.5.0` copes worse with a lagging crates.io index than
+  lyr's old publish script did.** The old script waited up to 3600 s for each
+  crate in the sparse index (with `Cache-Control: no-cache`) and retried 12
+  times at 60 s on "no matching package named" / "failed to select a version",
+  because v0.1.0's index lagged its uploads by over 25 minutes. The action waits
+  600 s, sends no `no-cache` and treats those resolver errors as hard failures.
+  Impact: a partial publish of the seven-crate chain, recoverable with "Re-run
+  failed jobs" once the index catches up. The fix is upstream, in
+  kryptic-sh/actions' `crates-publish`: a retry on resolver lag and a longer,
+  uncached index wait.
+- **`tag-release-status` runs only on a `push` of a tag**, so a release re-run
+  by `workflow_dispatch` from a tag gets no verdict job. Same gap as tmxr's.
+- **`build` waits for fewer jobs than gpur's.** It needs only `preflight` and
+  `test`, not every check job, so a push to `main` is not held back by the
+  30-minute `hyprland-e2e`; `github-release` needs every check job, `build`,
+  `smoke-cross` and `package`, so nothing is public while one is red.
+- **`ci-result` is new** (the job named `CI result`, `ci-verdict` over every
+  check job). Whether branch protection requires it was not checked; that is the
+  owner's setting.
+
 ## Dependency updates that cannot land alone
 
 - **Waiting major updates in the Windows crate family (checked at `v0.7.1`,
@@ -611,9 +666,10 @@ wayr would be the Linux backend again. Its gaps, read in its source on
     `test` matrix, `leak-guard`, `smoke`, `nerd-font`, `render`, `sway-e2e` and
     `package` run on every pull request; only `build` (and so `smoke-cross`,
     which needs it) is left out of pull requests
-    (`if: github.event_name != 'pull_request'`). `publish-github-release` needs
-    every check job and runs only for a `v*` tag; the publish jobs after it need
-    it. `.github/workflows/cron.yml` runs `deny` every Monday at 06:00 UTC.
+    (`if: github.event_name != 'pull_request'`). `github-release` needs every
+    check job and runs only for a `v*` tag; the publish jobs after it need it.
+    `ci-result` is the one job to require, over every check job.
+    `.github/workflows/cron.yml` runs `deny` every Monday at 06:00 UTC.
   - How, without a new dependency: a first job lists the PR's changed files
     against its base (`git diff --name-only`) and maps them to the jobs that
     need them, and the other jobs read its outputs in their `if:`. Changes to
@@ -624,8 +680,9 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   - Keep: pushes to `main`, tags and scheduled runs still run everything. A
     skipped job says why in the run summary rather than passing silently, and
     since a job skipped by `if:` reports as skipped, required checks and
-    `publish-github-release`'s `needs` must tolerate it; one summary job to
-    require is the usual answer.
+    `github-release`'s `needs` must tolerate it; `ci-result` (`ci-verdict` fails
+    a skipped job unless `allow-skipped` names it) is the one job to require,
+    and tmxr's `ci-scope.py` is the model for the scope script.
 - **`memory::tests::a_large_buffer_freed_once_configured_is_not_kept` failed
   once** in a full `cargo test --workspace` in WSL Ubuntu 26.04 (2026-11-28):
   resident memory grew by more than its 1024 kB allowance after freeing a 4 MB

@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- **A release's notes are the changelog's section for the tag**, not GitHub's
+  generated list of commits. The files attached are the same as before: each
+  platform's archive with its `.sha256` file.
+
 ## [0.7.1] - 2026-12-09
 
 ### Changed
