@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
         with:
           components: rustfmt
           cache: 'false'
@@ -70,14 +70,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/machete@v0.5.0
+      - uses: kryptic-sh/actions/machete@v0.6.0
 
   deny:
     name: cargo-deny
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/cargo-deny@v0.5.0
+      - uses: kryptic-sh/actions/cargo-deny@v0.6.0
 
   audit:
     name: cargo-audit
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v7
       # Fails only on real vulnerabilities; unmaintained and yanked
       # advisories are warnings, matching deny.toml's policy.
-      - uses: kryptic-sh/actions/cargo-audit@v0.5.0
+      - uses: kryptic-sh/actions/cargo-audit@v0.6.0
 
   test:
     name: test ${{ matrix.os }}
@@ -186,7 +186,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
       - name: Install Hack Nerd Font Propo
         run: |
           fonts="$HOME/.local/share/fonts"
@@ -209,7 +209,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
       - name: Install lavapipe
         run:
           sudo apt-get update && sudo apt-get install -y --no-install-recommends
@@ -245,7 +245,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
       - name: Install sway and foot
         timeout-minutes: 10
         run:
@@ -508,7 +508,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
         with:
           cache-shared-key: hyprland-e2e
       # The runner's kernel builds vkms as a module, in the `-extra` package
@@ -593,7 +593,7 @@ jobs:
             exit 1
           fi
       - if: startsWith(github.ref, 'refs/tags/v')
-        uses: kryptic-sh/actions/github-release@v0.5.0
+        uses: kryptic-sh/actions/github-release@v0.6.0
         with:
           dry-run: 'true'
 
@@ -767,7 +767,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
       - run: cargo package --workspace --locked
 
   # Creates the GitHub release in one step, once every build leg and every
@@ -817,7 +817,7 @@ jobs:
           pattern: lyr-*
           merge-multiple: true
           path: dist
-      - uses: kryptic-sh/actions/github-release@v0.5.0
+      - uses: kryptic-sh/actions/github-release@v0.6.0
         with:
           files: dist/*
 
@@ -854,14 +854,14 @@ jobs:
           persist-credentials: false
       # crates-publish needs cargo 1.90 or later, which the stable that
       # rust-setup installs is. No cache: the verify builds are one-offs.
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
         with:
           # Empty, so the toolchain action does not add its own warnings
           # setting; the workflow-level `RUSTFLAGS` still applies, so
           # warnings still fail the publish build, as in the check jobs.
           build-warnings: ''
           cache: 'false'
-      - uses: kryptic-sh/actions/crates-publish@v0.5.0
+      - uses: kryptic-sh/actions/crates-publish@v0.6.0
         with:
           token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
       # The action returns once the sparse index lists the version; this
@@ -885,181 +885,81 @@ jobs:
           echo "::error::lyr-bin $version did not appear on crates.io"
           exit 1
 
-  # The AUR, Homebrew and Scoop jobs read the release's .sha256 files and
-  # push over SSH, so they run last, once the crates are on crates.io. Their
-  # steps are not yet a shared action (kryptic-sh/actions, plan 03); see
-  # docs/backlog.md.
+  # The AUR, Homebrew and Scoop jobs, by the shared aur-bin, brew-tap and
+  # scoop-bucket actions. They read the release's .sha256 files and push over
+  # SSH, so they run last, once the crates are on crates.io. A prerelease tag
+  # skips them: makepkg rejects a hyphenated pkgver, and the stable tap and
+  # bucket should not get one.
   aur-bin:
     name: Publish AUR (lyr-bin)
     needs: [publish-crates]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
     environment: release
     runs-on: ubuntu-latest
-    container: archlinux:latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - name: Install deps
-        run: pacman -Sy --noconfirm --needed base-devel git openssh curl
+      # For the LICENSE and .gitignore the AUR repository keeps.
       - uses: actions/checkout@v7
-      - name: Resolve version
-        id: tag
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-      - name: Render PKGBUILD
-        run: |
-          VERSION=${{ steps.tag.outputs.version }}
-          BASE="https://github.com/kryptic-sh/lyr/releases/download/v${VERSION}"
-          SHA_X86=$(curl -sL "$BASE/lyr-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz.sha256" | awk '{print $1}')
-          SHA_A64=$(curl -sL "$BASE/lyr-v${VERSION}-aarch64-unknown-linux-gnu.tar.gz.sha256" | awk '{print $1}')
-          test -n "$SHA_X86" && test -n "$SHA_A64"
-          mkdir -p out
-          sed -e "s/{VERSION}/${VERSION}/g" \
-              -e "s/{SHA256_X86_64}/${SHA_X86}/g" \
-              -e "s/{SHA256_AARCH64}/${SHA_A64}/g" \
-              pkg/aur/PKGBUILD-bin.in > out/PKGBUILD
-      - name: Generate .SRCINFO
-        run: |
-          useradd -m builder
-          chown -R builder out
-          su -s /bin/bash builder -c 'cd out && makepkg --printsrcinfo > .SRCINFO'
-      - name: Push to AUR
-        run: |
-          # Assigned HERE, not in an `env:` block: a `~` inside an env value is
-          # never expanded. git runs this via `sh -c`, tilde expansion does not
-          # apply to the result of a parameter expansion, and ssh does not expand
-          # `~` in a `-o` value either -- so the pin below would go unread and
-          # StrictHostKeyChecking=yes would fail with "No ED25519 host key is
-          # known". That is exactly how buffr's v0.14.7 AUR publish broke.
-          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
-          install -dm700 ~/.ssh
-          echo "${{ secrets.AUR_SSH_KEY }}" > ~/.ssh/aur
-          chmod 600 ~/.ssh/aur
-          # Pinned host keys. Source: ssh-keyscan aur.archlinux.org.
-          cat > ~/.ssh/known_hosts <<'KNOWN_HOSTS_EOF'
-          aur.archlinux.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLMiLrP8pVi5BFX2i3vepSUnpedeiewE5XptnUnau+ZoeUOPkpoCgZZuYfpaIQfhhJJI5qgnjJmr4hyJbe/zxow=
-          aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN
-          aur.archlinux.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDKF9vAFWdgm9Bi8uc+tYRBmXASBb5cB5iZsB7LOWWFeBrLp3r14w0/9S2vozjgqY5sJLDPONWoTTaVTbhe3vwO8CBKZTEt1AcWxuXNlRnk9FliR1/eNB9uz/7y1R0+c1Md+P98AJJSJWKN12nqIDIhjl2S1vOUvm7FNY43fU2knIhEbHybhwWeg+0wxpKwcAd/JeL5i92Uv03MYftOToUijd1pqyVFdJvQFhqD4v3M157jxS5FTOBrccAEjT+zYmFyD8WvKUa9vUclRddNllmBJdy4NyLB8SvVZULUPrP3QOlmzemeKracTlVOUG1wsDbxknF1BwSCU7CmU6UFP90kpWIyz66bP0bl67QAvlIc52Yix7pKJPbw85+zykvnfl2mdROsaT8p8R9nwCdFsBc9IiD0NhPEHcyHRwB8fokXTajk2QnGhL+zP5KnkmXnyQYOCUYo3EKMXIlVOVbPDgRYYT/XqvBuzq5S9rrU70KoI/S5lDnFfx/+lPLdtcnnEPk=
-          KNOWN_HOSTS_EOF
-          chmod 600 ~/.ssh/known_hosts
-          git config --global user.name  "lyr-ci"
-          git config --global user.email "ci@kryptic.sh"
-          git clone ssh://aur@aur.archlinux.org/lyr-bin.git aur-repo
-          cp out/PKGBUILD out/.SRCINFO aur-repo/
-          cp pkg/aur/LICENSE pkg/aur/.gitignore aur-repo/
-          cd aur-repo
-          git add PKGBUILD .SRCINFO LICENSE .gitignore
-          if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
-          git commit -m "lyr-bin ${{ steps.tag.outputs.version }}-1"
-          git push origin master
+        with:
+          persist-credentials: false
+      - uses: kryptic-sh/actions/aur-bin@v0.6.0
+        with:
+          ssh-key: ${{ secrets.AUR_SSH_KEY }}
+          description:
+            A desktop status bar for Wayland, Windows and macOS (binary release)
+          license: MIT
+          # Linked: glibc and libgcc. Opened at run time (crcbl's dlopen): the
+          # Wayland client library, the Vulkan loader, xkbcommon and fontconfig.
+          depends:
+            glibc gcc-libs wayland vulkan-icd-loader libxkbcommon fontconfig
+          files: pkg/aur/LICENSE pkg/aur/.gitignore
 
   brew-tap:
     name: Publish Homebrew formula
     needs: [publish-crates]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
     environment: release
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - name: Resolve version
-        id: tag
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-      - name: Render formula
-        run: |
-          VERSION=${{ steps.tag.outputs.version }}
-          BASE="https://github.com/kryptic-sh/lyr/releases/download/v${VERSION}"
-          SHA_ARM=$(curl -sL "$BASE/lyr-v${VERSION}-aarch64-apple-darwin.tar.gz.sha256" | awk '{print $1}')
-          SHA_X86=$(curl -sL "$BASE/lyr-v${VERSION}-x86_64-apple-darwin.tar.gz.sha256" | awk '{print $1}')
-          test -n "$SHA_ARM" && test -n "$SHA_X86"
-          mkdir -p out
-          sed -e "s/{VERSION}/${VERSION}/g" \
-              -e "s/{SHA256_AARCH64_DARWIN}/${SHA_ARM}/g" \
-              -e "s/{SHA256_X86_64_DARWIN}/${SHA_X86}/g" \
-              pkg/homebrew/lyr.rb.in > out/lyr.rb
-      - name: Push to tap
-        run: |
-          # Assigned HERE, not in an `env:` block: a `~` inside an env value is
-          # never expanded. git runs this via `sh -c`, tilde expansion does not
-          # apply to the result of a parameter expansion, and ssh does not expand
-          # `~` in a `-o` value either -- so the pin below would go unread and
-          # StrictHostKeyChecking=yes would fail with "No ED25519 host key is
-          # known". That is exactly how buffr's v0.14.7 AUR publish broke.
-          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/brew -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
-          install -dm700 ~/.ssh
-          echo "${{ secrets.BREW_SSH_KEY }}" > ~/.ssh/brew
-          chmod 600 ~/.ssh/brew
-          # Pinned host keys. Source: https://api.github.com/meta (.ssh_keys).
-          cat > ~/.ssh/known_hosts <<'KNOWN_HOSTS_EOF'
-          github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
-          github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
-          github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
-          KNOWN_HOSTS_EOF
-          chmod 600 ~/.ssh/known_hosts
-          git config --global user.name  "lyr-ci"
-          git config --global user.email "ci@kryptic.sh"
-          git clone git@github.com:kryptic-sh/homebrew-tap.git tap
-          mkdir -p tap/Formula
-          cp out/lyr.rb tap/Formula/lyr.rb
-          cd tap
-          git add Formula/lyr.rb
-          if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
-          git commit -m "lyr ${{ steps.tag.outputs.version }}"
-          git push origin HEAD:main
+      - uses: kryptic-sh/actions/brew-tap@v0.6.0
+        with:
+          ssh-key: ${{ secrets.BREW_SSH_KEY }}
+          description: Desktop status bar for Wayland, Windows and macOS
+          license: MIT
 
   scoop-bucket:
     name: Publish Scoop manifest
     needs: [publish-crates]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
     environment: release
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - name: Resolve version
-        id: tag
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-      - name: Render manifest
-        run: |
-          VERSION=${{ steps.tag.outputs.version }}
-          BASE="https://github.com/kryptic-sh/lyr/releases/download/v${VERSION}"
-          SHA_WIN=$(curl -sL "$BASE/lyr-v${VERSION}-x86_64-pc-windows-msvc.zip.sha256" | awk '{print $1}')
-          test -n "$SHA_WIN"
-          mkdir -p out
-          sed -e "s/{VERSION}/${VERSION}/g" \
-              -e "s/{SHA256_X86_64_WINDOWS}/${SHA_WIN}/g" \
-              pkg/scoop/lyr.json.in > out/lyr.json
-      - name: Push to bucket
-        run: |
-          # Assigned HERE, not in an `env:` block: a `~` inside an env value is
-          # never expanded. git runs this via `sh -c`, tilde expansion does not
-          # apply to the result of a parameter expansion, and ssh does not expand
-          # `~` in a `-o` value either -- so the pin below would go unread and
-          # StrictHostKeyChecking=yes would fail with "No ED25519 host key is
-          # known". That is exactly how buffr's v0.14.7 AUR publish broke.
-          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/scoop -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
-          install -dm700 ~/.ssh
-          echo "${{ secrets.SCOOP_SSH_KEY }}" > ~/.ssh/scoop
-          chmod 600 ~/.ssh/scoop
-          # Pinned host keys. Source: https://api.github.com/meta (.ssh_keys).
-          cat > ~/.ssh/known_hosts <<'KNOWN_HOSTS_EOF'
-          github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
-          github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
-          github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
-          KNOWN_HOSTS_EOF
-          chmod 600 ~/.ssh/known_hosts
-          git config --global user.name  "lyr-ci"
-          git config --global user.email "ci@kryptic.sh"
-          git clone git@github.com:kryptic-sh/scoop-bucket.git bucket
-          mkdir -p bucket/bucket
-          cp out/lyr.json bucket/bucket/lyr.json
-          cd bucket
-          git add bucket/lyr.json
-          if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
-          git commit -m "lyr ${{ steps.tag.outputs.version }}"
-          git push origin HEAD:main
+      - uses: kryptic-sh/actions/scoop-bucket@v0.6.0
+        with:
+          ssh-key: ${{ secrets.SCOOP_SSH_KEY }}
+          description: A desktop status bar for Wayland, Windows and macOS
+          license: MIT
+          depends: nerd-fonts/Hack-NF-Propo
 
   # Runs on every push to main: github-release and crates-publish in dry-run
   # mode, so a changelog or packaging problem shows before a tag.
   # crates-publish compares each published version with its upload by
   # content: a crate changed without a version bump only warns while every
   # crate is published, and fails once some crate is not (a release
-  # candidate). No token and no `release` environment; a dry run only reads
+  # candidate). The aur-bin, brew-tap and scoop-bucket dry runs render and
+  # check each channel's file against the current version's release, once it
+  # exists. No token and no `release` environment; a dry run only reads
   # crates.io.
   rehearse-release:
     name: Rehearse the release
@@ -1075,7 +975,7 @@ jobs:
           persist-credentials: false
       # Same setting as publish-crates, so the rehearsal builds with the same
       # flags.
-      - uses: kryptic-sh/actions/rust-setup@v0.5.0
+      - uses: kryptic-sh/actions/rust-setup@v0.6.0
         with:
           build-warnings: ''
           cache: 'false'
@@ -1084,13 +984,67 @@ jobs:
         run: |
           crate=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="lyr-bin") | .version')
           echo "tag=v$crate" >> "$GITHUB_OUTPUT"
-      - uses: kryptic-sh/actions/github-release@v0.5.0
+      - uses: kryptic-sh/actions/github-release@v0.6.0
         with:
           tag: ${{ steps.version.outputs.tag }}
           dry-run: 'true'
-      - uses: kryptic-sh/actions/crates-publish@v0.5.0
+      - uses: kryptic-sh/actions/crates-publish@v0.6.0
         with:
           dry-run: 'true'
+      # The package channels' dry runs read the .sha256 files of the release
+      # of the current version, so they run once that release exists: the
+      # bump commit's own run, before its tag, skips them. A prerelease has no
+      # channel jobs, so it skips them too.
+      - id: released
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [[ "$TAG" == *-* ]]; then
+            echo "::notice::Skipping the package channels' dry runs: $TAG is a prerelease"
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          url="https://github.com/$REPOSITORY/releases/download/$TAG/lyr-$TAG-x86_64-unknown-linux-gnu.tar.gz.sha256"
+          code=$(curl -sSL -o /dev/null -w '%{http_code}' --retry 3 "$url")
+          case "$code" in
+            200) echo "exists=true" >> "$GITHUB_OUTPUT" ;;
+            404)
+              echo "::notice::Skipping the package channels' dry runs: $TAG has no release yet"
+              echo "exists=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::$url answered $code, not 200 or 404"
+              exit 1
+              ;;
+          esac
+      - if: steps.released.outputs.exists == 'true'
+        uses: kryptic-sh/actions/aur-bin@v0.6.0
+        with:
+          dry-run: 'true'
+          tag: ${{ steps.version.outputs.tag }}
+          description:
+            A desktop status bar for Wayland, Windows and macOS (binary release)
+          license: MIT
+          depends:
+            glibc gcc-libs wayland vulkan-icd-loader libxkbcommon fontconfig
+          files: pkg/aur/LICENSE pkg/aur/.gitignore
+      - if: steps.released.outputs.exists == 'true'
+        uses: kryptic-sh/actions/brew-tap@v0.6.0
+        with:
+          dry-run: 'true'
+          tag: ${{ steps.version.outputs.tag }}
+          description: Desktop status bar for Wayland, Windows and macOS
+          license: MIT
+      - if: steps.released.outputs.exists == 'true'
+        uses: kryptic-sh/actions/scoop-bucket@v0.6.0
+        with:
+          dry-run: 'true'
+          tag: ${{ steps.version.outputs.tag }}
+          description: A desktop status bar for Wayland, Windows and macOS
+          license: MIT
+          depends: nerd-fonts/Hack-NF-Propo
 
   # The workflow's verdict, the one check to require on a pull request:
   # every check job must succeed.
@@ -1116,7 +1070,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: kryptic-sh/actions/ci-verdict@v0.5.0
+      - uses: kryptic-sh/actions/ci-verdict@v0.6.0
         with:
           needs: ${{ toJSON(needs) }}
 
@@ -1154,6 +1108,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: kryptic-sh/actions/ci-verdict@v0.5.0
+      - uses: kryptic-sh/actions/ci-verdict@v0.6.0
         with:
           needs: ${{ toJSON(needs) }}
+          allow-skipped: aur-bin brew-tap scoop-bucket

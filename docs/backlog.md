@@ -66,8 +66,9 @@ implementation follows meanwhile.
   `--man`, which its AUR package, Homebrew formula and release tarball install.
   lyr's release pipeline (2026-10-26) ships without them, since both crates are
   new to lyr. Take them and add the flags and the install steps (tmxr's
-  `pkg/aur/PKGBUILD-bin.in`, `pkg/homebrew/tmxr.rb.in` and its release job show
-  each), or keep shipping the binary alone?
+  `aur-bin` and `brew-tap` jobs show each: `completions: 'true'` and
+  `man: 'true'`, beside the flags themselves), or keep shipping the binary
+  alone?
 - **The dotfiles' standalone tools** (M8). **Q:** When the dotfiles switch to
   lyr, do `wiremix` and `bluetui` stay installed, and do the `krypt menu` names
   stay as wrappers?
@@ -505,17 +506,11 @@ implementation follows meanwhile.
 
 ## CI
 
-- **The AUR, Homebrew and Scoop jobs are still hand-written in `ci.yml`**
-  (`aur-bin`, `brew-tap`, `scoop-bucket`). The rest of the release is on the
-  shared actions of kryptic-sh/actions (pinned `v0.5.0`), whose phase 03
-  (`aur-bin`, `brew-tap`, `scoop-bucket`) has no tagged release: `aur-bin` is on
-  its main branch untagged, `brew-tap` and `scoop-bucket` are in progress. The
-  jobs keep their steps, gated on `publish-crates` and run in
-  `environment: release`; swap them for the shared actions once those are
-  tagged, keeping the `pkg/aur`, `pkg/homebrew` and `pkg/scoop` templates. Their
-  `curl -sL` of the `.sha256` files has no `-f`, so a 404 page's first word
-  becomes the checksum, which the non-empty test accepts; the shared actions
-  replace that step.
+- **The bump commit's `rehearse-release` run skips the `aur-bin`, `brew-tap` and
+  `scoop-bucket` dry runs** (2026-12-14): they read the `.sha256` files of the
+  release of the current version, which does not exist until the tag, so the
+  step that finds no release skips them with a notice. The first run of those
+  channels against a new version is the real one.
 - **`rust-setup` is used on the Linux-only jobs only** (`fmt`, `nerd-font`,
   `render`, `sway-e2e`, `hyprland-e2e`, `package`, `publish-crates`,
   `rehearse-release`). The matrix jobs that include macOS or Windows (`clippy`,
@@ -538,16 +533,6 @@ implementation follows meanwhile.
   `workflow_dispatch` from a branch builds but publishes nothing. Unverified
   against a real re-run, and the migration as a whole is unverified until a tag
   runs it: only a push to `main` exercises the rehearsal.
-- **`crates-publish@v0.5.0` copes worse with a lagging crates.io index than
-  lyr's old publish script did.** The old script waited up to 3600 s for each
-  crate in the sparse index (with `Cache-Control: no-cache`) and retried 12
-  times at 60 s on "no matching package named" / "failed to select a version",
-  because v0.1.0's index lagged its uploads by over 25 minutes. The action waits
-  600 s, sends no `no-cache` and treats those resolver errors as hard failures.
-  Impact: a partial publish of the seven-crate chain, recoverable with "Re-run
-  failed jobs" once the index catches up. The fix is upstream, in
-  kryptic-sh/actions' `crates-publish`: a retry on resolver lag and a longer,
-  uncached index wait.
 - **`tag-release-status` runs only on a `push` of a tag**, so a release re-run
   by `workflow_dispatch` from a tag gets no verdict job. Same gap as tmxr's.
 - **`build` waits for fewer jobs than gpur's.** It needs only `preflight` and
@@ -723,13 +708,13 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   Hack Nerd Font Propo; without it lyr falls back to a monospace font and logs
   that, and every icon is an empty box (seen on Windows, 2026-11-02, before
   Scoop's manifest depended on `nerd-fonts/Hack-NF-Propo`). The AUR package
-  could add `ttf-hack-nerd` to `depends` (`pkg/aur/PKGBUILD-bin.in`); the
-  Homebrew formula cannot depend on the `font-hack-nerd-font` cask, only mention
-  it in `caveats` (`pkg/homebrew/lyr.rb.in`); crates.io installs nothing. Scoop
-  aborts the install, naming `scoop bucket add nerd-fonts`, when that bucket has
-  not been added. Bundling a symbols-only Nerd Font as a last fallback would
-  draw the icons everywhere without an install, at a few MB of binary: the
-  owner's call.
+  could add `ttf-hack-nerd` to the `depends` input of the `aur-bin` job and its
+  `rehearse-release` dry run; the Homebrew formula cannot depend on the
+  `font-hack-nerd-font` cask, and the `brew-tap` action has no input for
+  `caveats`; crates.io installs nothing. Scoop aborts the install, naming
+  `scoop bucket add nerd-fonts`, when that bucket has not been added. Bundling a
+  symbols-only Nerd Font as a last fallback would draw the icons everywhere
+  without an install, at a few MB of binary: the owner's call.
 - **A click on a notification brings its application forward, on every
   platform.** The owner asked (2026-10-29): clicking a notification focuses the
   application that sent it, moving to the workspace its window is on (a

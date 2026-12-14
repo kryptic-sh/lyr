@@ -10,6 +10,10 @@ and this project adheres to
 
 ### Changed
 
+- **A prerelease tag no longer publishes to the AUR, the Homebrew tap or the
+  Scoop bucket.** makepkg rejects a hyphenated version, and the stable tap and
+  bucket should not hold a prerelease. The GitHub Release and crates.io are
+  unchanged.
 - **A release's notes are the changelog's section for the tag**, not GitHub's
   generated list of commits. The files attached are the same as before: each
   platform's archive with its `.sha256` file.

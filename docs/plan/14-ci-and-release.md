@@ -95,7 +95,8 @@ tag (Dependabot's `github-actions` ecosystem bumps it), as tmxr and gpur do
   include macOS or Windows keep `setup-rust-toolchain` until `rust-setup`
   supports them.
 - Verdicts: `ci-verdict` is `CI result` (every check job succeeds) and
-  `tag-release status` (every job succeeds on a tag).
+  `tag-release status` (every job succeeds on a tag, only `aur-bin`, `brew-tap`
+  and `scoop-bucket` may be skipped, for a prerelease).
 - Release, on a `v*` ref only (a `workflow_dispatch` from a branch publishes
   nothing). `preflight` checks the tag against the workspace version and
   dry-runs `github-release`. `build` needs `preflight` and `test`, and each leg
@@ -104,11 +105,13 @@ tag (Dependabot's `github-actions` ecosystem bumps it), as tmxr and gpur do
   the artifacts and creates the release with the changelog's notes and every
   file in one step. Then `publish-crates` (`crates-publish`, with the order from
   `cargo metadata`, in `environment: release`), then `aur-bin`, `brew-tap` and
-  `scoop-bucket` (hand-written until the shared actions exist) in
-  `environment: release`.
+  `scoop-bucket` (the shared `aur-bin`, `brew-tap` and `scoop-bucket` actions)
+  in `environment: release`. A prerelease tag skips them.
 - `rehearse-release` runs on every push to `main`: `github-release` and
   `crates-publish` in dry-run mode, so a packaging or changelog problem shows
-  before a tag.
+  before a tag. Once the current version's release exists, `aur-bin`, `brew-tap`
+  and `scoop-bucket` dry-run against it too; the bump commit's run, before its
+  tag, skips them.
 
 The `release` environment must exist, restricted to `v*` tags; it holds no
 secrets yet (see the backlog).
