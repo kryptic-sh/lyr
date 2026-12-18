@@ -947,7 +947,7 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -1021,7 +1021,7 @@ dependencies = [
  "windows-collections 0.100.0",
  "windows-core 0.100.0",
  "windows-future 0.100.0",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
  "zbus",
 ]
 
