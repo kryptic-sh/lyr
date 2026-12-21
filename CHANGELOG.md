@@ -15,8 +15,14 @@ and this project adheres to
   bucket should not hold a prerelease. The GitHub Release and crates.io are
   unchanged.
 - **A release's notes are the changelog's section for the tag**, not GitHub's
-  generated list of commits. The files attached are the same as before: each
-  platform's archive with its `.sha256` file.
+  generated list of commits. The files attached are still each platform's
+  archive with its `.sha256` file.
+
+### Removed
+
+- **Intel macOS (`x86_64-apple-darwin`) is no longer built or published.** From
+  the next release there is no Intel macOS archive on the GitHub Release, and
+  the Homebrew formula installs on Apple silicon only.
 
 ## [0.7.1] - 2026-12-09
 

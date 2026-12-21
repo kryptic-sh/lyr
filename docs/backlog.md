@@ -2089,4 +2089,6 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   x86_64 archives are checked against their `.sha256` and run with `--version`
   on their own architecture by `smoke-cross` (`ubuntu-24.04-arm`,
   `macos-15-intel`), which publishing waits on; `--version` is all it runs,
-  since neither runner has a desktop to open the bar on.
+  since neither runner has a desktop to open the bar on. Intel macOS was dropped
+  on 2026-12-22, so `smoke-cross` now covers only the Linux aarch64 archive
+  (`ubuntu-24.04-arm`).
