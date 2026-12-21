@@ -24,8 +24,8 @@ Checks only, no deploy steps. `.github/workflows/ci.yml`, triggered on
 
 Conventions carried over from tmxr: `RUSTFLAGS=-D warnings`,
 `CARGO_TERM_COLOR=always`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`, a concurrency
-group that cancels a pull request's superseded runs (only those now, see Phase
-2b), `fail-fast: false` matrices, `actions/checkout@v7`,
+group that cancels a superseded pull request or branch run, never a tag's or a
+manual run, `fail-fast: false` matrices, `actions/checkout@v7`,
 `actions-rust-lang/setup-rust-toolchain@v2` with `toolchain: stable` +
 `rustup update`, `Swatinem/rust-cache@v2` on the matrix jobs, and
 `taiki-e/install-action` for nextest; machete, deny and audit are the shared
@@ -85,18 +85,21 @@ The site entry on kryptic-sh.github.io is the owner's.
 ## Phase 2b — the shared actions
 
 The checks and the release call the shared composite actions of
-[kryptic-sh/actions](https://github.com/kryptic-sh/actions), pinned to an exact
-tag (Dependabot's `github-actions` ecosystem bumps it), as tmxr and gpur do
-(tmxr's `docs/plan/14-ci-and-release.md` describes the pattern):
+[kryptic-sh/actions](https://github.com/kryptic-sh/actions), pinned by commit
+with the release tag in a comment beside it (Dependabot's `github-actions`
+ecosystem bumps both), as tmxr and gpur do (tmxr's
+`docs/plan/14-ci-and-release.md` describes the pattern):
 
 - Checks: `cargo-deny`, `cargo-audit` and `machete` replace the hand-run tools,
   in `ci.yml` and `cron.yml`; `rust-setup` replaces the toolchain steps on the
   Linux-only jobs and follows `rust-toolchain.toml`. The matrix jobs that
   include macOS or Windows keep `setup-rust-toolchain` until `rust-setup`
   supports them.
-- Verdicts: `ci-verdict` is `CI result` (every check job succeeds) and
-  `tag-release status` (every job succeeds on a tag, only `aur-bin`, `brew-tap`
-  and `scoop-bucket` may be skipped, for a prerelease).
+- Verdicts: `ci-verdict` is `CI result` (every check job, `package`, and the
+  release jobs that run off a pull request succeed; `allow-skipped` names the
+  ones a pull request skips by design) and `tag-release status` (every job
+  succeeds on a tag, only `aur-bin`, `brew-tap` and `scoop-bucket` may be
+  skipped, for a prerelease).
 - Release, on a `v*` ref only (a `workflow_dispatch` from a branch publishes
   nothing). `preflight` checks the tag against the workspace version and
   dry-runs `github-release`. `build` needs `preflight` and `test`, and each leg
@@ -107,11 +110,11 @@ tag (Dependabot's `github-actions` ecosystem bumps it), as tmxr and gpur do
   `cargo metadata`, in `environment: release`), then `aur-bin`, `brew-tap` and
   `scoop-bucket` (the shared `aur-bin`, `brew-tap` and `scoop-bucket` actions)
   in `environment: release`. A prerelease tag skips them.
-- `rehearse-release` runs on every push to `main`: `github-release` and
-  `crates-publish` in dry-run mode, so a packaging or changelog problem shows
-  before a tag. Once the current version's release exists, `aur-bin`, `brew-tap`
-  and `scoop-bucket` dry-run against it too; the bump commit's run, before its
-  tag, skips them.
+- `rehearse-release` runs on every push to `main` and every manual run from a
+  branch: `github-release` and `crates-publish` in dry-run mode, so a packaging
+  or changelog problem shows before a tag. Once the current version's release
+  exists, `aur-bin`, `brew-tap` and `scoop-bucket` dry-run against it too; the
+  bump commit's run, before its tag, skips them.
 
 The `release` environment must exist, restricted to `v*` tags; it holds no
 secrets yet (see the backlog).

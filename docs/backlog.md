@@ -532,7 +532,8 @@ implementation follows meanwhile.
   no release; either way, recover with "Re-run failed jobs". A
   `workflow_dispatch` from a branch builds but publishes nothing. Unverified
   against a real re-run, and the migration as a whole is unverified until a tag
-  runs it: only a push to `main` exercises the rehearsal.
+  runs it: only a push to `main` or a manual run from a branch exercises the
+  rehearsal.
 - **`tag-release-status` runs only on a `push` of a tag**, so a release re-run
   by `workflow_dispatch` from a tag gets no verdict job. Same gap as tmxr's.
 - **`build` waits for fewer jobs than gpur's.** It needs only `preflight` and
