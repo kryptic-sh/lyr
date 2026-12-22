@@ -13,8 +13,7 @@ on the GPU through [crcbl](https://github.com/kryptic-sh/crcbl). Part of the
 ## What it will do
 
 - **Workspaces** on Hyprland (in its Lua dispatch form,
-  `hl.dsp.focus({ workspace = N })`), sway and niri, with Windows virtual
-  desktops and AeroSpace on macOS.
+  `hl.dsp.focus({ workspace = N })`), sway and niri, and AeroSpace on macOS.
 - **Modules:** power menu, battery, power profile, network, bluetooth, tray,
   volume, mic, clock with a calendar, and notifications, plus waybar's
   `custom/<name>` modules for a script's output. Each one works on every
@@ -58,7 +57,7 @@ yet in [docs/backlog.md](docs/backlog.md).
 # AUR (Arch Linux)
 yay -S lyr-bin
 
-# Homebrew (macOS)
+# Homebrew (macOS, Apple silicon)
 brew install kryptic-sh/tap/lyr
 
 # Scoop (Windows); nerd-fonts carries the bar's font, Hack Nerd Font Propo
@@ -172,7 +171,7 @@ crcbl's.
 | `lyr-core`    | Module state, formats, layout, draw lists, hit testing (no platform code) |
 | `lyr-render`  | Drawing the bar through crcbl's GPU layer, fonts                          |
 | `lyr-shell`   | Bar and popup windows over crcbl-shell, outputs, input                    |
-| `lyr-wm`      | Workspace backends: Hyprland, sway, niri; Windows and macOS to come       |
+| `lyr-wm`      | Workspace backends: Hyprland, sway, niri, and AeroSpace on macOS          |
 | `lyr-sources` | Module data sources per platform: audio, network, bluetooth, battery, …   |
 
 ## Contributing

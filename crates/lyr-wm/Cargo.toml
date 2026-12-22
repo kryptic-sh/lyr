@@ -1,6 +1,6 @@
 [package]
 name = "lyr-wm"
-description = "Workspace backends for lyr: Hyprland, Windows virtual desktops and AeroSpace."
+description = "Workspace backends for lyr: Hyprland, sway, niri and AeroSpace."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
