@@ -1,5 +1,4 @@
 avoid-breaking-exported-api = false
-msrv = "1.98"
 # A console child started by a process with no console of its own gets a
 # window on Windows; `apps/lyr/src/exec.rs` starts every child lyr runs with
 # none. A library crate's own children run only where no console can open.

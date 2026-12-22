@@ -14,4 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/cargo-deny@db415710c9b71ae6232411e1f7bdc665f568bb4c # v0.7.0
+      - uses: kryptic-sh/actions/cargo-deny@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1

@@ -17,6 +17,18 @@ and this project adheres to
 - **A release's notes are the changelog's section for the tag**, not GitHub's
   generated list of commits. The files attached are still each platform's
   archive with its `.sha256` file.
+- **The AUR package's maintainer is now `mxaddict <mxaddict@kryptic.sh>`**, in
+  place of `kryptic.sh <hello at kryptic dot sh>`. The AUR repository's
+  `LICENSE`, which covers its package sources (the `PKGBUILD`), is now the 0BSD
+  license Arch's RFC 40 puts them under, not a copy of lyr's MIT license; lyr
+  itself is still MIT.
+- **One description everywhere:** crates.io (`lyr-bin`), the Homebrew formula,
+  the Scoop manifest and `lyr --help` now all say "Desktop status bar for Linux
+  (Wayland), Windows and macOS", and the AUR package says the same followed by
+  "(binary release)", all taken from `lyr-bin`'s `Cargo.toml`, in place of the
+  wording each had.
+- **Every crate on crates.io now ships the MIT `LICENSE` text** beside its
+  sources.
 
 ### Removed
 

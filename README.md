@@ -1,7 +1,7 @@
 # lyr
 
-A desktop status bar for Linux (Wayland), Windows and macOS: a waybar
-replacement. Rust binary.
+Desktop status bar for Linux (Wayland), Windows and macOS: a waybar replacement.
+Rust binary.
 
 [![CI](https://github.com/kryptic-sh/lyr/actions/workflows/ci.yml/badge.svg)](https://github.com/kryptic-sh/lyr/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
 [package]
 name = "lyr-bin"
-description = "A desktop status bar for Linux (Wayland), Windows and macOS."
+description = "Desktop status bar for Linux (Wayland), Windows and macOS"
 keywords = ["waybar", "statusbar", "wayland", "hyprland", "desktop"]
 categories = ["gui"]
 version.workspace = true
@@ -14,6 +14,17 @@ readme.workspace = true
 [[bin]]
 name = "lyr"
 path = "src/main.rs"
+
+# Read by kryptic-sh/actions' aur-bin and scoop-bucket for what Cargo has no
+# field for.
+[package.metadata.kryptic.aur]
+# Linked: glibc and libgcc. Opened at run time (crcbl's dlopen): the Wayland
+# client library, the Vulkan loader, xkbcommon and fontconfig.
+depends = ["glibc", "gcc-libs", "wayland", "vulkan-icd-loader", "libxkbcommon", "fontconfig"]
+
+[package.metadata.kryptic.scoop]
+# The default font, Hack Nerd Font Propo, from the nerd-fonts bucket.
+depends = ["nerd-fonts/Hack-NF-Propo"]
 
 [dependencies]
 anyhow = { version = "1.0.105" }

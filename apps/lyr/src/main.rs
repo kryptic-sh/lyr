@@ -1,4 +1,4 @@
-//! `lyr` — a desktop status bar.
+//! `lyr` — desktop status bar for Linux (Wayland), Windows and macOS.
 //!
 //! With no command it runs the bar ([`bar::run`]); any other command is sent
 //! to the running bar over its control socket ([`control`]). See `docs/plan/`
@@ -40,7 +40,7 @@ use lyr_core::control::{Event, Panel, Request};
 #[command(
     name = "lyr",
     version,
-    about = "A desktop status bar for Linux (Wayland), Windows and macOS",
+    about,
     after_help = "With no command, lyr starts the bar."
 )]
 struct Cli {

@@ -1,7 +1,7 @@
 # lyr plan — index
 
-lyr is a Rust desktop status bar, a waybar replacement, for Linux (Wayland),
-Windows and macOS. It is built on crcbl's shell and GPU layers and ships the
+lyr is a desktop status bar for Linux (Wayland), Windows and macOS: a waybar
+replacement, in Rust. It is built on crcbl's shell and GPU layers and ships the
 owner's waybar setup as its defaults.
 
 Section numbers are document identity. Build order is

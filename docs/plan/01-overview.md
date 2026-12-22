@@ -2,9 +2,10 @@
 
 ## What lyr is
 
-`lyr` is a desktop status bar written in Rust: a waybar replacement. It draws
-one bar per monitor with three zones of modules (workspaces, audio, network,
-clock and so on), is driven entirely by events, and renders on the GPU.
+`lyr` is a desktop status bar for Linux (Wayland), Windows and macOS: a waybar
+replacement, written in Rust. It draws one bar per monitor with three zones of
+modules (workspaces, audio, network, clock and so on), is driven entirely by
+events, and renders on the GPU.
 
 It targets **Linux (Wayland), Windows and macOS** as first-class platforms.
 Linux is where it replaces waybar. On Windows and macOS it is the same bar, with

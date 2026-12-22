@@ -709,8 +709,8 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   Hack Nerd Font Propo; without it lyr falls back to a monospace font and logs
   that, and every icon is an empty box (seen on Windows, 2026-11-02, before
   Scoop's manifest depended on `nerd-fonts/Hack-NF-Propo`). The AUR package
-  could add `ttf-hack-nerd` to the `depends` input of the `aur-bin` job and its
-  `rehearse-release` dry run; the Homebrew formula cannot depend on the
+  could add `ttf-hack-nerd` to the `depends` of lyr-bin's
+  `[package.metadata.kryptic.aur]`; the Homebrew formula cannot depend on the
   `font-hack-nerd-font` cask, and the `brew-tap` action has no input for
   `caveats`; crates.io installs nothing. Scoop aborts the install, naming
   `scoop bucket add nerd-fonts`, when that bucket has not been added. Bundling a
