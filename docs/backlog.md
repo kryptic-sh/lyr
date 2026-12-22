@@ -511,12 +511,12 @@ implementation follows meanwhile.
   release of the current version, which does not exist until the tag, so the
   step that finds no release skips them with a notice. The first run of those
   channels against a new version is the real one.
-- **`rust-setup` is used on the Linux-only jobs only** (`fmt`, `nerd-font`,
-  `render`, `sway-e2e`, `hyprland-e2e`, `package`, `publish-crates`,
-  `rehearse-release`). The matrix jobs that include macOS or Windows (`clippy`,
-  `test`, `leak-guard`, `smoke`, `build`) keep `setup-rust-toolchain`,
-  `rustup update` and `rust-cache`, because the shared actions are Linux-only.
-  Move them once kryptic-sh/actions supports macOS and Windows.
+- **`build` does not use the shared toolchain action** (2026-12-22): it keeps
+  `setup-rust-toolchain`, `rustup update` and `rust-cache`. The check jobs run
+  `rust-checks` and the other Linux jobs that need a toolchain `rust-setup`,
+  which kryptic-sh/actions now runs on macOS and Windows too, so `build` could
+  move to it. Not done: it is the job that makes the release binaries, and was
+  left as it was when the check jobs were merged.
 - **The `release` environment holds no secrets yet.** It exists with a `v*` tag
   deployment policy; `publish-crates`, `aur-bin`, `brew-tap` and `scoop-bucket`
   run in it, so until it has them they fall back to the repo and org secrets.
@@ -536,10 +536,11 @@ implementation follows meanwhile.
   rehearsal.
 - **`tag-release-status` runs only on a `push` of a tag**, so a release re-run
   by `workflow_dispatch` from a tag gets no verdict job. Same gap as tmxr's.
-- **`build` waits for fewer jobs than gpur's.** It needs only `preflight` and
-  `test`, not every check job, so a push to `main` is not held back by the
-  30-minute `hyprland-e2e`; `github-release` needs every check job, `build`,
-  `smoke-cross` and `package`, so nothing is public while one is red.
+- **`build` waits for fewer jobs than gpur's.** It needs only `preflight`,
+  `linux`, `windows` and `macos`, not every check job, so a push to `main` is
+  not held back by the 30-minute `hyprland-e2e`; `github-release` needs every
+  check job, `build`, `smoke-cross` and `package`, so nothing is public while
+  one is red.
 - **`ci-result` is new** (the job named `CI result`, `ci-verdict` over every
   check job). Whether branch protection requires it was not checked; that is the
   owner's setting.
@@ -648,13 +649,12 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   - What exists: `.github/workflows/ci.yml` runs on `pull_request`, on pushes to
     `main` and `v*` tags, and on `workflow_dispatch`; its `concurrency` group
     cancels an older run of the same PR or branch, but never a tag's. No job
-    filters by path: `fmt`, `clippy`, `machete`, `deny`, `audit`, the three-OS
-    `test` matrix, `leak-guard`, `smoke`, `nerd-font`, `render`, `sway-e2e` and
-    `package` run on every pull request; only `build` (and so `smoke-cross`,
-    which needs it) is left out of pull requests
-    (`if: github.event_name != 'pull_request'`). `github-release` needs every
-    check job and runs only for a `v*` tag; the publish jobs after it need it.
-    `ci-result` is the one job to require, over every check job.
+    filters by path: `linux`, `windows`, `macos`, `sway-e2e`, `hyprland-e2e` and
+    `package` run on every pull request; `preflight`, `build` (and so
+    `smoke-cross`, which needs it) and `rehearse-release` are left out of pull
+    requests (`github.event_name != 'pull_request'`). `github-release` needs
+    every check job and runs only for a `v*` tag; the publish jobs after it need
+    it. `ci-result` is the one job to require, over every check job.
     `.github/workflows/cron.yml` runs `deny` every Monday at 06:00 UTC.
   - How, without a new dependency: a first job lists the PR's changed files
     against its base (`git diff --name-only`) and maps them to the jobs that

@@ -555,7 +555,7 @@ mod tests {
     const ROUNDING: u8 = 1;
 
     #[test]
-    #[ignore = "needs a Vulkan driver; CI's render job runs it on lavapipe"]
+    #[ignore = "needs a Vulkan driver; CI's linux job runs it on lavapipe"]
     fn a_bar_draws_as_its_reference_image() {
         let reference = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/surface/a_bar.png");
         let mut surface = Surface::offscreen((240, 40), 1.0).expect("an offscreen surface");

@@ -1,13 +1,16 @@
 name: CI
 
-# fmt, clippy, tests and a smoke run on Linux, macOS and Windows, dependency
-# hygiene, and the release: binaries built on every push to main, on `v*` tags
-# and on manual runs, and the release rehearsed on pushes to main and manual
-# branch runs; on a `v*` tag the GitHub Release with its notes and every
-# archive, then crates.io, then the AUR, Homebrew and Scoop. The
-# checks and the release steps that have one are the shared actions of
-# kryptic-sh/actions, pinned by commit with the release tag beside it, as in
-# tmxr's pipeline; see docs/plan/14-ci-and-release.md.
+# The checks that run on every OS (clippy, tests, a smoke run, the leak guard)
+# are one job each for Linux, macOS and Windows, with formatting, dependency
+# hygiene, the Nerd Font glyphs and the offscreen render in the Linux one; the
+# sway and Hyprland suites and the packaging check are Linux jobs of their own.
+# And the release: binaries built on every push to main, on `v*` tags and on
+# manual runs, and the release rehearsed on pushes to main and manual branch
+# runs; on a `v*` tag the GitHub Release with its notes and every archive, then
+# crates.io, then the AUR, Homebrew and Scoop. The checks and the release steps
+# that have one are the shared actions of kryptic-sh/actions, pinned by commit
+# with the release tag beside it, as in tmxr's pipeline; see
+# docs/plan/14-ci-and-release.md.
 #
 # Release jobs live in this file (not an `on: release` workflow) because
 # releases created with GITHUB_TOKEN do not fire downstream triggers.
@@ -42,105 +45,115 @@ concurrency:
     github.ref_type == 'branch') }}
 
 jobs:
-  fmt:
-    name: rustfmt
+  # The checks that run on every OS are one job per OS, because macOS runners
+  # are scarce and a job per check queues for one each time. `rust-checks` runs
+  # clippy, the build, the tests and the doc tests; the steps after it run even
+  # when one of those failed. Rustfmt, cargo-machete, cargo-deny and cargo-audit
+  # give the same verdict on every OS, so only this job runs them. cargo-audit
+  # fails only on real vulnerabilities; unmaintained and yanked advisories are
+  # warnings, matching deny.toml's policy. Two checks are Linux's alone: the
+  # Nerd Font glyphs, and a bar drawn offscreen.
+  linux:
+    name: Linux (fmt, clippy, tests, smoke, fonts, render, leak guard, deps)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      # The leak guard looks for files newer than this under lyr's real
+      # directories. It is made before the first test run, not in the guard, so
+      # that what a test writes only when it is missing, and so would not write
+      # again in the guard's own run, still shows.
+      - &leak-marker
+        name: Mark the start for the leak guard
+        shell: bash
+        run: touch "$RUNNER_TEMP/leak-marker"
+      - id: checks
+        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
         with:
-          components: rustfmt
-          cache: 'false'
-      - run: cargo fmt --all --check
-
-  clippy:
-    name: clippy ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
+          all-features: 'true'
+          extra-clippy-args: --all-features
+          nextest-args: --no-fail-fast --no-tests=warn
+          cache-on-failure: 'false'
+          fmt: 'true'
+          machete: 'true'
+          deny: 'true'
+          audit: 'true'
+      - &smoke
+        name: Build the binary, then run --version and --help
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p lyr-bin
+          cargo run --locked -p lyr-bin -- --version
+          cargo run --locked -p lyr-bin -- --help
+      # The defaults' Nerd Font glyphs against the font they name (plan 04,
+      # M1's check): Hack Nerd Font Propo from Nerd Fonts' release, pinned, its
+      # fallback faces left unread until text needs them, and its bold, italic
+      # and bold italic faces until text in that style does. The tests are
+      # #[ignore]d everywhere else, since no runner has the font. It is
+      # installed after `rust-checks`, so the checks there run without it.
+      - name: Install Hack Nerd Font Propo
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        run: |
+          fonts="$HOME/.local/share/fonts"
+          mkdir -p "$fonts"
+          curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Hack.tar.xz \
+            | tar -xJ -C "$fonts" --wildcards 'HackNerdFontPropo-*.ttf'
+          fc-cache -f "$fonts"
+          fc-list | grep -q 'Hack Nerd Font Propo'
+      - name: Check the Nerd Font glyphs
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        run:
+          cargo test --locked -p lyr-render --lib -- --ignored --exact
+          fonts::tests::the_bar_font_has_every_glyph_the_defaults_draw
+          fonts::tests::no_fallback_face_is_read_until_text_needs_it
+          fonts::tests::a_style_s_face_is_read_when_text_in_that_style_is_first_measured
+      # A bar drawn offscreen on lavapipe, Mesa's CPU Vulkan driver, and read
+      # back, against the reference image in lyr-render. Linux only: GPU and
+      # software rasterisation differ per platform (docs/plan/13-testing.md).
+      # The test is #[ignore]d everywhere else, since it needs a Vulkan driver.
+      # The driver too is installed after `rust-checks`.
+      - name: Install lavapipe
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        run:
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          mesa-vulkan-drivers libvulkan1
+      # Found rather than named: distributions disagree about the file, and
+      # Mesa 25.2 on Ubuntu 24.04 ships lvp_icd.json, not
+      # lvp_icd.x86_64.json. The loader reports a missing driver and a
+      # refused one alike, as ERROR_INCOMPATIBLE_DRIVER; its log says which.
+      - name: Draw a bar on lavapipe
+        id: render
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        run: |
+          icd=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json)
+          test -f "$icd"
+          VK_DRIVER_FILES="$icd" cargo test --locked -p lyr-render --lib \
+            -- --ignored --exact surface::tests::a_bar_draws_as_its_reference_image
+        env:
+          VK_LOADER_DEBUG: error,warn
+      - name: Keep the bar drawn
+        if: ${{ !cancelled() && steps.render.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          toolchain: stable
-          components: clippy
-          cache: false
-      - run: rustup update --no-self-update stable
-      - uses: Swatinem/rust-cache@v2
-      - run:
-          cargo clippy --workspace --all-targets --all-features --locked -- -D
-          warnings
-
-  machete:
-    name: cargo-machete (unused deps)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/machete@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
-
-  deny:
-    name: cargo-deny
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/cargo-deny@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
-
-  audit:
-    name: cargo-audit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      # Fails only on real vulnerabilities; unmaintained and yanked
-      # advisories are warnings, matching deny.toml's policy.
-      - uses: kryptic-sh/actions/cargo-audit@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
-
-  test:
-    name: test ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          toolchain: stable
-          cache: false
-      - run: rustup update --no-self-update stable
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@nextest
-      - run:
-          cargo nextest run --workspace --all-features --locked --no-fail-fast
-          --no-tests=warn
-      - run: cargo test --workspace --doc --all-features --locked
-
-  # tmxr's guard: the suite again with $HOME and the XDG directories pointed
-  # at an empty sentinel, failing if a test writes there or into lyr's real
-  # directories.
-  leak-guard:
-    name: no test writes real user state ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          toolchain: stable
-          cache: false
-      - run: rustup update --no-self-update stable
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@nextest
-      - shell: bash
+          name: a_bar-drawn
+          path: /tmp/lyr-render-a_bar.png
+          if-no-files-found: ignore
+      # tmxr's guard: the suite again with $HOME and the XDG directories pointed
+      # at an empty sentinel, failing if a test writes there or into lyr's real
+      # directories. lyr's config, state and logs are in the XDG directories on
+      # every OS (hjkl-xdg), so the same paths serve all three. It is a second
+      # run of the suite because the one in `rust-checks` shares its environment
+      # with the toolchain, the cache and the other tools, which write to the
+      # home directory themselves.
+      - &leak-guard
+        name: No test writes real user state
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        shell: bash
         run: |
           set -euo pipefail
           sentinel=$(mktemp -d)
-          marker=$(mktemp)
+          marker="$RUNNER_TEMP/leak-marker"
           if command -v cygpath >/dev/null; then sentinel=$(cygpath -m "$sentinel"); fi
           # cargo and rustup find their own homes through $HOME: pin the real ones.
           export CARGO_HOME=${CARGO_HOME:-$HOME/.cargo} RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}
@@ -159,87 +172,45 @@ jobs:
             if [ -e "$real_home/$d" ]; then leaked+=$(find "$real_home/$d" -newer "$marker"); fi
           done
           if [ -n "$leaked" ]; then
-            echo "tests wrote outside their own directories:" >&2
+            echo "the tests or the smoke run wrote outside their own directories:" >&2
             echo "$leaked" >&2
             exit 1
           fi
           echo "leak guard: nothing written to the sentinel home or lyr's real dirs"
           exit "$tests"
 
-  smoke:
-    name: build + smoke ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+  # `windows` and `macos` run the `linux` job's checks that depend on the OS.
+  windows:
+    name: Windows (clippy, tests, smoke, leak guard)
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - *leak-marker
+      - id: checks
+        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
         with:
-          toolchain: stable
-          cache: false
-      - run: rustup update --no-self-update stable
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo build --locked -p lyr-bin
-      - run: cargo run --locked -p lyr-bin -- --version
-      - run: cargo run --locked -p lyr-bin -- --help
+          all-features: 'true'
+          extra-clippy-args: --all-features
+          nextest-args: --no-fail-fast --no-tests=warn
+          cache-on-failure: 'false'
+      - *smoke
+      - *leak-guard
 
-  # The defaults' Nerd Font glyphs against the font they name (plan 04, M1's
-  # check): Hack Nerd Font Propo from Nerd Fonts' release, pinned, and its
-  # fallback faces left unread until text needs them. The tests are
-  # #[ignore]d everywhere else, since no runner has the font.
-  nerd-font:
-    name: nerd font glyphs
-    runs-on: ubuntu-latest
+  macos:
+    name: macOS (clippy, tests, smoke, leak guard)
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
-      - name: Install Hack Nerd Font Propo
-        run: |
-          fonts="$HOME/.local/share/fonts"
-          mkdir -p "$fonts"
-          curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Hack.tar.xz \
-            | tar -xJ -C "$fonts" --wildcards 'HackNerdFontPropo-*.ttf'
-          fc-cache -f "$fonts"
-          fc-list | grep -q 'Hack Nerd Font Propo'
-      - run:
-          cargo test --locked -p lyr-render --lib -- --ignored --exact
-          fonts::tests::the_bar_font_has_every_glyph_the_defaults_draw
-          fonts::tests::no_fallback_face_is_read_until_text_needs_it
-
-  # A bar drawn offscreen on lavapipe, Mesa's CPU Vulkan driver, and read
-  # back, against the reference image in lyr-render. Linux only: GPU and
-  # software rasterisation differ per platform (docs/plan/13-testing.md).
-  # The test is #[ignore]d everywhere else, since it needs a Vulkan driver.
-  render:
-    name: render on lavapipe
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
-      - name: Install lavapipe
-        run:
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends
-          mesa-vulkan-drivers libvulkan1
-      # Found rather than named: distributions disagree about the file, and
-      # Mesa 25.2 on Ubuntu 24.04 ships lvp_icd.json, not
-      # lvp_icd.x86_64.json. The loader reports a missing driver and a
-      # refused one alike, as ERROR_INCOMPATIBLE_DRIVER; its log says which.
-      - run: |
-          icd=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json)
-          test -f "$icd"
-          VK_DRIVER_FILES="$icd" cargo test --locked -p lyr-render --lib \
-            -- --ignored --exact surface::tests::a_bar_draws_as_its_reference_image
-        env:
-          VK_LOADER_DEBUG: error,warn
-      - name: Keep the bar drawn
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - *leak-marker
+      - id: checks
+        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
         with:
-          name: a_bar-drawn
-          path: /tmp/lyr-render-a_bar.png
-          if-no-files-found: ignore
+          all-features: 'true'
+          extra-clippy-args: --all-features
+          nextest-args: --no-fail-fast --no-tests=warn
+          cache-on-failure: 'false'
+      - *smoke
+      - *leak-guard
 
   # lyr_wm::sway against a real sway: headless (wlroots' headless backend,
   # two virtual outputs, no GPU or input devices), in a private
@@ -614,7 +585,7 @@ jobs:
   # with assets missing.
   build:
     name: Build ${{ matrix.target }} (dry run; publishes on v* tags)
-    needs: [preflight, test]
+    needs: [preflight, linux, windows, macos]
     if: github.event_name != 'pull_request'
     runs-on: ${{ matrix.os }}
     permissions:
@@ -797,16 +768,9 @@ jobs:
         build,
         smoke-cross,
         package,
-        fmt,
-        clippy,
-        machete,
-        deny,
-        audit,
-        test,
-        leak-guard,
-        smoke,
-        nerd-font,
-        render,
+        linux,
+        windows,
+        macos,
         sway-e2e,
         hyprland-e2e,
       ]
@@ -832,16 +796,9 @@ jobs:
     name: Publish to crates.io
     needs:
       [
-        fmt,
-        clippy,
-        machete,
-        deny,
-        audit,
-        test,
-        leak-guard,
-        smoke,
-        nerd-font,
-        render,
+        linux,
+        windows,
+        macos,
         sway-e2e,
         hyprland-e2e,
         package,
@@ -974,7 +931,7 @@ jobs:
     if: >-
       github.event_name != 'pull_request' && !startsWith(github.ref,
       'refs/tags/v')
-    needs: [fmt, clippy, test, deny]
+    needs: [linux, windows, macos]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -1057,16 +1014,9 @@ jobs:
     name: CI result
     needs:
       [
-        fmt,
-        clippy,
-        machete,
-        deny,
-        audit,
-        test,
-        leak-guard,
-        smoke,
-        nerd-font,
-        render,
+        linux,
+        windows,
+        macos,
         sway-e2e,
         hyprland-e2e,
         package,
@@ -1091,16 +1041,9 @@ jobs:
     needs:
       [
         preflight,
-        fmt,
-        clippy,
-        machete,
-        deny,
-        audit,
-        test,
-        leak-guard,
-        smoke,
-        nerd-font,
-        render,
+        linux,
+        windows,
+        macos,
         sway-e2e,
         hyprland-e2e,
         package,

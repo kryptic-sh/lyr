@@ -10,26 +10,27 @@ checks now, release jobs at the first release.
 Checks only, no deploy steps. `.github/workflows/ci.yml`, triggered on
 `pull_request`, `push` to `main` and `v*` tags, and `workflow_dispatch`:
 
-| Job          | Runs on                  | What                                                                                                                                         |
-| ------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fmt`        | ubuntu                   | `cargo fmt --all --check`                                                                                                                    |
-| `clippy`     | ubuntu / macos / windows | `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`                                                              |
-| `test`       | ubuntu / macos / windows | `cargo nextest run --workspace --all-features --locked --no-fail-fast` + doctests                                                            |
-| `smoke`      | ubuntu / macos / windows | build, `lyr --version`, `lyr --help`                                                                                                         |
-| `leak-guard` | ubuntu / macos / windows | the suite with `$HOME` and the XDG directories at an empty sentinel; fails if a test writes there or into lyr's real directories (tmxr's)    |
-| `sway-e2e`   | ubuntu                   | `lyr_wm::sway`'s ignored test against a headless sway with two outputs, started in a private `XDG_RUNTIME_DIR` as crcbl's Wayland suite does |
-| `machete`    | ubuntu                   | unused dependencies                                                                                                                          |
-| `deny`       | ubuntu                   | `cargo deny --all-features check` (licenses, bans, sources, advisories)                                                                      |
-| `audit`      | ubuntu                   | `cargo audit`                                                                                                                                |
+| Job        | Runs on | What                                                                                                                                         |
+| ---------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linux`    | ubuntu  | `rust-checks` with fmt, machete, deny and audit; smoke run, Nerd Font glyphs, lavapipe render, leak guard                                    |
+| `windows`  | windows | `rust-checks`; smoke run, leak guard                                                                                                         |
+| `macos`    | macos   | as `windows`                                                                                                                                 |
+| `sway-e2e` | ubuntu  | `lyr_wm::sway`'s ignored test against a headless sway with two outputs, started in a private `XDG_RUNTIME_DIR` as crcbl's Wayland suite does |
+
+`rust-checks` runs clippy, the build, nextest and the doctests; on Linux also
+`cargo fmt`, `cargo machete`, `cargo deny` (licenses, bans, sources, advisories)
+and `cargo audit`. The smoke run builds `lyr-bin` and runs `lyr --version` and
+`lyr --help`. The leak guard (tmxr's) runs the suite with `$HOME` and the XDG
+directories at an empty sentinel, and fails if a test writes there or into lyr's
+real directories.
 
 Conventions carried over from tmxr: `RUSTFLAGS=-D warnings`,
 `CARGO_TERM_COLOR=always`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`, a concurrency
 group that cancels a superseded pull request or branch run, never a tag's or a
-manual run, `fail-fast: false` matrices, `actions/checkout@v7`,
-`actions-rust-lang/setup-rust-toolchain@v2` with `toolchain: stable` +
-`rustup update`, `Swatinem/rust-cache@v2` on the matrix jobs, and
-`taiki-e/install-action` for nextest; machete, deny and audit are the shared
-actions now (Phase 2b).
+manual run, `fail-fast: false` matrices and `actions/checkout@v7`. The check
+jobs and their machete, deny and audit runs are the shared actions now (Phase
+2b); `build` keeps `actions-rust-lang/setup-rust-toolchain@v2` with
+`toolchain: stable` + `rustup update` and `Swatinem/rust-cache@v2`.
 
 Also: `.github/workflows/cron.yml` (`cargo deny` on Mondays at 06:00 UTC),
 `.github/dependabot.yml`, `CODEOWNERS`, the PR and issue templates, and
@@ -71,7 +72,9 @@ tmxr's release jobs, renamed for lyr, in `.github/workflows/ci.yml`:
   `scoop-bucket` (`kryptic-sh/scoop-bucket`), and the `tag-release-status`
   aggregate that fails the tag run if any job did not succeed; see Phase 2b for
   how they are wired.
-- `pkg/` templates: `aur/`, `homebrew/`, `scoop/`. The AUR package depends on
+- `pkg/aur/` holds only the `.gitignore` the AUR repository keeps: there are no
+  package templates, as the shared actions generate the PKGBUILD, the formula
+  and the manifest from `lyr-bin`'s `Cargo.toml`. The AUR package depends on
   what lyr opens at run time: `wayland`, `vulkan-icd-loader`, `libxkbcommon` and
   `fontconfig`.
 
@@ -89,11 +92,12 @@ with the release tag in a comment beside it (Dependabot's `github-actions`
 ecosystem bumps both), as tmxr and gpur do (tmxr's
 `docs/plan/14-ci-and-release.md` describes the pattern):
 
-- Checks: `cargo-deny`, `cargo-audit` and `machete` replace the hand-run tools,
-  in `ci.yml` and `cron.yml`; `rust-setup` replaces the toolchain steps on the
-  Linux-only jobs and follows `rust-toolchain.toml`. The matrix jobs that
-  include macOS or Windows keep `setup-rust-toolchain` until `rust-setup`
-  supports them.
+- Checks: `linux`, `windows` and `macos` each run `rust-checks`, which installs
+  the toolchain as `rust-setup` does, following `rust-toolchain.toml`, and runs
+  the cargo checks, on Linux with machete, deny and audit; `cron.yml` runs the
+  `cargo-deny` action. `rust-setup` replaces the toolchain steps in `sway-e2e`,
+  `hyprland-e2e`, `package`, `publish-crates` and `rehearse-release`. `build`
+  keeps `setup-rust-toolchain`.
 - Verdicts: `ci-verdict` is `CI result` (every check job, `package`, and the
   release jobs that run off a pull request succeed; `allow-skipped` names the
   ones a pull request skips by design) and `tag-release status` (every job
@@ -101,14 +105,15 @@ ecosystem bumps both), as tmxr and gpur do (tmxr's
   skipped, for a prerelease).
 - Release, on a `v*` ref only (a `workflow_dispatch` from a branch publishes
   nothing). `preflight` checks the tag against the workspace version and
-  dry-runs `github-release`. `build` needs `preflight` and `test`, and each leg
-  only uploads a workflow artifact (archive and `.sha256`). `github-release`
-  needs `build`, `smoke-cross`, `package` and every check job, then downloads
-  the artifacts and creates the release with the changelog's notes and every
-  file in one step. Then `publish-crates` (`crates-publish`, with the order from
-  `cargo metadata`, in `environment: release`), then `aur-bin`, `brew-tap` and
-  `scoop-bucket` (the shared `aur-bin`, `brew-tap` and `scoop-bucket` actions)
-  in `environment: release`. A prerelease tag skips them.
+  dry-runs `github-release`. `build` needs `preflight`, `linux`, `windows` and
+  `macos`, and each leg only uploads a workflow artifact (archive and
+  `.sha256`). `github-release` needs `build`, `smoke-cross`, `package` and every
+  check job, then downloads the artifacts and creates the release with the
+  changelog's notes and every file in one step. Then `publish-crates`
+  (`crates-publish`, with the order from `cargo metadata`, in
+  `environment: release`), then `aur-bin`, `brew-tap` and `scoop-bucket` (the
+  shared `aur-bin`, `brew-tap` and `scoop-bucket` actions) in
+  `environment: release`. A prerelease tag skips them.
 - `rehearse-release` runs on every push to `main` and every manual run from a
   branch: `github-release` and `crates-publish` in dry-run mode, so a packaging
   or changelog problem shows before a tag. Once the current version's release

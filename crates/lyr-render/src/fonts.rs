@@ -111,7 +111,7 @@ mod tests {
     use crate::text::Text;
 
     #[test]
-    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's nerd-font job installs it"]
+    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's linux job installs it"]
     fn the_bar_font_has_every_glyph_the_defaults_draw() {
         let family = from_sources(None, Platform::current())
             .expect("the defaults")
@@ -130,7 +130,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's nerd-font job installs it"]
+    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's linux job installs it"]
     fn no_fallback_face_is_read_until_text_needs_it() {
         let family = from_sources(None, Platform::current())
             .expect("the defaults")
@@ -146,7 +146,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's nerd-font job installs it"]
+    #[ignore = "needs the defaults' font (Hack Nerd Font Propo) installed; CI's linux job installs it"]
     fn a_style_s_face_is_read_when_text_in_that_style_is_first_measured() {
         let family = from_sources(None, Platform::current())
             .expect("the defaults")
