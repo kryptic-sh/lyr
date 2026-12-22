@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: touch "$RUNNER_TEMP/leak-marker"
       - id: checks
-        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           all-features: 'true'
           extra-clippy-args: --all-features
@@ -78,7 +78,7 @@ jobs:
           deny: 'true'
           audit: 'true'
       - &smoke
-        name: Build the binary, then run --version and --help
+        name: Build the binary, then run --version, --help and the doc flags
         if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
         shell: bash
         run: |
@@ -86,6 +86,24 @@ jobs:
           cargo build --locked -p lyr-bin
           cargo run --locked -p lyr-bin -- --version
           cargo run --locked -p lyr-bin -- --help
+          lyr=./target/debug/lyr
+          for shell in bash zsh fish powershell elvish; do
+            out=$("$lyr" --completions "$shell")
+            [ -n "$out" ] || { echo "::error::--completions $shell printed nothing"; exit 1; }
+          done
+          out=$("$lyr" --man)
+          grep -q '^\.TH lyr 1 ' <<<"$out" || { echo "::error::--man printed no lyr(1) page"; exit 1; }
+          pages=$(mktemp -d)
+          out=$("$lyr" --man-dir "$pages")
+          [ -z "$out" ] || { echo "::error::--man-dir printed: $out"; exit 1; }
+          for page in lyr lyr-reload lyr-import-waybar; do
+            [ -s "$pages/$page.1" ] || { echo "::error::--man-dir wrote no $page.1"; exit 1; }
+          done
+          "$lyr" --man | cmp - "$pages/lyr.1"
+          if "$lyr" --man-dir "$pages/missing"; then
+            echo "::error::--man-dir into a missing directory succeeded"
+            exit 1
+          fi
       # The defaults' Nerd Font glyphs against the font they name (plan 04,
       # M1's check): Hack Nerd Font Propo from Nerd Fonts' release, pinned, its
       # fallback faces left unread until text needs them, and its bold, italic
@@ -187,13 +205,21 @@ jobs:
       - uses: actions/checkout@v7
       - *leak-marker
       - id: checks
-        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           all-features: 'true'
           extra-clippy-args: --all-features
           nextest-args: --no-fail-fast --no-tests=warn
           cache-on-failure: 'false'
       - *smoke
+      # The form the README and the Scoop note give, which pipes stdout.
+      - name: Load the PowerShell completions
+        if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
+        shell: pwsh
+        run: |
+          $script = ./target/debug/lyr.exe --completions powershell | Out-String
+          if ($script -notmatch 'Register-ArgumentCompleter') { Write-Error "piped --completions powershell returned no completer"; exit 1 }
+          Invoke-Expression $script
       - *leak-guard
 
   macos:
@@ -203,7 +229,7 @@ jobs:
       - uses: actions/checkout@v7
       - *leak-marker
       - id: checks
-        uses: kryptic-sh/actions/rust-checks@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           all-features: 'true'
           extra-clippy-args: --all-features
@@ -224,7 +250,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/rust-setup@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
       - name: Install sway and foot
         timeout-minutes: 10
         run:
@@ -487,7 +513,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/rust-setup@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           cache-shared-key: hyprland-e2e
       # The runner's kernel builds vkms as a module, in the `-extra` package
@@ -573,7 +599,7 @@ jobs:
             exit 1
           fi
       - if: startsWith(github.ref, 'refs/tags/v')
-        uses: kryptic-sh/actions/github-release@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/github-release@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           dry-run: 'true'
 
@@ -745,7 +771,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/rust-setup@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
       - run: cargo package --workspace --locked
 
   # Creates the GitHub release in one step, once every build leg and every
@@ -788,7 +814,7 @@ jobs:
           pattern: lyr-*
           merge-multiple: true
           path: dist
-      - uses: kryptic-sh/actions/github-release@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/github-release@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           files: dist/*
 
@@ -818,14 +844,14 @@ jobs:
           persist-credentials: false
       # crates-publish needs cargo 1.90 or later, which the stable that
       # rust-setup installs is. No cache: the verify builds are one-offs.
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/rust-setup@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           # Empty, so the toolchain action does not add its own warnings
           # setting; the workflow-level `RUSTFLAGS` still applies, so
           # warnings still fail the publish build, as in the check jobs.
           build-warnings: ''
           cache: 'false'
-      - uses: kryptic-sh/actions/crates-publish@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/crates-publish@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
       # The action returns once the sparse index lists the version; this
@@ -870,7 +896,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: kryptic-sh/actions/aur-bin@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/aur-bin@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           ssh-key: ${{ secrets.AUR_SSH_KEY }}
           package: lyr-bin
@@ -891,7 +917,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: kryptic-sh/actions/brew-tap@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/brew-tap@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           ssh-key: ${{ secrets.BREW_SSH_KEY }}
           package: lyr-bin
@@ -911,7 +937,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: kryptic-sh/actions/scoop-bucket@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/scoop-bucket@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           ssh-key: ${{ secrets.SCOOP_SSH_KEY }}
           package: lyr-bin
@@ -942,7 +968,7 @@ jobs:
           persist-credentials: false
       # Same setting as publish-crates, so the rehearsal builds with the same
       # flags.
-      - uses: kryptic-sh/actions/rust-setup@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/rust-setup@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           build-warnings: ''
           cache: 'false'
@@ -951,11 +977,11 @@ jobs:
         run: |
           crate=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="lyr-bin") | .version')
           echo "tag=v$crate" >> "$GITHUB_OUTPUT"
-      - uses: kryptic-sh/actions/github-release@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/github-release@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           tag: ${{ steps.version.outputs.tag }}
           dry-run: 'true'
-      - uses: kryptic-sh/actions/crates-publish@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/crates-publish@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           dry-run: 'true'
       # The package channels' dry runs read the .sha256 files of the release
@@ -987,20 +1013,20 @@ jobs:
               ;;
           esac
       - if: steps.released.outputs.exists == 'true'
-        uses: kryptic-sh/actions/aur-bin@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/aur-bin@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           dry-run: 'true'
           tag: ${{ steps.version.outputs.tag }}
           package: lyr-bin
           files: pkg/aur/.gitignore
       - if: steps.released.outputs.exists == 'true'
-        uses: kryptic-sh/actions/brew-tap@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/brew-tap@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           dry-run: 'true'
           tag: ${{ steps.version.outputs.tag }}
           package: lyr-bin
       - if: steps.released.outputs.exists == 'true'
-        uses: kryptic-sh/actions/scoop-bucket@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+        uses: kryptic-sh/actions/scoop-bucket@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           dry-run: 'true'
           tag: ${{ steps.version.outputs.tag }}
@@ -1029,7 +1055,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: kryptic-sh/actions/ci-verdict@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/ci-verdict@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           needs: ${{ toJSON(needs) }}
           allow-skipped: preflight build smoke-cross rehearse-release
@@ -1061,7 +1087,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: kryptic-sh/actions/ci-verdict@65098181195a7b93a1ff7e4c8ce8c8332a4591e5 # v0.8.1
+      - uses: kryptic-sh/actions/ci-verdict@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
         with:
           needs: ${{ toJSON(needs) }}
           allow-skipped: aur-bin brew-tap scoop-bucket

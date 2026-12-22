@@ -19,10 +19,11 @@ Checks only, no deploy steps. `.github/workflows/ci.yml`, triggered on
 
 `rust-checks` runs clippy, the build, nextest and the doctests; on Linux also
 `cargo fmt`, `cargo machete`, `cargo deny` (licenses, bans, sources, advisories)
-and `cargo audit`. The smoke run builds `lyr-bin` and runs `lyr --version` and
-`lyr --help`. The leak guard (tmxr's) runs the suite with `$HOME` and the XDG
-directories at an empty sentinel, and fails if a test writes there or into lyr's
-real directories.
+and `cargo audit`. The smoke run builds `lyr-bin` and runs `lyr --version`,
+`lyr --help` and the completion and man page flags, and on Windows loads the
+PowerShell completions. The leak guard (tmxr's) runs the suite with `$HOME` and
+the XDG directories at an empty sentinel, and fails if a test writes there or
+into lyr's real directories.
 
 Conventions carried over from tmxr: `RUSTFLAGS=-D warnings`,
 `CARGO_TERM_COLOR=always`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24`, a concurrency
@@ -78,9 +79,11 @@ tmxr's release jobs, renamed for lyr, in `.github/workflows/ci.yml`:
   what lyr opens at run time: `wayland`, `vulkan-icd-loader`, `libxkbcommon` and
   `fontconfig`.
 
-Not carried from tmxr: `.deb` / `.rpm` / Alpine packages, and the binary's
-`--completions` and `--man` (they need `clap_complete` and `clap_mangen`, new
-dependencies; see the backlog). The org secrets `AUR_SSH_KEY`, `BREW_SSH_KEY`,
+The binary prints its own completions and man pages (`--completions`, `--man`,
+`--man-dir`), and `[package.metadata.kryptic]` has `aur-bin` and `brew-tap`
+install them; the Scoop manifest's note says how to enable the PowerShell
+completions. The release archives carry neither. Not carried from tmxr: `.deb` /
+`.rpm` / Alpine packages. The org secrets `AUR_SSH_KEY`, `BREW_SSH_KEY`,
 `SCOOP_SSH_KEY` and `CARGO_REGISTRY_TOKEN` are visible to every repo in the org.
 The site entry on kryptic-sh.github.io is the owner's.
 

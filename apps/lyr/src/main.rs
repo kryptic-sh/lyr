@@ -1,8 +1,10 @@
 //! `lyr` — desktop status bar for Linux (Wayland), Windows and macOS.
 //!
 //! With no command it runs the bar ([`bar::run`]); any other command is sent
-//! to the running bar over its control socket ([`control`]). See `docs/plan/`
-//! for the design and `docs/plan/15-milestones.md` for the build order.
+//! to the running bar over its control socket ([`control`]). `--completions`,
+//! `--man` and `--man-dir` do neither: they print or write and exit
+//! ([`docs`]). See `docs/plan/` for the design and
+//! `docs/plan/15-milestones.md` for the build order.
 
 mod audio_menu;
 mod bar;
@@ -10,6 +12,7 @@ mod bluetooth_menu;
 mod clock_panel;
 mod control;
 mod custom;
+mod docs;
 mod exec;
 mod gpu;
 mod input;
@@ -32,7 +35,9 @@ mod wifi_menu;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use clap::{Parser, Subcommand, ValueEnum};
+use clap::error::ErrorKind;
+use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
+use clap_complete::Shell;
 use lyr_core::control::{Event, Panel, Request};
 
 /// Command-line interface: `lyr [-c config] [command]`.
@@ -52,8 +57,43 @@ struct Cli {
     #[arg(long)]
     stats: bool,
 
+    /// Print the completion script for SHELL and exit.
+    #[arg(long, value_enum, value_name = "SHELL", exclusive = true)]
+    completions: Option<Shell>,
+
+    /// Print the roff man page and exit.
+    #[arg(long, exclusive = true)]
+    man: bool,
+
+    /// Write the man pages of lyr and its subcommands into DIR and exit.
+    #[arg(long, value_name = "DIR", exclusive = true)]
+    man_dir: Option<PathBuf>,
+
     #[command(subcommand)]
     command: Option<Command>,
+}
+
+impl Cli {
+    /// Refuses a subcommand beside `--completions`, `--man` or `--man-dir`,
+    /// which clap's `exclusive` lets through.
+    fn validate(self) -> Result<Self, clap::Error> {
+        if self.command.is_none() {
+            return Ok(self);
+        }
+        let flag = if self.completions.is_some() {
+            "--completions <SHELL>"
+        } else if self.man {
+            "--man"
+        } else if self.man_dir.is_some() {
+            "--man-dir <DIR>"
+        } else {
+            return Ok(self);
+        };
+        Err(Self::command().error(
+            ErrorKind::ArgumentConflict,
+            format!("the argument '{flag}' cannot be used with a subcommand"),
+        ))
+    }
 }
 
 /// What `lyr` was asked to do.
@@ -170,7 +210,11 @@ fn import_waybar(config: &std::path::Path) -> ExitCode {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = Cli::parse().validate().unwrap_or_else(|error| error.exit());
+    // Before anything else: packagers run these where there is no display.
+    if let Some(status) = docs::run(&cli) {
+        return status;
+    }
     let Some(command) = cli.command else {
         memory::configure();
         if let Err(error) = log::init() {
@@ -206,7 +250,6 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod cli_tests {
     use super::*;
-    use clap::CommandFactory;
 
     #[test]
     fn cli_definition_is_valid() {
@@ -284,8 +327,37 @@ mod cli_tests {
     }
 
     #[test]
+    fn completions_and_man_pages_refuse_other_arguments() {
+        let parse = |args: &[&str]| Cli::try_parse_from(args).and_then(Cli::validate);
+        for args in [
+            &["lyr", "--completions", "bash", "--man"][..],
+            &["lyr", "--man", "--man-dir", "d"],
+            &["lyr", "--man-dir", "d", "--completions", "zsh"],
+            &["lyr", "--man", "--stats"],
+            &["lyr", "-c", "lyr.toml", "--man-dir", "d"],
+            &[
+                "lyr",
+                "--completions",
+                "fish",
+                "import-waybar",
+                "config.jsonc",
+            ],
+            &["lyr", "--man", "reload"],
+            &["lyr", "--man-dir", "d", "panel", "wifi"],
+        ] {
+            let error = parse(args).expect_err("refused");
+            assert_eq!(error.kind(), ErrorKind::ArgumentConflict, "{args:?}");
+        }
+        // Each alone is taken, and so is a subcommand with the other options.
+        assert!(parse(&["lyr", "--completions", "powershell"]).is_ok());
+        assert!(parse(&["lyr", "--man"]).is_ok());
+        assert!(parse(&["lyr", "--man-dir", "d"]).is_ok());
+        assert!(parse(&["lyr", "-c", "lyr.toml", "reload"]).is_ok());
+    }
+
+    #[test]
     fn unknown_command_is_rejected() {
         let err = Cli::try_parse_from(["lyr", "frobnicate"]).unwrap_err();
-        assert_eq!(err.kind(), clap::error::ErrorKind::InvalidSubcommand);
+        assert_eq!(err.kind(), ErrorKind::InvalidSubcommand);
     }
 }

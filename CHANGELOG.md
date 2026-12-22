@@ -8,8 +8,18 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `lyr --completions <SHELL>` prints a completion script (bash, zsh, fish,
+  powershell or elvish), `lyr --man` the man page, and `lyr --man-dir <DIR>`
+  writes `lyr.1` and a page for each command (`lyr-reload.1`, `lyr-panel.1` and
+  the rest) into an existing directory. All three need no display, config or
+  running bar.
+
 ### Changed
 
+- The AUR and Homebrew packages install the man pages and the bash, zsh and fish
+  completions, and the Scoop package says how to enable the PowerShell ones.
 - **A prerelease tag no longer publishes to the AUR, the Homebrew tap or the
   Scoop bucket.** makepkg rejects a hyphenated version, and the stable tap and
   bucket should not hold a prerelease. The GitHub Release and crates.io are

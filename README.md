@@ -70,6 +70,14 @@ scoop install lyr
 cargo install --locked lyr-bin
 ```
 
+`lyr --completions <SHELL>` prints a completion script (bash, zsh, fish,
+powershell or elvish), `lyr --man` the man page, and `lyr --man-dir <DIR>`
+writes `lyr.1` and a page for each command into an existing directory. The AUR
+and Homebrew packages install the man pages and the bash, zsh and fish
+completions; with Scoop, enable PowerShell completions by adding
+`lyr --completions powershell | Out-String | Invoke-Expression` to your
+`$PROFILE`.
+
 Or download the archive for your platform from
 [GitHub Releases](https://github.com/kryptic-sh/lyr/releases) and put `lyr`
 (`lyr.exe` on Windows) on your `PATH`. Each file has a `.sha256` beside it.

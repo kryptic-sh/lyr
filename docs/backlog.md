@@ -61,14 +61,6 @@ implementation follows meanwhile.
   Arch machine (2026-10-20, 55 values). A copy of `config.jsonc` checked in as a
   fixture would let CI run it too, at the cost of a copy that drifts from the
   dotfiles. Check one in, or keep it a local check?
-- **Completions and a man page: may lyr take `clap_complete` and
-  `clap_mangen`?** (M11.) **Q:** tmxr's binary has `--completions <shell>` and
-  `--man`, which its AUR package, Homebrew formula and release tarball install.
-  lyr's release pipeline (2026-10-26) ships without them, since both crates are
-  new to lyr. Take them and add the flags and the install steps (tmxr's
-  `aur-bin` and `brew-tap` jobs show each: `completions: 'true'` and
-  `man: 'true'`, beside the flags themselves), or keep shipping the binary
-  alone?
 - **The dotfiles' standalone tools** (M8). **Q:** When the dotfiles switch to
   lyr, do `wiremix` and `bluetui` stay installed, and do the `krypt menu` names
   stay as wrappers?
