@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
 ### Added
 
 - `lyr --completions <SHELL>` prints a completion script (bash, zsh, fish,
@@ -24,9 +26,9 @@ and this project adheres to
   Scoop bucket.** makepkg rejects a hyphenated version, and the stable tap and
   bucket should not hold a prerelease. The GitHub Release and crates.io are
   unchanged.
-- **A release's notes are the changelog's section for the tag**, not GitHub's
-  generated list of commits. The files attached are still each platform's
-  archive with its `.sha256` file.
+- **A GitHub release's notes are now the changelog's section for its tag**, in
+  place of GitHub's generated notes (a compare link, and the merged pull
+  requests where there were any).
 - **The AUR package's maintainer is now `mxaddict <mxaddict@kryptic.sh>`**, in
   place of `kryptic.sh <hello at kryptic dot sh>`. The AUR repository's
   `LICENSE`, which covers its package sources (the `PKGBUILD`), is now the 0BSD
@@ -43,8 +45,11 @@ and this project adheres to
 ### Removed
 
 - **Intel macOS (`x86_64-apple-darwin`) is no longer built or published.** From
-  the next release there is no Intel macOS archive on the GitHub Release, and
-  the Homebrew formula installs on Apple silicon only.
+  this release there is no Intel macOS archive on the GitHub Release, and the
+  Homebrew formula installs on Apple silicon only. On an Intel Mac, the 0.7.1
+  archive stays available, or try `cargo install --locked lyr-bin` (Rust 1.98 or
+  later), which builds from source; CI no longer builds for Intel, so nothing
+  checks that it works there.
 
 ## [0.7.1] - 2026-12-09
 
@@ -691,7 +696,8 @@ and this project adheres to
   tables. An invalid config is an error naming the key, such as
   ``theme.border: `teal` is not a colour``.
 
-[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/kryptic-sh/lyr/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/kryptic-sh/lyr/compare/v0.5.1...v0.6.0
