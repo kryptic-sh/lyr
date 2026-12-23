@@ -523,9 +523,7 @@ implementation follows meanwhile.
   Scoop checksums). A first run that fails at or before `github-release` leaves
   no release; either way, recover with "Re-run failed jobs". A
   `workflow_dispatch` from a branch builds but publishes nothing. Unverified
-  against a real re-run, and the migration as a whole is unverified until a tag
-  runs it: only a push to `main` or a manual run from a branch exercises the
-  rehearsal.
+  against a real re-run.
 - **`tag-release-status` runs only on a `push` of a tag**, so a release re-run
   by `workflow_dispatch` from a tag gets no verdict job. Same gap as tmxr's.
 - **`build` waits for fewer jobs than gpur's.** It needs only `preflight`,
@@ -542,7 +540,7 @@ implementation follows meanwhile.
 - **Waiting major updates in the Windows crate family (checked at `v0.7.1`,
   2026-12-09).** Held out of the `v0.7.1` cut as their own breaking migration
   slice: `windows-core`, `windows-collections`, and `windows-future` (`0.100.0`
-  -> `0.101.0`), `windows-bindgen` (`0.100.0` -> `0.103.1`), and `windows-sys`
+  -> `0.101.0`), `windows-bindgen` (`0.100.0` -> `0.104.0`), and `windows-sys`
   (`0.61.2` -> `0.101.0`, used in `crates/lyr-sources/Cargo.toml` and
   `apps/lyr/Cargo.toml`). Move them together and regenerate
   `lyr_sources::bluetooth::windows::bindings` with the updated
