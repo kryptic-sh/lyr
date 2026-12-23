@@ -1,5 +1,5 @@
 //! What a click or a scroll on the bar asks for
-//! (`docs/plan/02-architecture.md#data-flow-of-a-click`).
+//! (`docs/architecture.md#shape`).
 //!
 //! The pointer lands on a [`Target`] of the last layout; the module's
 //! `[<module>.on]` bindings, or the workspace buttons' own behaviour, turn it

@@ -1,4 +1,4 @@
-//! The bluetooth module (`docs/plan/07-modules.md#bluetooth`), following
+//! The bluetooth module (`docs/modules.md#platforms`), following
 //! waybar 0.15.0's `bluetooth.cpp`.
 //!
 //! With no controller at all the module is hidden, as battery is on a machine

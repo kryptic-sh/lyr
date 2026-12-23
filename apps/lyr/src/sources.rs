@@ -1,4 +1,4 @@
-//! Running the module sources (`docs/plan/02-architecture.md`): each on a
+//! Running the module sources (`docs/architecture.md`): each on a
 //! tokio runtime of its own thread, handing its state to the main loop over a
 //! channel and waking it, so the main loop never blocks on a source and no
 //! source is polled.

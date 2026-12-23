@@ -1,5 +1,5 @@
 //! Which notifications have a toast up, newest on top, and when each goes
-//! (`docs/plan/09-notifications.md#toasts`). A toast leaves when its timeout
+//! (`docs/notifications.md`). A toast leaves when its timeout
 //! is up, while the pointer is off it: hovering pauses the timeout and
 //! leaving starts it again with what remained, and shows the toast's close
 //! button.

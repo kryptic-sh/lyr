@@ -1,4 +1,4 @@
-//! The clock panel (`docs/plan/10-popups-and-menus.md#clock-panel`): a panel
+//! The clock panel (`docs/menus.md#clock-panel`): a panel
 //! under the module that opened it, where every menu of the bar's opens
 //! ([`Place`]), as big as what it shows: the calendar's view, the year or a
 //! month ([`lyr_core::calendar`]), and while lyr is the notification daemon,

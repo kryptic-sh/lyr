@@ -1,8 +1,8 @@
 //! The power-profile source on Windows: the effective power mode, which
 //! `PowerRegisterForEffectivePowerModeNotifications` (Windows 10 1809 and
 //! later) reports to a callback when registered and at each change, so
-//! nothing polls. Setting the mode is undocumented (plan 16's question 13)
-//! and not built.
+//! nothing polls. Setting the mode is undocumented and not built
+//! (`docs/modules.md#power-and-battery`).
 
 use std::ffi::c_void;
 use std::io;

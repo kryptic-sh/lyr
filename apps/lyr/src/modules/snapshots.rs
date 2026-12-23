@@ -1,4 +1,4 @@
-//! `DrawList` snapshots of the default bar (`docs/plan/13-testing.md`): the
+//! `DrawList` snapshots of the default bar (`docs/manual-checks.md`): the
 //! Linux defaults in representative states, laid out with every character
 //! 10 px wide, each compared with its file under `snapshots/`. Structure,
 //! not pixels: a change to what a module shows or where it sits changes the

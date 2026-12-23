@@ -1,4 +1,4 @@
-//! The audio menu (`docs/plan/10-popups-and-menus.md#audio-menu`): a panel
+//! The audio menu (`docs/menus.md#audio`): a panel
 //! at the top left, under the volume or mic module where a bar shows one,
 //! taking the keyboard. A click on a tab shows it; a click on a row's
 //! button or slider, or Enter on a button the arrow keys moved to, is the

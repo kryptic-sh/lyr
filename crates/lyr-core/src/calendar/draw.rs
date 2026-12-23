@@ -1,11 +1,11 @@
-//! Drawing the calendar (`docs/plan/10-popups-and-menus.md#clock-panel`):
+//! Drawing the calendar (`docs/menus.md#clock-panel`):
 //! waybar's month blocks, a title, the weekday names and a row per week with
 //! its number on the right, in year mode twelve of them three across.
 //!
 //! waybar lays the calendar out as monospace text. lyr lays it out as a grid
 //! of cells, each as wide as the widest day or weekday name in the calendar's
 //! font, so the columns line up in a proportional font too. Names are English
-//! and weeks start on the first weekday the caller gives (plan 16, 19).
+//! and weeks start on the first weekday the caller gives.
 //! Everything is bold and today underlined, as the dotfiles' calendar format
 //! marks them up.
 

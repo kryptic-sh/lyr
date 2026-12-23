@@ -1,4 +1,4 @@
-//! The notification toasts on screen (`docs/plan/09-notifications.md#toasts`):
+//! The notification toasts on screen (`docs/notifications.md`):
 //! the stack ([`Stack`]) drawn into one panel at the top right of the output
 //! the user is on, above windows and clear of the bar.
 //!
@@ -28,8 +28,8 @@ use lyr_shell::bars::NAMESPACE;
 use crate::input::Pointer;
 use crate::tooltips::Look;
 
-/// swaync's `control-center-margin-*`: the clock panel's, and the plan gives
-/// the toasts the same.
+/// swaync's `control-center-margin-*`: the clock panel's, and the toasts'
+/// too.
 pub const EDGE_MARGIN: f64 = 16.0;
 
 /// The panel showing the stack.

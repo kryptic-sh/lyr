@@ -1,4 +1,4 @@
-//! Finding the bar's font on the system (`docs/plan/04-rendering-and-theme.md#text`).
+//! Finding the bar's font on the system (`docs/surfaces.md#text`).
 
 use std::path::PathBuf;
 

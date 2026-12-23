@@ -7,8 +7,8 @@
 use lyr_core::wifi_menu::{AccessPoint, Profile, Recovery, Security};
 
 /// `DOT11_AUTH_ALGORITHM` and `DOT11_CIPHER_ALGORITHM` values, from
-/// Microsoft's `wlantypes.h`, spelled out as plan 11 asks of Windows ABI
-/// values so the mapping is tested everywhere.
+/// Microsoft's `wlantypes.h`, spelled out here so the mapping is tested
+/// everywhere.
 const AUTH_OPEN: i32 = 1;
 const AUTH_SHARED_KEY: i32 = 2;
 const AUTH_WPA_PSK: i32 = 4;

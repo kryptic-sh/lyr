@@ -1,4 +1,4 @@
-//! The tray (`docs/plan/08-tray.md`): StatusNotifierItems as the module
+//! The tray (`docs/modules.md#tray`): StatusNotifierItems as the module
 //! sees them, who registered where, and what a click or a wheel step on one
 //! asks of it, following waybar's `src/modules/sni` (master `c15ec02`, read
 //! 2026-10-20). The platforms' sources fill it in (`lyr_sources::tray`).

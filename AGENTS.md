@@ -1,9 +1,10 @@
 # Repository instructions
 
 lyr is a desktop status bar for Linux (Wayland), Windows and macOS: a waybar
-replacement, written in Rust on crcbl. The design and build order are planned in
-[docs/plan/](docs/plan/00-index.md), and open work is in
-[docs/backlog.md](docs/backlog.md).
+replacement, written in Rust on crcbl. Open work is in
+[the backlog](docs/backlog/README.md), plans in
+[docs/plan/](docs/plan/README.md), and the topic docs are listed in
+[docs/README.md](docs/README.md).
 
 <!-- org-rules:start -->
 <!-- This block comes from kryptic-sh/template: edit it there, not here. -->
@@ -110,6 +111,11 @@ Rust code is always idiomatic.
   `manual_let_else`, `map_unwrap_or`, `use_self` and `redundant_pub_crate`. An
   existing repository turns them on in a refactor of its own that fixes what
   they find.
+- Give every member its `[lints]` in the change that adds the workspace table:
+  cargo warns about one without it (`missing_lints_inheritance`), and CI denies
+  warnings. A member that isn't clean yet gets an empty `[lints]`. Cargo refuses
+  `workspace = true` beside a member's own lint settings, so those, such as
+  `check-cfg`, go in the workspace table.
 - Silence a lint only on the smallest item, with
   `#[expect(lint, reason = "…")]`. Use `#[allow]`, with a reason, only where the
   lint fires in some builds and not others (a platform, a feature, tests).
@@ -183,7 +189,9 @@ a breaking release.
 - CLI flags: a flag for a config key is that key in kebab-case. A repeatable
   flag is singular, even where its key is plural.
 - Docs: `docs/<kebab-topic>.md`. A plan is `docs/plan/NN-kebab-name.md`,
-  numbered in build order.
+  numbered in build order; a backlog item is `docs/backlog/<kebab-name>.md`,
+  with no number in the file name. The list or index of a docs directory is
+  always its `README.md`, which GitHub shows when the directory is opened.
 - A branch handed between machines is `<machine>/<slice>`.
 - A rename gets its own commit and, where users can see it, a `Breaking` entry
   with the old and the new name. Before 1.0 it keeps no alias.
@@ -208,14 +216,62 @@ For repositories that have them.
 - The line limits under "File size" do not apply to a shader body. Split one
   only when one build can no longer be followed through its conditionals.
 
+### Backlog and plans
+
+- The backlog holds only open work: whatever a session raised and did not
+  finish, a deferred finding, a parked branch, a check somebody should still
+  make, a decision waiting on the owner. Each gets its item before the session
+  ends.
+- `docs/backlog/README.md` is the list, one line per item: its title, linked to
+  its file, and the number of its GitHub issue where it has one
+  (`- [Title](kebab-name.md) (#123)`). Nothing else goes there, since a status
+  or a reason drifts from the file. Decisions waiting on the owner and the work
+  queue (what to pick up next) come first; the rest is grouped by area and
+  sorted by file name.
+- Each item is a file, `docs/backlog/<kebab-name>.md`, and its name is its id.
+  It has a title and a date and makes sense to somebody who wasn't there: what
+  is open, what it would take, the evidence in a line or two (a symbol, a test
+  name, a commit; no line numbers), and the options where it waits on a
+  decision. Past about 40 lines, part of it belongs in a topic doc or a plan.
+- The change that closes an item deletes its file and its line in the same
+  commit, and cuts a partly done one down to what is left. No item is marked
+  done. What is worth keeping moves to the topic doc first. Search code, tests
+  and docs for the name, and fix what cites it.
+- Topic docs hold everything else worth keeping: measurements, diagnosis, known
+  limits, decisions made, and ideas declined with the reason. Where no doc owns
+  the topic, create `docs/<kebab-topic>.md`, and list it in `docs/README.md`,
+  the main list, if there is one; declined ideas without a topic go to
+  `docs/declined.md`. Each fact has one home, and other places link to it. A
+  topic doc keeps what still binds or explains the code today; the rest is in
+  `git log`.
+- AGENTS.md links the topic docs an agent needs, from the rule each explains, or
+  in a line of its own that says when to read it (`docs/<topic>.md`: before
+  changing …), and `docs/README.md` where there is one. The links go in the
+  repository's own part, and the change that adds, moves or renames such a doc
+  updates them.
+- Check an item against the tree before carrying it forward, and delete what no
+  longer holds.
+- The session that orchestrates the work prunes the backlog at each release, and
+  when its list no longer fits on a page or two: a reader checks each item
+  against the tree and proposes delete, move or trim; a writer applies it, moves
+  first; a reviewer checks that nothing open was lost, above all in long items
+  with one open point at the end. Moves, deletes and trims land in separate
+  commits.
+- `docs/plan/README.md` lists each plan, linked to its file, with its status.
+  Delete a plan when it is completed, and retire it the same way when only a few
+  of its items are still open, which move to the backlog first. Either way, what
+  it established goes to the topic's doc, and its line in the list is marked
+  done, without the link.
+- A repository still on `docs/backlog.md` or `docs/plan/00-index.md` is
+  converted in a change of its own: each open item gets a file, facts worth
+  keeping move to topic docs, the rest is deleted, and `00-index.md` becomes
+  `README.md`. Until then, new items go in the old file.
+- Only the backlog and open plans cite a plan's slice ids: code, tests, names
+  and lasting docs outlive the plan. Existing citations go when their file is
+  touched.
+
 ### Docs
 
-- `docs/backlog.md` holds open work, open decisions, and what was settled or
-  declined with the reason. Delete an entry when it ships, name symbols rather
-  than line numbers, and state the evidence.
-- Plans live in `docs/plan/`, listed in `docs/plan/00-index.md`. Delete a plan
-  when it ships: leftovers go to the backlog, what it established to the doc
-  that owns the topic, and its index line is marked done.
 - Update every doc that describes what a change touched, in the same commit.
 - A move changes no wording beyond the references it makes wrong, and lands
   apart from content edits.
@@ -263,8 +319,8 @@ cargo package --workspace --locked
 ```
 
 - Binary in `apps/lyr` (package `lyr-bin`, binary `lyr`), libraries in
-  `crates/lyr-*` ([roles](docs/plan/02-architecture.md#workspace-layout)).
-  `lyr-core` and `lyr-config` hold no platform code.
+  `crates/lyr-*` ([roles](CONTRIBUTING.md#repo-layout)). `lyr-core` and
+  `lyr-config` hold no platform code.
 - Windows and macOS `cfg` code is compiled only on its own OS. Clippy with
   `--target x86_64-pc-windows-gnu` or `aarch64-apple-darwin` catches most.
 - `crates/lyr-sources/src/bluetooth/windows/bindings.rs` is generated by
@@ -283,7 +339,20 @@ cargo package --workspace --locked
   in `defaults.toml`; a new key also goes in README.md's key table.
 - Names in code and config use British spelling (`colour`, `centre`); the
   layout's `center` zone does not.
-- Plan numbers are document identity; the build order is
-  [15-milestones.md](docs/plan/15-milestones.md).
 - Push nothing to `main` between a release's bump commit and its tag: a newer
   push cancels the bump commit's CI run.
+
+Read before changing:
+
+- [architecture](docs/architecture.md): a crate, a dependency, a thread or what
+  lyr sets out to do.
+- [crcbl](docs/crcbl.md): the crcbl pin, or code that leans on its behaviour.
+- [surfaces](docs/surfaces.md): where a window goes or how it takes input,
+  presenting, the GPU, fonts or the theme.
+- [config](docs/config.md), [modules](docs/modules.md),
+  [notifications](docs/notifications.md), [menus](docs/menus.md): the part each
+  names (workspaces are in modules).
+- [performance](docs/performance.md): anything that polls, ticks or wakes the
+  loop.
+- [testing](docs/manual-checks.md): running lyr or its desktop tests by hand.
+- [release](docs/release.md): the workflows, or a release.

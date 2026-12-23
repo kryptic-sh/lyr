@@ -1,6 +1,6 @@
 //! The system's Settings pages, which a menu lyr has not built on Windows or
 //! macOS opens in its place, and which stand in for what Windows has no
-//! public API for (`docs/plan/10-popups-and-menus.md#windows-and-macos`).
+//! public API for (`docs/menus.md#where-windows-and-macos-differ`).
 
 use lyr_config::Platform;
 
@@ -12,7 +12,7 @@ pub enum Page {
     /// The Bluetooth menu's.
     Bluetooth,
     /// The power-profile module's clicks on Windows, where switching the
-    /// power mode has no public API (`docs/backlog.md`).
+    /// power mode has no public API (`docs/modules.md#power-and-battery`).
     #[cfg(any(windows, test))]
     Power,
 }

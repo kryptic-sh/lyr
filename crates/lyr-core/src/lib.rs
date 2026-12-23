@@ -2,7 +2,7 @@
 //!
 //! Will own module state and the `Event` / `Action` types, format strings and
 //! icon ramps, building draw lists, hit testing and calendar maths
-//! (`docs/plan/02-architecture.md`). It must never contain platform code, so
+//! (`docs/architecture.md`). It must never contain platform code, so
 //! that all of it is testable on every CI runner without a display.
 //!
 //! So far it holds the zone layout ([`layout`]), the draw list ([`draw`]), icon
@@ -10,8 +10,7 @@
 //! a click asks for ([`pointer`]), the control socket's requests
 //! ([`control`]), the notification store ([`notifications`]) and the views of
 //! the battery, power-profile, network, bluetooth, volume, mic, clock and
-//! notifications ([`bell`]) modules. The rest lands with later milestones
-//! (`docs/plan/15-milestones.md`).
+//! notifications ([`bell`]) modules.
 
 pub mod audio;
 pub mod audio_menu;

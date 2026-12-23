@@ -91,7 +91,7 @@ impl App {
 
     /// Where `lyr panel` opens a menu: on the focused output, under `module`
     /// where its bar shows it, else at that output's edge
-    /// (`docs/plan/10-popups-and-menus.md`). With no window manager to say
+    /// (`docs/menus.md`). With no window manager to say
     /// which output is focused, under the first bar that shows it.
     fn place_under(&self, module: Module) -> Place {
         #[cfg(any(target_os = "linux", target_os = "macos"))]
@@ -114,8 +114,8 @@ impl App {
             .unwrap_or(Place::EDGE)
     }
 
-    /// `lyr reload`. An invalid config is logged and the running one kept
-    /// (plan 05); so is a font that will not load.
+    /// `lyr reload`. An invalid config is logged and the running one kept;
+    /// so is a font that will not load.
     fn reload(&mut self, shell: &mut dyn Shell, incoming: Incoming) -> anyhow::Result<()> {
         let reloaded = lyr_config::load(self.config_path.as_deref(), Platform::current())
             .map_err(anyhow::Error::from)

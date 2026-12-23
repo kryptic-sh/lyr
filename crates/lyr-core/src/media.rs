@@ -1,5 +1,5 @@
 //! A media player, as the clock panel's media widget shows it
-//! (`docs/plan/09-notifications.md#media-players-the-mpris-widget`): what it
+//! (`docs/notifications.md`): what it
 //! plays and its controls. The platforms' sources fill it in
 //! (`lyr_sources::mpris`).
 

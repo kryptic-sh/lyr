@@ -1,4 +1,4 @@
-//! The bluetooth module's source (`docs/plan/07-modules.md#bluetooth`).
+//! The bluetooth module's source (`docs/modules.md#platforms`).
 //!
 //! [`Tracker`] turns BlueZ's adapter and devices into the view's reading, on
 //! every platform's tests; [`linux`] reads them over D-Bus, `macos`

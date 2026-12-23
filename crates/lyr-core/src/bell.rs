@@ -1,4 +1,4 @@
-//! The notifications module, the bell (`docs/plan/09-notifications.md#the-bell-module`):
+//! The notifications module, the bell (`docs/notifications.md`):
 //! whether the history holds anything, and whether do-not-disturb is on.
 //! waybar drew swaync's eight states; with no inhibitors in lyr they are
 //! four, and the dotfiles' icons make them three glyphs.
@@ -23,7 +23,7 @@ pub fn view(store: &Store, config: &Config) -> String {
 }
 
 /// The bell where lyr cannot read the notifications or do-not-disturb, as
-/// on Windows (plan 09): always the `none` state.
+/// on Windows: always the `none` state.
 #[must_use]
 pub fn stateless(config: &Config) -> String {
     render("none", config)

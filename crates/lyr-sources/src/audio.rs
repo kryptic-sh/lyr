@@ -1,4 +1,4 @@
-//! The volume and mic modules' source (`docs/plan/07-modules.md#volume`).
+//! The volume and mic modules' source (`docs/modules.md#audio`).
 //!
 //! [`level`] is a scalar volume as the views' percent, and [`coreaudio`]
 //! turns what CoreAudio's devices report into the views' sink and source,

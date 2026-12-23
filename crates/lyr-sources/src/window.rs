@@ -1,5 +1,5 @@
 //! The window module's source on platforms whose window manager is not a
-//! workspace backend (`docs/plan/07-modules.md`): [`windows`] reads the
+//! workspace backend (`docs/modules.md`): [`windows`] reads the
 //! foreground window. On Linux the module follows Hyprland, through
 //! `lyr_wm`.
 

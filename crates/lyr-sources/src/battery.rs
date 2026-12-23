@@ -1,4 +1,4 @@
-//! The battery module's source (`docs/plan/07-modules.md#battery`).
+//! The battery module's source (`docs/modules.md#power-and-battery`).
 //!
 //! [`upower`] turns UPower's properties, [`win32`] Windows' power status and
 //! [`iops`] a macOS power source's description into the view's reading on

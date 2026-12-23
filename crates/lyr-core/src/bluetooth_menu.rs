@@ -1,5 +1,5 @@
 //! The Bluetooth controller as the module's source and the Bluetooth menu
-//! (`docs/plan/10-popups-and-menus.md#bluetooth-menu`) see it: the adapter,
+//! (`docs/menus.md#bluetooth`) see it: the adapter,
 //! its devices, and what the menu does to them. The platforms' sources fill
 //! it in (`lyr_sources::bluetooth`).
 
@@ -55,7 +55,7 @@ impl Abilities {
     };
 
     /// Windows lets a program switch the radio, scan, pair and unpair;
-    /// connecting a paired device is Settings' (`docs/plan/10-popups-and-menus.md`).
+    /// connecting a paired device is Settings' (`docs/menus.md`).
     pub const WINDOWS: Self = Self {
         visibility: false,
         connect: false,

@@ -1,5 +1,5 @@
 //! The notification centre under the clock panel's calendar
-//! (`docs/plan/09-notifications.md`): swaync's `title`, `dnd`, `mpris` and
+//! (`docs/notifications.md`): swaync's `title`, `dnd`, `mpris` and
 //! `notifications` widgets in its order, in the dotfiles' style.
 //!
 //! The title and the do-not-disturb label are drawn at the bar's text size,

@@ -1,4 +1,4 @@
-//! The power menu's actions on Windows, as plan 10 names them:
+//! The power menu's actions on Windows:
 //! `LockWorkStation`, `SetSuspendState`, and `ExitWindowsEx`, with
 //! `SE_SHUTDOWN_NAME` enabled on the process token first for a reboot or a
 //! power-off ([`super::windows_call`] says which).

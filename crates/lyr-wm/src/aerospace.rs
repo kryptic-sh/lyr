@@ -1,4 +1,4 @@
-//! The AeroSpace workspace backend, macOS's (`docs/plan/06-workspaces.md`).
+//! The AeroSpace workspace backend, macOS's (`docs/modules.md#workspaces`).
 //!
 //! AeroSpace is driven through its `aerospace` command: `list-workspaces
 //! --all --json` and `list-windows --focused --json` give the state, and

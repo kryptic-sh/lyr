@@ -1,5 +1,5 @@
 //! `lyr import-waybar`: a waybar `config.jsonc` as a lyr config
-//! (`docs/plan/05-layout-and-config.md#migration-from-waybar`).
+//! (`docs/config.md#from-waybar`).
 //!
 //! The bar's settings, the layout and each module lyr has are carried, their
 //! keys renamed from waybar's kebab case. Whether lyr takes a key is lyr's

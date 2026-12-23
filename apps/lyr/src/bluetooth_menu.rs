@@ -1,4 +1,4 @@
-//! The Bluetooth menu (`docs/plan/10-popups-and-menus.md#bluetooth-menu`): a
+//! The Bluetooth menu (`docs/menus.md#bluetooth`): a
 //! panel at the top left, under the Bluetooth module where a bar shows one,
 //! taking the keyboard. A click on a switch or a device's button is the
 //! caller's to carry out, as is Enter on the one the arrow keys have moved

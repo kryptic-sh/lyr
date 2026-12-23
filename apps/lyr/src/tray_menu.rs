@@ -1,4 +1,4 @@
-//! A tray item's menu (`docs/plan/08-tray.md`): its DBusMenu entries in a
+//! A tray item's menu (`docs/modules.md#tray`): its DBusMenu entries in a
 //! list popup ([`crate::list_popup`]) under the item's button. An entry
 //! with a submenu opens it in place, with a Back row; a grab popup cannot
 //! change size, so each step opens the popup again.

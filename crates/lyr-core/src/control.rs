@@ -1,6 +1,5 @@
-//! What `lyr <command>` asks a running bar to do over its control socket
-//! (`docs/plan/02-architecture.md#control-socket`), and how a request is
-//! written on the wire.
+//! What `lyr <command>` asks a running bar to do over its control socket, and
+//! how a request is written on the wire.
 //!
 //! A request is one line of text, such as `panel wifi`. Text rather than a
 //! binary format, so the socket can be driven by hand while debugging. The
@@ -35,7 +34,7 @@ pub enum Request {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Event {
     /// The workspaces or the focused window, from AeroSpace's
-    /// `on-focus-changed` (`docs/plan/06-workspaces.md`).
+    /// `on-focus-changed` (`docs/modules.md#workspaces`).
     Workspace,
 }
 

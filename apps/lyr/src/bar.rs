@@ -1,5 +1,5 @@
 //! Running the bar: the main loop that keeps a bar on every output, draws it
-//! and answers the pointer (`docs/plan/02-architecture.md`).
+//! and answers the pointer (`docs/architecture.md`).
 //!
 //! It draws the modules that have data: the power button and the clock
 //! everywhere, and on Linux the battery, power profile, Bluetooth and the
@@ -598,7 +598,7 @@ impl App {
 
     /// Closes every panel and popup that is open: the clock panel, the
     /// Bluetooth, Wi-Fi and audio menus, the power menu and a tray menu.
-    /// Opening one closes the rest (`docs/plan/10-popups-and-menus.md`).
+    /// Opening one closes the rest (`docs/menus.md`).
     fn close_menus(&mut self, shell: &mut dyn Shell) -> anyhow::Result<()> {
         self.close_menus_with(shell, false)
     }

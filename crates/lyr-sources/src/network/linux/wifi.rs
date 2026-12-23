@@ -1,6 +1,6 @@
 //! The Wi-Fi menu's side of NetworkManager: the Wi-Fi device, its access
 //! points and the saved profiles that join them, and scanning, joining and
-//! forgetting, as `docs/plan/10-popups-and-menus.md#over-networkmanagers-d-bus-api`
+//! forgetting, as `docs/menus.md#wi-fi`
 //! lays them out.
 
 use std::collections::HashMap;

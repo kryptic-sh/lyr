@@ -24,8 +24,7 @@ pub struct Adapter {
     pub gateway: Option<Ipv4Addr>,
 }
 
-/// `DOT11_RADIO_STATE`'s off, from Microsoft's reference, spelled out as
-/// plan 11 asks of Windows ABI values.
+/// `DOT11_RADIO_STATE`'s off, from Microsoft's reference, spelled out here.
 const RADIO_OFF: i32 = 2;
 
 /// Whether a Wi-Fi interface's radio is off: every one of its phys has its

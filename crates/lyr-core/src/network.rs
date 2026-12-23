@@ -1,4 +1,4 @@
-//! The network module (`docs/plan/07-modules.md#network`), following waybar
+//! The network module (`docs/modules.md#network`), following waybar
 //! 0.15.0's `network.cpp`.
 
 use lyr_config::{Format, Network as Config};

@@ -1,4 +1,4 @@
-//! A bar's tooltip (`docs/plan/10-popups-and-menus.md#tooltips`): when it
+//! A bar's tooltip (`docs/menus.md#tooltips`): when it
 //! shows ([`lyr_core::tooltip`]) and the popup window that shows it, anchored
 //! to the module's box, or a tray item's button, and taking no input, so the
 //! pointer stays on the bar. A menu panel's buttons show theirs the same way,

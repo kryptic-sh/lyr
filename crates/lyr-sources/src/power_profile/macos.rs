@@ -1,7 +1,7 @@
 //! The power-profile module's source on macOS: Low Power Mode, read from
 //! `NSProcessInfo` and read again on its
 //! `NSProcessInfoPowerStateDidChangeNotification`. Read-only: setting the
-//! mode needs `pmset` as root (plan 07).
+//! mode needs `pmset` as root.
 
 use std::ptr::NonNull;
 

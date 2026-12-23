@@ -1,4 +1,4 @@
-//! A notification toast (`docs/plan/09-notifications.md#toasts`): its text
+//! A notification toast (`docs/notifications.md`): its text
 //! wrapped to the toast's width, and its draw list, in swaync's look from the
 //! dotfiles' `config.json` and `style.css`.
 //!
@@ -177,7 +177,7 @@ pub fn relative_time(elapsed: Duration) -> String {
 /// The image, else the app's icon, stands left of the text, with the
 /// app's icon over an image ([`PICTURE_SIZE`]). The buttons share a row
 /// under both, as swaync's do, at the bar's text size: swaync's
-/// `font-size: 0.2rem` is one of the slips plan 09 asks the owner about.
+/// `font-size: 0.2rem` is read as a typo (`docs/backlog/provisional-defaults.md`).
 #[must_use]
 pub fn draw(
     content: &Incoming,

@@ -1,4 +1,4 @@
-//! Building a bar's draw list (`docs/plan/04-rendering-and-theme.md`).
+//! Building a bar's draw list (`docs/surfaces.md`).
 //!
 //! lyr has its own [`DrawList`], which `lyr-render` translates into crcbl's UI
 //! pass. Keeping the type here means a bar can be built and checked without a
@@ -280,7 +280,7 @@ pub enum Orientation {
     /// Along the top or bottom edge, its zones left to right.
     Horizontal,
     /// Down a side, its zones top to bottom, each module's box one line of
-    /// text `line_height` tall (`docs/plan/05-layout-and-config.md#side-bars`).
+    /// text `line_height` tall (`docs/config.md#side-bars`).
     Vertical { line_height: f32 },
 }
 

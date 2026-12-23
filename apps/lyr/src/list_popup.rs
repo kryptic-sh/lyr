@@ -1,5 +1,5 @@
 //! A list menu's popup ([`lyr_core::list_menu`]), as the power menu
-//! (`docs/plan/10-popups-and-menus.md#power-menu`) and a tray item's menu
+//! (`docs/menus.md#power-menu`) and a tray item's menu
 //! open it: anchored to the module that opened it, taking the pointer and the
 //! keyboard while open. Arrow keys and the pointer move the selection; Enter
 //! or a click carries the entry out and closes the menu, and `Escape` or a

@@ -1,8 +1,8 @@
 # Contributing
 
-Thanks for taking a look. The project is in early development. The plan in
-[docs/plan/](docs/plan/00-index.md) and its milestones
-([15-milestones.md](docs/plan/15-milestones.md)) show where help fits.
+Thanks for taking a look. The project is in early development. The
+[backlog](docs/backlog/README.md) and the [plans](docs/plan/README.md) show
+where help fits, and [the docs](docs/README.md) how lyr is put together.
 
 ## Commit style
 

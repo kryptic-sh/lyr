@@ -1,5 +1,5 @@
 //! What a click or a scroll on a module does
-//! (`docs/plan/05-layout-and-config.md`).
+//! (`docs/config.md`).
 //!
 //! A module's `[<module>.on]` table binds each pointer action to a built-in
 //! action or to a command. A built-in acts on the module it is bound in, so
@@ -62,7 +62,7 @@ pub struct Exec {
 }
 
 /// The power menu's entries set to a command
-/// (`docs/plan/10-popups-and-menus.md#power-menu`). An unset one does what
+/// (`docs/menus.md#power-menu`). An unset one does what
 /// lyr does itself.
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]

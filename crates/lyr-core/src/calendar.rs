@@ -1,4 +1,4 @@
-//! The clock panel's calendar maths (`docs/plan/10-popups-and-menus.md#clock-panel`):
+//! The clock panel's calendar maths (`docs/menus.md#clock-panel`):
 //! a month's rows of days, each row's week number, and shifting the view by a
 //! month or a year. It follows waybar 0.15.0's `clock.cpp`, whose calendar the
 //! panel carries over.

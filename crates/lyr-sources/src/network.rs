@@ -1,5 +1,5 @@
-//! The network module's source (`docs/plan/07-modules.md#network`) and the
-//! Wi-Fi menu's (`docs/plan/10-popups-and-menus.md#wi-fi-menu`).
+//! The network module's source (`docs/modules.md#network`) and the
+//! Wi-Fi menu's (`docs/menus.md#wi-fi`).
 //!
 //! [`linux`] reads NetworkManager over D-Bus into
 //! [`lyr_core::network::Reading`] and [`lyr_core::wifi_menu::Wifi`], and

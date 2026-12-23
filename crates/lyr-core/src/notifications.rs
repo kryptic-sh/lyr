@@ -1,4 +1,4 @@
-//! The notification daemon's store (`docs/plan/09-notifications.md`): what
+//! The notification daemon's store (`docs/notifications.md`): what
 //! lyr keeps of each notification, the ids it hands out, when one expires,
 //! whether it is shown as a toast, and the history's order. On Windows the
 //! store is a copy of Windows' own notifications instead ([`Mirror`]).

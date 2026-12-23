@@ -1,4 +1,4 @@
-//! The bar's log (`docs/plan/02-architecture.md`): `lyr.log` in
+//! The bar's log: `lyr.log` in
 //! `~/.local/state/lyr/logs/` (hjkl-xdg's state directory, the same on every
 //! platform), and a copy on stderr for a bar started from a terminal.
 //! `RUST_LOG` filters it, `info` by default.

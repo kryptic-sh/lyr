@@ -1,6 +1,6 @@
 //! lyr's Bluetooth pairing agent (`org.bluez.Agent1`, BlueZ's
 //! `doc/org.bluez.Agent.rst`), so pairing questions are answered in the
-//! Bluetooth menu (`docs/plan/10-popups-and-menus.md#bluetooth-menu`).
+//! Bluetooth menu (`docs/menus.md#bluetooth`).
 //!
 //! It registers as `DisplayYesNo`: it confirms a passkey, authorizes a
 //! device or a service, and takes a PIN typed into the menu. BlueZ asks for

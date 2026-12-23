@@ -3,8 +3,7 @@
 //! With no command it runs the bar ([`bar::run`]); any other command is sent
 //! to the running bar over its control socket ([`control`]). `--completions`,
 //! `--man` and `--man-dir` do neither: they print or write and exit
-//! ([`docs`]). See `docs/plan/` for the design and
-//! `docs/plan/15-milestones.md` for the build order.
+//! ([`docs`]). See `docs/README.md` for the design.
 
 mod audio_menu;
 mod bar;

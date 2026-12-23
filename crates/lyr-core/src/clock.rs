@@ -1,4 +1,4 @@
-//! The clock module (`docs/plan/07-modules.md#clock`).
+//! The clock module.
 //!
 //! The text is a strftime format (jiff's, with POSIX's `%c`, `%x`, `%X` and
 //! `%r`), as waybar's `{:%Y/%m/%d %H:%M}` is. The finest unit the format shows

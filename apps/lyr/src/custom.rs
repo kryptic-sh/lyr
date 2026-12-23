@@ -1,4 +1,4 @@
-//! Running custom modules' scripts (`docs/plan/07-modules.md#custom`): one
+//! Running custom modules' scripts (`docs/config.md#custom-modules`): one
 //! thread and one script per module per bar, handing each update to the main
 //! loop over a channel and waking it, as the sources do.
 //!

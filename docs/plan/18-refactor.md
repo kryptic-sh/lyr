@@ -290,9 +290,9 @@ add `Breaking` entries.
 - **Relative paths:** `include_str!("defaults.toml")` stays in `lib.rs`.
   `env!("CARGO_MANIFEST_DIR")` paths in `modules/snapshots.rs`, `surface.rs` and
   `windows_bindings.rs` point at files that do not move.
-- **Docs that name files:** `docs/backlog.md` cites `sources.rs`, `bar.rs`,
-  `bar/events.rs`, `modules.rs` and `custom.rs`. Plan 04 cites `bar.rs` and plan
-  07 cites `custom.rs`. Each move searches `docs/` for the moved symbols.
+- **Docs that name files:** items under `docs/backlog/` cite files such as
+  `sources.rs`, `bar/events.rs`, `bar/requests.rs` and `modules.rs`. Each move
+  searches `docs/` for the moved files and symbols.
 - **Comments that say "above" or "below"**, such as `sources.rs`'s module doc on
   its `windows` module.
 
@@ -318,9 +318,10 @@ add `Breaking` entries.
 - The open pull requests are dependency bumps and touch `Cargo.toml` and
   `Cargo.lock` only. A `windows-sys` or `windows-bindgen` bump can need code
   changes, so it does not run beside a slice on a Windows file.
-- The backlog's "Reload: start and stop sources by the layout?" would reshape
-  how sources start. Slices 2 to 8 land first.
-- The backlog's `crcbl` seams for audio and notifications would replace
+- [Starting only the layout's sources](../backlog/sources-by-layout.md) would
+  reshape how sources start. Slices 2 to 8 land first.
+- The `crcbl` seams for [audio](../backlog/macos-audio-on-crcbl-mixer.md) and
+  [notifications](../backlog/crcbl-notification-seam.md) would replace
   `sources/audio/macos.rs`, `lyr-sources`' `audio/macos.rs` and much of
   `notifications/linux.rs`. Whichever comes first, do not run them together.
 - No other plan moves these files.
@@ -333,22 +334,27 @@ add `Breaking` entries.
 - `log::MAX_BYTES` and `MAX_FILE_BYTES` already name their unit, and `SHORTEST`
   is a `Duration`.
 - Three behaviour bugs, which are fixes from the backlog and not part of this
-  plan: the macOS 0 % volume, the GPU choice under a state directory that is not
-  UTF-8, and the icon reads that can hang every Linux source.
+  plan:
+  [the macOS 0 % volume and the GPU choice](../backlog/small-platform-bugs.md)
+  under a state directory that is not UTF-8, and
+  [the icon reads](../backlog/notification-picture-read-can-hang-sources.md)
+  that can hang every Linux source.
 
 ## Decisions for the owner
 
 1. **`ci.yml` (1,093 lines, CI and release).** Keep it, or move the release jobs
-   to a reusable workflow that `ci.yml` calls. Recommended: keep it. The jobs
-   share one `needs` graph, and it is near the limit, not past 1,500.
+   to a reusable workflow that `ci.yml` calls. Recommendation (not an answer):
+   keep it. The jobs share one `needs` graph, and it is near the limit, not past
+   1,500.
 2. **`interval` and `restart_interval`** are seconds with no unit in the name,
    and `AGENTS.md` says to rename such names. Keep them as an exception, or
-   rename to `interval_secs` and `restart_interval_secs`. Recommended: keep, as
-   they are waybar's keys and `lyr import-waybar` carries them. A rename would
-   be breaking; an old key is refused, not ignored.
+   rename to `interval_secs` and `restart_interval_secs`. Recommendation (not an
+   answer): keep, as they are waybar's keys and `lyr import-waybar` carries
+   them. A rename would be breaking; an old key is refused, not ignored.
 3. **Sizes in pixels** (`bar.height`, the `theme` sizes, `tray.icon_size`, the
    layout constants) have no unit in the name, against the same rule. Keep them
-   as an exception, or add one. Recommended: keep, as lengths are documented as
-   logical pixels.
-4. **ID newtypes** (slice 34). Both, workspaces only, or neither. Recommended:
-   both, as the rules ask; the notification one is the larger change.
+   as an exception, or add one. Recommendation (not an answer): keep, as lengths
+   are documented as logical pixels.
+4. **ID newtypes** (slice 34). Both, workspaces only, or neither. Recommendation
+   (not an answer): both, as the rules ask; the notification one is the larger
+   change.

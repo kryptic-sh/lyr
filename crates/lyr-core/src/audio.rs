@@ -1,4 +1,4 @@
-//! The volume and mic modules (`docs/plan/07-modules.md#volume`), following
+//! The volume and mic modules (`docs/modules.md#audio`), following
 //! waybar 0.15.0's `pulseaudio.cpp`. waybar draws both from one module; lyr
 //! has one per device, so the mic shows the source's description in its
 //! tooltip, not the sink's.
@@ -145,7 +145,7 @@ pub fn mic(source: &Source, config: &Mic) -> View {
     }
 }
 
-/// `volume.mute_links_mic` (`docs/plan/07-modules.md#mute-linkage`): muting
+/// `volume.mute_links_mic` (`docs/modules.md#audio`): muting
 /// the output mutes the mic too, remembering whether it already was, and
 /// unmuting the output gives the mic that state back.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

@@ -455,7 +455,7 @@ fn the_default_glyphs_are_every_private_use_character_once() {
 const WAYBAR_CONFIG: &str = "LYR_WAYBAR_CONFIG";
 
 /// The dotfiles' keys lyr leaves out on purpose: swaync's inhibited states,
-/// since lyr has no inhibitors (plan 09).
+/// since lyr has no inhibitors (docs/notifications.md).
 const NOT_CARRIED: [&str; 4] = [
     "notifications.icons.inhibited-notification",
     "notifications.icons.inhibited-none",

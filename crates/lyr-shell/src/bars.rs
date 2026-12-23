@@ -1,5 +1,5 @@
 //! One bar per output, kept in step with the outputs and the config
-//! (`docs/plan/03-surfaces-and-input.md#outputs`).
+//! (`docs/surfaces.md`).
 
 use crcbl_shell::{
     CloseReply, LogicalSize, Margins, MonitorId, MonitorInfo, PanelAnchor, PanelDesc,

@@ -1,5 +1,5 @@
 //! The user's locale, as far as the clock panel's calendar needs it
-//! (`docs/plan/10-popups-and-menus.md`): the first day of the week.
+//! (`docs/menus.md`): the first day of the week.
 
 /// The locale's first day of the week, as days after Monday (0 for Monday,
 /// 6 for Sunday); `None` when it cannot be read. Read from Windows'

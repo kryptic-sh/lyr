@@ -19,7 +19,7 @@ labels: enhancement
 
 ## Scope
 
-<!-- Is this in scope per docs/plan/15-milestones.md? Which waybar module does it mirror? Which platforms? -->
+<!-- Is this in scope per docs/architecture.md? Which waybar module does it mirror? Which platforms? -->
 
 ## Additional context
 

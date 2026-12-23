@@ -1,4 +1,4 @@
-//! The power-profile module's source (`docs/plan/07-modules.md#power-profile`).
+//! The power-profile module's source (`docs/modules.md#power-and-battery`).
 //!
 //! [`Profiles`] turns power-profiles-daemon's properties into what the view
 //! and the click need, [`win32`] Windows' effective power mode into a

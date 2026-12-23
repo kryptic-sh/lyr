@@ -1,5 +1,5 @@
 //! Placing module boxes in the bar's three zones
-//! (`docs/plan/05-layout-and-config.md`).
+//! (`docs/config.md`).
 //!
 //! The centre zone is centred on the bar however wide the side zones are. The
 //! left zone runs from the bar's left edge and the right zone ends at its right

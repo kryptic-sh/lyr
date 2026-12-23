@@ -2,7 +2,7 @@
 //!
 //! It holds the Hyprland ([`hyprland`]), sway ([`sway`]) and niri ([`niri`])
 //! backends, and on macOS AeroSpace's (`aerospace`); there is none for Windows
-//! (`docs/plan/06-workspaces.md`). Each produces the same [`State`], the
+//! (`docs/modules.md#workspaces`). Each produces the same [`State`], the
 //! buttons the workspace module draws, and on Linux `Compositor` picks which
 //! of the first three the session runs under.
 

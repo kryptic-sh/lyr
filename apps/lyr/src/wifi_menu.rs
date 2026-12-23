@@ -1,4 +1,4 @@
-//! The Wi-Fi menu (`docs/plan/10-popups-and-menus.md#wi-fi-menu`): a panel
+//! The Wi-Fi menu (`docs/menus.md#wi-fi`): a panel
 //! at the top left, under the network module where a bar shows one, taking
 //! the keyboard. It asks for a password in its header, confirms Forget, and
 //! shows a join's progress and failure there; the radio switch, joining and

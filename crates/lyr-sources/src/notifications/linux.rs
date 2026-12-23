@@ -2,7 +2,7 @@
 //! the Desktop Notifications Specification 1.3 defines it.
 //!
 //! [`serve`] takes the name only when no other daemon has it, unless told to
-//! replace it (`docs/plan/09-notifications.md#when-another-daemon-owns-the-name`):
+//! replace it (`docs/notifications.md#choices`):
 //! switching from swaync to lyr is then a dotfiles change, not a race at
 //! start-up.
 

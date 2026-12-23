@@ -1,6 +1,5 @@
-//! The control socket (`docs/plan/02-architecture.md#control-socket`): how
-//! `lyr quit`, `lyr panel wifi` and the rest reach the running bar, and how a
-//! second `lyr` finds that one is running.
+//! The control socket: how `lyr quit`, `lyr panel wifi` and the rest reach the
+//! running bar, and how a second `lyr` finds that one is running.
 //!
 //! One connection carries one request line and gets one reply line: `ok`, or
 //! `error: …`.

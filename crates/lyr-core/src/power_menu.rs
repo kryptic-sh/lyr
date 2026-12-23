@@ -1,4 +1,4 @@
-//! The power menu (`docs/plan/10-popups-and-menus.md#power-menu`): its
+//! The power menu (`docs/menus.md#power-menu`): its
 //! entries, as rows of a list menu ([`crate::list_menu`]).
 //!
 //! The entries and their labels are `.menu-power`'s, in its order. The look is

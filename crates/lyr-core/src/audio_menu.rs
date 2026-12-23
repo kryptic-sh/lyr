@@ -1,4 +1,4 @@
-//! The audio menu (`docs/plan/10-popups-and-menus.md#audio-menu`): the
+//! The audio menu (`docs/menus.md#audio`): the
 //! playback and recording streams and the output and input devices, a tab
 //! each, every row with its mute, its volume as a slider stepped down and up,
 //! on a device "make default", and on a stream that can move the device it
@@ -186,7 +186,7 @@ const SLIDER_WIDTH: f32 = 120.0;
 /// A slider's track, as a share of the row's height.
 const TRACK: f32 = 0.4;
 /// The volume a full slider stands for: on Linux 150 %, wiremix's
-/// `max_volume_percent` (plan 10), since PulseAudio's volumes go past 100 %;
+/// `max_volume_percent` (`docs/menus.md#audio`), as PulseAudio's go past 100 %;
 /// elsewhere 100 %, where Windows' and macOS' endpoints stop.
 pub const MAX_PERCENT: u32 = if cfg!(target_os = "linux") { 150 } else { 100 };
 

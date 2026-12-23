@@ -1,5 +1,5 @@
 //! Running a binding's `exec` command, and a custom module's script, through
-//! the platform shell (`docs/plan/05-layout-and-config.md`). A config file is
+//! the platform shell (`docs/config.md`). A config file is
 //! code: the command runs as the user (SECURITY.md).
 
 mod tree;

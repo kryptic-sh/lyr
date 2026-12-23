@@ -149,7 +149,7 @@ impl Icons {
 
     /// A notification's `app_icon` or `image-path` at `size`: a `file://`
     /// URI (the one scheme the spec allows), an absolute path, or a name in
-    /// the icon theme, as plan 09 has it. A file is read every time rather
+    /// the icon theme. A file is read every time rather
     /// than kept, since each notification can name a new one (a
     /// screenshot's, say) and the cache would only grow.
     pub fn uri_or_name(&mut self, value: &str, size: u32) -> Option<Picture> {

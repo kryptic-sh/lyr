@@ -133,8 +133,7 @@ impl Art {
     }
 
     /// The picture `url` names: a `file://` URI, or a `data:` URL carrying
-    /// it. Nothing else is read: lyr fetches nothing over the network
-    /// (plan 09).
+    /// it. Nothing else is read: lyr fetches nothing over the network.
     fn picture(&mut self, url: &str) -> Option<Picture> {
         if url
             .get(..5)

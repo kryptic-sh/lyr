@@ -1,5 +1,5 @@
 //! The battery module's view: what the bar shows for a battery reading
-//! (`docs/plan/07-modules.md#battery`).
+//! (`docs/modules.md#power-and-battery`).
 //!
 //! It follows waybar 0.15.0's battery module (`src/modules/battery.cpp`) for
 //! the parts the dotfiles use, so the bar reads the same after the switch.

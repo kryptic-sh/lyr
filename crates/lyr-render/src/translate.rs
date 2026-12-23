@@ -1,5 +1,5 @@
 //! lyr's draw list in crcbl-ui's commands
-//! (`docs/plan/04-rendering-and-theme.md`).
+//! (`docs/surfaces.md`).
 
 use crcbl_ui::DrawList;
 use crcbl_ui::draw_list::{Border, CornerRadii};

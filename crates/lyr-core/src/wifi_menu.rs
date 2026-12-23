@@ -1,4 +1,4 @@
-//! The Wi-Fi menu (`docs/plan/10-popups-and-menus.md#wi-fi-menu`): the
+//! The Wi-Fi menu (`docs/menus.md#wi-fi`): the
 //! networks a scan found, one row per SSID, what joining one takes, and
 //! drawing the menu. The platforms' sources fill it in
 //! (`lyr_sources::network`).

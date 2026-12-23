@@ -1,4 +1,4 @@
-//! The power menu (`docs/plan/10-popups-and-menus.md#power-menu`): a list
+//! The power menu (`docs/menus.md#power-menu`): a list
 //! popup ([`crate::list_popup`]) of the power entries, each carried out by
 //! lyr or by the command the config sets for it.
 

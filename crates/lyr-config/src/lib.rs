@@ -1,15 +1,11 @@
 //! Config for lyr: the TOML schema, the embedded defaults and loading
-//! (`docs/plan/05-layout-and-config.md`).
+//! (`docs/config.md`).
 //!
 //! The defaults (`defaults.toml`, a port of a waybar setup) are the base. On
 //! top of them come, in order: the defaults' `[platform.<os>]` table, the user
 //! file, and the user file's own `[platform.<os>]` table, so one user file can
 //! serve every platform. A table merges key by key and a list replaces the
 //! whole list. The result is then checked as a whole before anything uses it.
-//!
-//! Only the bar, layout, workspaces, clock and theme tables exist so far. The
-//! other modules' tables, reload and its diff come with the rest of milestone
-//! M3 and with M4 (`docs/plan/15-milestones.md`).
 
 mod actions;
 mod colour;
@@ -70,7 +66,7 @@ impl Platform {
         }
     }
 
-    /// Whether a module can work here (`docs/plan/11-platforms.md`).
+    /// Whether a module can work here (`docs/modules.md#platforms`).
     const fn supports(self, module: Module) -> bool {
         !matches!(
             (self, module),

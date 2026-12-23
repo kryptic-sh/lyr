@@ -176,14 +176,15 @@ calendar_today = "#ff6699"
 
 # The tray belongs to Explorer on Windows and to the menu bar on macOS, and
 # macOS has no notification API, so those modules are left out there.
-# Windows has no workspaces lyr can read (plan 06), and no tray (plan 08).
+# Windows has no workspaces lyr can read (docs/modules.md#workspaces), and no
+# tray (docs/modules.md#tray).
 [platform.windows.layout]
 center = []
 right = ["volume", "mic", "clock", "notifications"]
 
 # Windows' do-not-disturb is out of reach, and lyr lists its notifications only
 # in the clock panel: either click on the bell opens Windows' notification
-# centre (plan 09).
+# centre (docs/notifications.md).
 [platform.windows.notifications.on]
 click = { exec = 'start "" ms-actioncenter:' }
 click_right = { exec = 'start "" ms-actioncenter:' }

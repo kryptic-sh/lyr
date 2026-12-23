@@ -1,4 +1,4 @@
-//! When a tooltip shows (`docs/plan/10-popups-and-menus.md#tooltips`), timed
+//! When a tooltip shows (`docs/menus.md#tooltips`), timed
 //! as GTK 3 times waybar's: 500 ms of hovering shows it, and for 500 ms after
 //! one hides, moving onto another target shows that one's after 60 ms
 //! ("browse mode"). A click hides it until the pointer moves to another

@@ -1,4 +1,4 @@
-//! The power menu's actions (`docs/plan/10-popups-and-menus.md#power-menu`).
+//! The power menu's actions (`docs/menus.md#power-menu`).
 //!
 //! [`reboot_flags`] chooses the flags `systemctl reboot` would,
 //! [`windows_call`] the Win32 call each entry is, and [`macos_command`] the
@@ -32,7 +32,7 @@ impl Exit {
     }
 }
 
-/// The Win32 call a power menu entry is (plan 10's table).
+/// The Win32 call a power menu entry is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WindowsCall {
     /// `LockWorkStation`.
@@ -56,7 +56,7 @@ pub const fn windows_call(entry: Entry) -> WindowsCall {
     }
 }
 
-/// The command `entry` is on macOS (plan 10's table), program first, or
+/// The command `entry` is on macOS, program first, or
 /// `None` for Hibernate, which macOS does not offer. Locking puts the
 /// display to sleep, which locks it when the Mac asks for a password on
 /// waking; the session's end goes through System Events, as the Apple menu's

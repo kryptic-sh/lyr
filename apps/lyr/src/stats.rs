@@ -1,9 +1,9 @@
-//! `lyr --stats` (`docs/plan/12-performance-and-power.md#checking-it`): the
+//! `lyr --stats` (`docs/performance.md#targets`): the
 //! main loop's wake-ups, the events it applied and the frames it presented on
 //! each output, logged once a minute. The idle check reads that line: a bar
 //! showing only the clock should wake once a minute and present only the
 //! clock's frame. With or without it, each bar's present logs at `debug` how
-//! long after the wake-up that changed it the frame went out (plan 12's
+//! long after the wake-up that changed it the frame went out (the
 //! event-to-pixels target).
 
 use std::collections::BTreeMap;

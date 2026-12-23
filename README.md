@@ -47,9 +47,8 @@ CI's Mac:
 - The audio menu: playing and recording streams, output and input devices, and
   on Linux the sound cards' profiles and the devices' ports.
 
-The design lives in [docs/plan/](docs/plan/00-index.md), the build order in
-[docs/plan/15-milestones.md](docs/plan/15-milestones.md), and what is not done
-yet in [docs/backlog.md](docs/backlog.md).
+The design is in [the docs](docs/README.md), and what is not done yet in
+[the backlog](docs/backlog/README.md).
 
 ## Installing
 
@@ -138,7 +137,7 @@ The defaults are the reference for every key and value:
 | `[volume]`        | `format`, `format_muted`, `format_bluetooth`, `format_bluetooth_muted`, `tooltip_format`, `icons`, `scroll_step`, `mute_links_mic`                                                                 |
 | `[mic]`           | `format`, `format_muted`, `tooltip_format`, `scroll_step`                                                                                                                                          |
 | `[notifications]` | `replace`, `format`, `icons`                                                                                                                                                                       |
-| `[custom.<name>]` | `exec`, `interval`, `return_type`, `format`, `icons`, `colours` and more ([plan 07](docs/plan/07-modules.md#custom))                                                                               |
+| `[custom.<name>]` | `exec`, `interval`, `return_type`, `format`, `icons`, `colours` and more ([custom modules](docs/config.md#custom-modules))                                                                         |
 | `[theme]`         | font, colours and box metrics; see the defaults                                                                                                                                                    |
 
 Every module also takes an `[<module>.on]` table binding `click`, `click_right`,

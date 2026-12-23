@@ -1,5 +1,5 @@
 //! Keeping the bar's heap as small as what it holds
-//! (`docs/plan/12-performance-and-power.md`): large buffers mapped on their
+//! (`docs/performance.md`): large buffers mapped on their
 //! own, and the heap's free pages given back when a panel closes.
 
 /// The size from which glibc maps an allocation on its own, unmapped when it

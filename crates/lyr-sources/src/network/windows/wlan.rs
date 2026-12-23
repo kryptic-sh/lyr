@@ -6,7 +6,7 @@
 //! service's scan and connection notifications.
 //!
 //! Checked on a machine with no wireless interface only
-//! (`docs/backlog.md`).
+//! (`docs/manual-checks.md`).
 
 use std::ffi::c_void;
 use std::io;

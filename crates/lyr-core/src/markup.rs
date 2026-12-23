@@ -1,4 +1,4 @@
-//! A notification body's markup (`docs/plan/09-notifications.md`): the
+//! A notification body's markup (`docs/notifications.md`): the
 //! Desktop Notifications spec's `<b>`, `<i>`, `<u>` and `<a href="…">`, with
 //! XML's predefined entities and character references, since the spec calls
 //! its markup XML-based. `<img>` is left out. Anything else, a tag the spec

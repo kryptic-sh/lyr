@@ -10,7 +10,7 @@ name: CI
 # crates.io, then the AUR, Homebrew and Scoop. The checks and the release steps
 # that have one are the shared actions of kryptic-sh/actions, pinned by commit
 # with the release tag beside it, as in tmxr's pipeline; see
-# docs/plan/14-ci-and-release.md.
+# docs/release.md.
 #
 # Release jobs live in this file (not an `on: release` workflow) because
 # releases created with GITHUB_TOKEN do not fire downstream triggers.
@@ -104,12 +104,12 @@ jobs:
             echo "::error::--man-dir into a missing directory succeeded"
             exit 1
           fi
-      # The defaults' Nerd Font glyphs against the font they name (plan 04,
-      # M1's check): Hack Nerd Font Propo from Nerd Fonts' release, pinned, its
-      # fallback faces left unread until text needs them, and its bold, italic
-      # and bold italic faces until text in that style does. The tests are
-      # #[ignore]d everywhere else, since no runner has the font. It is
-      # installed after `rust-checks`, so the checks there run without it.
+      # The defaults' Nerd Font glyphs against the font they name
+      # (docs/surfaces.md): Hack Nerd Font Propo from Nerd Fonts' release,
+      # pinned, its fallback faces left unread until text needs them, and its
+      # bold, italic and bold italic faces until text in that style does. The
+      # tests are #[ignore]d everywhere else, since no runner has the font. It
+      # is installed after `rust-checks`, so the checks there run without it.
       - name: Install Hack Nerd Font Propo
         if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
         run: |
@@ -128,7 +128,7 @@ jobs:
           fonts::tests::a_style_s_face_is_read_when_text_in_that_style_is_first_measured
       # A bar drawn offscreen on lavapipe, Mesa's CPU Vulkan driver, and read
       # back, against the reference image in lyr-render. Linux only: GPU and
-      # software rasterisation differ per platform (docs/plan/13-testing.md).
+      # software rasterisation differ per platform (docs/manual-checks.md).
       # The test is #[ignore]d everywhere else, since it needs a Vulkan driver.
       # The driver too is installed after `rust-checks`.
       - name: Install lavapipe

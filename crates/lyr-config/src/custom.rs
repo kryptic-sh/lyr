@@ -1,5 +1,5 @@
 //! Custom modules, waybar's `custom/<name>` (`waybar-custom(5)`,
-//! `docs/plan/07-modules.md#custom`): a script's output, or static text.
+//! `docs/config.md#custom-modules`): a script's output, or static text.
 //!
 //! A zone names one `custom/<name>`, and its config is the `[custom.<name>]`
 //! table, with waybar's keys in lyr's spelling.

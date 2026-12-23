@@ -228,7 +228,7 @@ impl Module {
     }
 }
 
-/// The workspace module (`docs/plan/06-workspaces.md`).
+/// The workspace module (`docs/modules.md#workspaces`).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Workspaces {
@@ -240,8 +240,8 @@ pub struct Workspaces {
     pub scroll: bool,
 }
 
-/// The focused window's title (waybar's `hyprland/window`, post-MVP in the
-/// backlog). Not in the default layout, as today's bar has none.
+/// The focused window's title (waybar's `hyprland/window`). Not in the default
+/// layout, as today's bar has none.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Window {
@@ -260,7 +260,7 @@ pub struct Window {
     pub on: On,
 }
 
-/// The tray (`docs/plan/08-tray.md`).
+/// The tray (`docs/modules.md#tray`).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Tray {
@@ -271,7 +271,7 @@ pub struct Tray {
     pub icon_size: u32,
 }
 
-/// The power button (`docs/plan/07-modules.md#power-button`).
+/// The power button (`docs/menus.md#power-menu`).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Power {
@@ -286,7 +286,7 @@ pub struct Power {
     pub on: On,
 }
 
-/// The notification bell (`docs/plan/09-notifications.md#the-bell-module`)
+/// The notification bell (`docs/notifications.md`)
 /// and the daemon behind it.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
@@ -316,7 +316,7 @@ pub struct Clock {
     pub on: On,
 }
 
-/// The battery module (`docs/plan/07-modules.md#battery`), with waybar's keys
+/// The battery module (`docs/modules.md#power-and-battery`), with waybar's keys
 /// in lyr's spelling.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
@@ -359,7 +359,7 @@ pub enum Icon {
     Ramp(Vec<String>),
 }
 
-/// The power-profile module (`docs/plan/07-modules.md#power-profile`).
+/// The power-profile module (`docs/modules.md#power-and-battery`).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct PowerProfile {
@@ -374,7 +374,7 @@ pub struct PowerProfile {
     pub on: On,
 }
 
-/// The network module (`docs/plan/07-modules.md#network`). Each state's
+/// The network module (`docs/modules.md#network`). Each state's
 /// format, when set, replaces the plain one in that state, as waybar's
 /// `format-<state>` does.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
@@ -449,7 +449,7 @@ impl Network {
     }
 }
 
-/// The bluetooth module (`docs/plan/07-modules.md#bluetooth`).
+/// The bluetooth module (`docs/modules.md#platforms`).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Bluetooth {
@@ -475,7 +475,7 @@ pub struct Bluetooth {
     pub on: On,
 }
 
-/// The volume module (`docs/plan/07-modules.md#volume`): the default sink.
+/// The volume module (`docs/modules.md#audio`): the default sink.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Volume {
@@ -498,7 +498,7 @@ pub struct Volume {
     /// Percent per `volume_up` or `volume_down`, as `pactl ... +5%` steps.
     pub scroll_step: u32,
     /// `toggle_mute` here mutes the mic with the output, and unmuting gives
-    /// the mic back the state it had (`docs/plan/07-modules.md#mute-linkage`).
+    /// the mic back the state it had (`docs/modules.md#audio`).
     /// Off by default: waybar's click mutes the output alone.
     #[serde(default)]
     pub mute_links_mic: bool,
@@ -507,7 +507,7 @@ pub struct Volume {
     pub on: On,
 }
 
-/// The mic module (`docs/plan/07-modules.md#mic`): the default source.
+/// The mic module (`docs/modules.md#audio`): the default source.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Mic {
@@ -524,7 +524,7 @@ pub struct Mic {
     pub on: On,
 }
 
-/// Colours, font and box metrics (`docs/plan/04-rendering-and-theme.md`).
+/// Colours, font and box metrics (`docs/surfaces.md`).
 /// Lengths are logical pixels.
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(deny_unknown_fields)]

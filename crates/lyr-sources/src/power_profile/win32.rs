@@ -1,7 +1,7 @@
 //! Windows' effective power mode as the module's profile, on every
 //! platform's tests; [`super::windows`] reads it. The values are
-//! `EFFECTIVE_POWER_MODE`'s from Microsoft's reference, spelled out here, as
-//! plan 11 asks of Windows ABI values, so this compiles everywhere.
+//! `EFFECTIVE_POWER_MODE`'s from Microsoft's reference, spelled out here so
+//! this compiles everywhere.
 
 use lyr_core::power_profile::Profile;
 

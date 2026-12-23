@@ -1,4 +1,4 @@
-//! The power-profile module (`docs/plan/07-modules.md#power-profile`),
+//! The power-profile module (`docs/modules.md#power-and-battery`),
 //! following waybar 0.15.0's `power_profiles_daemon.cpp`.
 
 use lyr_config::{Format, PowerProfile as Config};
