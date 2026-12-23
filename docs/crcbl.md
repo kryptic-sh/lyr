@@ -52,8 +52,9 @@ it has not done. What lyr waits on there is AccessKit
 `crcbl-mixer` ([macOS audio](backlog/macos-audio-on-crcbl-mixer.md)).
 
 Impossible, so refused: D3D12 off Windows, Metal off Apple, a software Metal,
-and screen reservation on AppKit. crcbl declined a transparent Vulkan window on
-Windows, as large work when D3D12 is always there.
+and screen reservation on AppKit. Since 0.17.2 `crcbl-vk` presents to a
+transparent Win32 window too, on adapters with the external memory and semaphore
+extensions; lyr still [asks for D3D12 first](surfaces.md#presenting).
 
 ## Behaviour lyr leans on
 

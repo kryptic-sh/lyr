@@ -77,9 +77,10 @@ touches one translation rather than the layout code.
   segfaults when a second `Presenter`'s swapchain is torn down, which lyr hit at
   a monitor unplug; surfaces after the first open on the first's device, and one
   that device cannot present to gets its own.
-- **D3D12 first on Windows** (the owner's choice, 2026-10-18): only it gives a
-  Win32 window per-pixel transparency, through DirectComposition, and the bar is
-  transparent.
+- **D3D12 first on Windows** (the owner's choice, 2026-10-18). The bar is
+  transparent, and only D3D12 gave a Win32 window per-pixel transparency then;
+  crcbl 0.17.2 added it to Vulkan (`crcbl-vk`'s `composed.rs`), so
+  [which comes first is open](backlog/vulkan-first-on-windows.md).
 - **GPU choice** (the owner's rule): `CRCBL_ADAPTER`, else the adapter driving
   the bar's display when it is discrete, else the low-power one. The first
   surface opens on the GPU the last run saved, which on Vulkan loads only that

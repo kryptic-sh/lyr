@@ -37,8 +37,11 @@ pub enum Error {
     Shell(#[from] ShellError),
 }
 
-/// The backend lyr asks for first: D3D12 on Windows, where only it gives a
-/// window per-pixel transparency, and crcbl's own order elsewhere.
+/// The backend lyr asks for first: D3D12 on Windows, and crcbl's own order
+/// elsewhere. D3D12 was chosen when only it gave a Win32 window per-pixel
+/// transparency. crcbl-vk does too since 0.17.2, so that reason is gone; what
+/// is left is that D3D12 is the backend lyr has been run on there
+/// (`docs/backlog/vulkan-first-on-windows.md`).
 const fn preferred_backend() -> Option<GpuBackend> {
     if cfg!(windows) {
         Some(GpuBackend::Dx12)

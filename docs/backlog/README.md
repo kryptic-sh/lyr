@@ -27,6 +27,7 @@ deletes its file and its line.
 - [Reload the config when its file is saved?](reload-on-save.md)
 - [Require `CI result` on `main`?](require-ci-result.md)
 - [Which of swaync's looks should lyr still match?](swaync-differences.md)
+- [Ask for Vulkan first on Windows?](vulkan-first-on-windows.md)
 - [Carry waybar's `rewrite` and `separate-outputs`?](window-module-rewrite-and-separate-outputs.md)
 
 ## Notifications
