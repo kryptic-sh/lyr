@@ -27,3 +27,4 @@ Section numbers are document identity. Build order is
 | 15  | [15-milestones.md](15-milestones.md)                       | Build order, crcbl dependencies, exit checks                                                        |
 | 16  | [16-open-questions.md](16-open-questions.md)               | Provisional decisions awaiting the owner's call                                                     |
 | 17  | Bar placement (done)                                       | Bars on every edge; now in [05](05-layout-and-config.md#side-bars) and the backlog                  |
+| 18  | [18-refactor.md](18-refactor.md)                           | Refactor plan: file seams, long functions, names, Rust idiom (planned)                              |

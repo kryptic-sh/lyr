@@ -3,36 +3,6 @@
 Work raised and not finished, decisions still open, and gaps in what has been
 verified. Delete an entry when it ships; `git log` keeps the history.
 
-## Write a refactor plan: file sizes, seams and names (asked by the owner, 2026-12-23)
-
-`AGENTS.md` now carries the org-wide rules on file size, seams, splitting and
-naming. Write the plan that brings this repo in line with them, as
-`docs/plan/NN-file-splits.md`, listed in `docs/plan/00-index.md`. No split
-starts before the plan is reviewed.
-
-Past the limits (over 1,500 production or 3,000 test lines), measured at
-`7caf9af` with inline `#[cfg(test)]` modules counted as tests:
-
-| File                      | Production | Tests |
-| ------------------------- | ---------- | ----- |
-| `apps/lyr/src/sources.rs` | 2,715      | 188   |
-
-The generated `crates/lyr-sources/src/bluetooth/windows/bindings.rs` is left
-out: it is not a split candidate.
-
-The plan needs:
-
-- **Seams.** Read each file whole and list its responsibilities; name each new
-  module for what it owns. The line counts say where to look, not where to cut.
-- **Long functions** that need cutting at their steps, whatever their file's
-  size (not measured yet).
-- **Names** that break the naming rules, listed from a read of the config keys,
-  environment variables, CLI flags, constants, tests and modules (not checked
-  yet). Existing names that break the rules are renamed too, each in a commit of
-  its own.
-- **Order:** one slice per file, set against the other open plans and branches
-  that touch the same files.
-
 ## Deferred: questions for the owner
 
 Each item below waits on a decision that is the owner's to make, and is deferred
@@ -1885,6 +1855,25 @@ wayr would be the Linux backend again. Its gaps, read in its source on
   accent, or one person of a family emoji. Reasoned from the code, not seen.
   Cutting at cluster boundaries needs `unicode-segmentation` as a direct
   dependency (it is in the tree only through other crates): the owner's call.
+- **macOS shows 0 % for a device with no volume control.** `sink`, `source` and
+  `nodes` in `lyr_sources::audio::macos` turn `volume`'s `None` into 0, so the
+  volume module and the audio menu show 0 % while such a device plays at its own
+  level. `Sink`, `Source` and the menu's rows need an `Option` for the volume.
+  Read from the code, not seen on a Mac.
+- **The GPU choice is lost under a state directory that is not UTF-8.** `save`
+  in `apps/lyr/src/gpu.rs` builds its partial file from `path.display()`, which
+  replaces the bytes it cannot print, so the partial file is meant for another
+  directory than the one just made. Read from the code, not reproduced.
+- **A notification can hang every Linux source.** `icons::read` opens any path,
+  and `Icons::uri_or_name` passes it an absolute path or a `file://` URI as
+  `Notify` gave it (`app_icon`, `image-path`). Opening a FIFO blocks until
+  someone writes to it, on the `lyr sources` thread that every source shares,
+  with `Daemon::icons` locked. The fix: refuse anything that is not a regular
+  file before reading; then take the reads off the async runtime with
+  `spawn_blocking` (`lyr-sources` needs tokio's `rt` feature), the
+  `desktop_entry` reads among them, and keep `Notify` calls in order. Tray icons
+  and `mpris` art go through the same `read`. It needs a test that fails without
+  the fix. Read from the code, not reproduced.
 - **macOS cannot reserve screen space.** The bar overlaps windows unless the
   menu bar is set to auto-hide.
 - **No tray and no notification state on Windows or macOS.** Neither platform
