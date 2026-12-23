@@ -3,6 +3,36 @@
 Work raised and not finished, decisions still open, and gaps in what has been
 verified. Delete an entry when it ships; `git log` keeps the history.
 
+## Write a refactor plan: file sizes, seams and names (asked by the owner, 2026-12-23)
+
+`AGENTS.md` now carries the org-wide rules on file size, seams, splitting and
+naming. Write the plan that brings this repo in line with them, as
+`docs/plan/NN-file-splits.md`, listed in `docs/plan/00-index.md`. No split
+starts before the plan is reviewed.
+
+Past the limits (over 1,500 production or 3,000 test lines), measured at
+`7caf9af` with inline `#[cfg(test)]` modules counted as tests:
+
+| File                      | Production | Tests |
+| ------------------------- | ---------- | ----- |
+| `apps/lyr/src/sources.rs` | 2,715      | 188   |
+
+The generated `crates/lyr-sources/src/bluetooth/windows/bindings.rs` is left
+out: it is not a split candidate.
+
+The plan needs:
+
+- **Seams.** Read each file whole and list its responsibilities; name each new
+  module for what it owns. The line counts say where to look, not where to cut.
+- **Long functions** that need cutting at their steps, whatever their file's
+  size (not measured yet).
+- **Names** that break the naming rules, listed from a read of the config keys,
+  environment variables, CLI flags, constants, tests and modules (not checked
+  yet). Existing names that break the rules are renamed too, each in a commit of
+  its own.
+- **Order:** one slice per file, set against the other open plans and branches
+  that touch the same files.
+
 ## Deferred: questions for the owner
 
 Each item below waits on a decision that is the owner's to make, and is deferred
@@ -498,6 +528,14 @@ implementation follows meanwhile.
 
 ## CI
 
+- **`sway_e2e` has no opt-in guard.**
+  `a_real_sway_switches_workspaces_focuses_an_app_and_logs_out`
+  (`crates/lyr-wm/tests/sway_e2e.rs`) takes the sway named by `SWAYSOCK` and
+  ends by logging it out. Only its assertions on workspace `1` and the outputs
+  `HEADLESS-1` and `HEADLESS-2`, made before it changes anything, protect a
+  session. An `LYR_E2E_SWAY` variable naming the socket of a sway started for
+  it, set by the `sway e2e` job, would make that explicit, as the Hyprland and
+  niri tests do.
 - **The bump commit's `rehearse-release` run skips the `aur-bin`, `brew-tap` and
   `scoop-bucket` dry runs** (2026-12-14): they read the `.sha256` files of the
   release of the current version, which does not exist until the tag, so the
@@ -585,6 +623,9 @@ wayr would be the Linux backend again. Its gaps, read in its source on
 
 ## Known gaps in the design
 
+- **`Unsupported { reason }` does not exist.** `plan/02-architecture.md` says a
+  source its platform cannot support returns that typed error; no such type is
+  in the Rust code. Correct the plan or add the type.
 - **`Surface::awaiting_size` may wait for a size crcbl never sends.**
   `lyr_render::surface` rounds `logical * scale` to pixels, where crcbl-shell
   first rounds the logical size to whole pixels (`round_logical`) and then
