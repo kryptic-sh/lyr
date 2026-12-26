@@ -1,0 +1,5 @@
+# Commits that `git blame` skips. GitHub reads this file by itself; locally, run
+# `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+
+# Rust imports one item per line (`cargo fmtv`), no code change.
+2e857c5438691d9be6ce3460829f2b693a191629
