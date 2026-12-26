@@ -50,7 +50,7 @@ impl PowerSource {
             Status::Discharging
         };
         // A negative time is one macOS is still estimating.
-        let hours = |minutes: i64| (minutes >= 0).then(|| minutes as f32 / 60.0);
+        let hours = |minutes: i64| (minutes >= 0).then_some(minutes as f32 / 60.0);
         let time_to = match status {
             Status::Discharging => hours(self.time_to_empty).map_or(TimeTo::Unknown, TimeTo::Empty),
             Status::Charging => hours(self.time_to_full).map_or(TimeTo::Unknown, TimeTo::Full),
