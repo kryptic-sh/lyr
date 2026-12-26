@@ -759,7 +759,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5515840c9c7a020ce036e5d0e448fcfe1007a744ab3bd6227d4d9fe6a67efc3b"
 dependencies = [
  "hjkl-fs",
- "hjkl-xdg",
+ "hjkl-xdg 0.46.0",
  "serde",
  "thiserror",
  "toml",
@@ -772,7 +772,7 @@ version = "0.46.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ad9fa47ab2e3a10df37203f604d207f40e1956e396fb2bfac132cdcc2dfad1e"
 dependencies = [
- "hjkl-xdg",
+ "hjkl-xdg 0.46.0",
  "ignore",
  "libc",
  "windows-sys 0.61.2",
@@ -783,6 +783,16 @@ name = "hjkl-xdg"
 version = "0.46.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b3fef01410e48889fa37ec735d82f4366f32d5f424d1c4cc5c9ee238f6e39e6a"
+dependencies = [
+ "dirs",
+ "thiserror",
+]
+
+[[package]]
+name = "hjkl-xdg"
+version = "0.47.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "76591a09273ea199d97de2d34b527bfc8e6f3751569e3bc60f9b32ee0cb56af0"
 dependencies = [
  "dirs",
  "thiserror",
@@ -954,7 +964,7 @@ dependencies = [
  "clap_complete",
  "clap_mangen",
  "crcbl-shell",
- "hjkl-xdg",
+ "hjkl-xdg 0.47.0",
  "interprocess",
  "jiff",
  "lyr-config",
