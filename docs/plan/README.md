@@ -1,7 +1,7 @@
 # Plans
 
-One line per phase, in build order: a link to its `NN-kebab-name.md` file and
-its status. M0 – M11 were the milestones of the first design; what a retired one
+One line per phase, in build order: a link to its `<kebab-name>.md` file and its
+status. M0 – M11 were the milestones of the first design; what a retired one
 left open is in the [backlog](../backlog/README.md) and the
 [manual checks](../manual-checks.md).
 
@@ -17,5 +17,5 @@ left open is in the [backlog](../backlog/README.md) and the
 - M9 Windows: retired.
 - M10 macOS: retired.
 - M11 Release: retired.
-- 17 Bar placement: retired.
-- [18 Refactor](18-refactor.md): planned, not started.
+- Bar placement: retired.
+- [Refactor](refactor.md): planned, not started.

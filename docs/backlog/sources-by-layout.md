@@ -11,5 +11,5 @@ depend on a module.
 The design went further: each source its own abortable task (Linux runs them in
 one `tokio::join!`) with request channels made again on each start, so a reload
 could start and stop them on all three platforms.
-[The refactor plan](../plan/18-refactor.md) wants its moves of `sources.rs`
-landed first.
+[The refactor plan](../plan/refactor.md) wants its moves of `sources.rs` landed
+first.

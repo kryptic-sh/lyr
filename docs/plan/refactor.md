@@ -1,4 +1,4 @@
-# 18 — Refactor: file seams, long functions, names and Rust idiom
+# Refactor: file seams, long functions, names and Rust idiom
 
 **Status:** planned, 2026-12-23. The owner asked for a refactor plan for all the
 code. Nothing is done, and nothing starts until the owner says so.

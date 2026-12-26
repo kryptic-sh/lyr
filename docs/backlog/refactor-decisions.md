@@ -2,8 +2,8 @@
 
 2026-12-23
 
-[The refactor plan](../plan/18-refactor.md#decisions-for-the-owner) gives each
-with its reason:
+[The refactor plan](../plan/refactor.md#decisions-for-the-owner) gives each with
+its reason:
 
 - `ci.yml`'s size: keep it, or move the release jobs to a reusable workflow.
 - `interval` and `restart_interval`: keep the names, or add the unit.
