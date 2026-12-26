@@ -2,11 +2,9 @@
 
 2026-10-22
 
-On an NVIDIA MX550 (driver 615.78) under Wayland, a process with two
-`Presenter`s segfaults in `libnvidia-eglcore` when the second's swapchain is
-torn down (found by office-crcbl; Intel and lavapipe are fine). lyr and crcbl
-work around it with a shared device ([rendering](../surfaces.md#presenting)).
-Nobody has reported it to NVIDIA.
+[NVIDIA's Wayland driver crashes](../known-issues.md#nvidias-wayland-driver-crashes-when-a-second-presenter-is-torn-down)
+when a second `Presenter` is torn down (Intel and lavapipe are fine). lyr and
+crcbl work around it with a shared device. Nobody has reported it to NVIDIA.
 
 - Report it.
 - Leave it at the workaround.

@@ -73,10 +73,10 @@ touches one translation rather than the layout code.
   frame before each present and presents only once it comes, which it does not
   for an output that is off. Seen with outputs off in nested Hyprland, sway and
   niri: the control socket answered at once and the bar did not spin.
-- **One device for every surface.** NVIDIA's Wayland driver (615.78, an MX550)
-  segfaults when a second `Presenter`'s swapchain is torn down, which lyr hit at
-  a monitor unplug; surfaces after the first open on the first's device, and one
-  that device cannot present to gets its own.
+- **One device for every surface.** NVIDIA's Wayland driver
+  [crashes](known-issues.md#nvidias-wayland-driver-crashes-when-a-second-presenter-is-torn-down)
+  when a second `Presenter` is torn down, so surfaces after the first open on
+  the first's device, and one that device cannot present to gets its own.
 - **D3D12 first on Windows** (the owner's choice, 2026-10-18). The bar is
   transparent, and only D3D12 gave a Win32 window per-pixel transparency then;
   crcbl 0.17.2 added it to Vulkan (`crcbl-vk`'s `composed.rs`), so

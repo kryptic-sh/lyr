@@ -81,9 +81,8 @@ const fn preferred_backend() -> Option<GpuBackend> {
 /// The device every surface after the first opens on, with the backend the
 /// first was asked for. With a device each, closing one window's tore down
 /// state another's still used on NVIDIA's Wayland driver, and lyr died with
-/// a segfault when a monitor went (crcbl's backlog, "Two presenters crash
-/// NVIDIA's Wayland WSI on teardown"). Held for the life of the process, as
-/// the bar is.
+/// a segfault when a monitor went ("NVIDIA's Wayland driver crashes" in
+/// `docs/known-issues.md`). Held for the life of the process, as the bar is.
 static SHARED: Mutex<Option<(SharedGpu, Option<GpuBackend>)>> = Mutex::new(None);
 
 /// One window's device, swapchain and UI pass.

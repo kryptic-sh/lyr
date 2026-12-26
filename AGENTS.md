@@ -476,3 +476,6 @@ Read before changing:
   loop.
 - [testing](docs/manual-checks.md): running lyr or its desktop tests by hand.
 - [release](docs/release.md): the workflows, or a release.
+
+Read [known issues](docs/known-issues.md) when a build, a link, a driver or CI
+fails in a way our code does not explain.
