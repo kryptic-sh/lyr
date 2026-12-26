@@ -1,12 +1,36 @@
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use lyr_config::{Platform, from_sources};
+use lyr_config::{
+    Platform,
+    from_sources,
+};
 
-use super::{ANIMATION, Part, Stack};
+use super::{
+    ANIMATION,
+    Part,
+    Stack,
+};
 use crate::draw::Item;
-use crate::notifications::{Expiry, Incoming, LOW_TIMEOUT, NORMAL_TIMEOUT, Store, Urgency};
+use crate::notifications::{
+    Expiry,
+    Incoming,
+    LOW_TIMEOUT,
+    NORMAL_TIMEOUT,
+    Store,
+    Urgency,
+};
 use crate::toast::tests::lay_out;
-use crate::toast::{BORDER, CLOSE_INSET, CLOSE_SIZE, INSET, MARGIN, WIDTH};
+use crate::toast::{
+    BORDER,
+    CLOSE_INSET,
+    CLOSE_SIZE,
+    INSET,
+    MARGIN,
+    WIDTH,
+};
 
 const MS: Duration = Duration::from_millis(1);
 

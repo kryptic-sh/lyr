@@ -7,7 +7,10 @@ use tokio::sync::watch;
 
 use crate::bus::Follow;
 use zbus::Connection;
-use zbus::fdo::{PropertiesChanged, PropertiesProxy};
+use zbus::fdo::{
+    PropertiesChanged,
+    PropertiesProxy,
+};
 use zbus::names::InterfaceName;
 use zbus::proxy::CacheProperties;
 

@@ -6,14 +6,26 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use serde::Deserialize;
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines};
+use tokio::io::{
+    AsyncBufReadExt,
+    AsyncWriteExt,
+    BufReader,
+    Lines,
+};
 use tokio::net::UnixStream;
 
 use super::{
-    EVENT_STREAM_REQUEST, QUIT_REQUEST, Tracker, WINDOWS_REQUEST, focus_request,
+    EVENT_STREAM_REQUEST,
+    QUIT_REQUEST,
+    Tracker,
+    WINDOWS_REQUEST,
+    focus_request,
     focus_window_request,
 };
-use crate::{State, Workspace};
+use crate::{
+    State,
+    Workspace,
+};
 
 /// How long a request, or the event stream's first state, may take before
 /// lyr gives up on it, as for Hyprland.
@@ -296,10 +308,17 @@ mod tests {
     use std::path::Path;
     use std::time::Duration;
 
-    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+    use tokio::io::{
+        AsyncBufReadExt,
+        AsyncWriteExt,
+        BufReader,
+    };
     use tokio::net::UnixListener;
 
-    use super::{Error, Niri};
+    use super::{
+        Error,
+        Niri,
+    };
     use crate::Workspace;
 
     const WORKSPACES: &str = r#"{"WorkspacesChanged":{"workspaces":[

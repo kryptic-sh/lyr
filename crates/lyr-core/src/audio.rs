@@ -3,9 +3,16 @@
 //! has one per device, so the mic shows the source's description in its
 //! tooltip, not the sink's.
 
-use lyr_config::{Format, Mic, Volume};
+use lyr_config::{
+    Format,
+    Mic,
+    Volume,
+};
 
-use crate::icon::{compact, pick};
+use crate::icon::{
+    compact,
+    pick,
+};
 
 /// The port kinds waybar looks for in a sink's port name and form factor, in
 /// the order it tries them (`ports` in `pulseaudio.cpp`).

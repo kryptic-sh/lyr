@@ -6,7 +6,11 @@
 //! into a [`Reading`] is pure, so it is tested on every platform; the D-Bus
 //! connection that fills [`Device`] is Linux-only.
 
-use lyr_core::battery::{Reading, Status, TimeTo};
+use lyr_core::battery::{
+    Reading,
+    Status,
+    TimeTo,
+};
 
 /// `Type` for a battery.
 const TYPE_BATTERY: u32 = 2;
@@ -82,7 +86,10 @@ impl Device {
 
 #[cfg(test)]
 mod tests {
-    use lyr_core::battery::{Status, TimeTo};
+    use lyr_core::battery::{
+        Status,
+        TimeTo,
+    };
 
     use super::Device;
 

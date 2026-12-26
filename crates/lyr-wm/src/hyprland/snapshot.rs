@@ -10,7 +10,11 @@ use serde::Deserialize;
 use serde::de::Error as _;
 
 use super::event::parse_workspace_id;
-use super::{Tracker, Workspace, WorkspaceId};
+use super::{
+    Tracker,
+    Workspace,
+    WorkspaceId,
+};
 
 #[derive(Deserialize)]
 struct WorkspaceReply {
@@ -149,8 +153,15 @@ pub(super) fn parse(workspaces: &str, active: &str, clients: &str) -> serde_json
 
 #[cfg(test)]
 mod tests {
-    use super::{app_window, parse};
-    use crate::hyprland::{Event, Workspace, parse_line};
+    use super::{
+        app_window,
+        parse,
+    };
+    use crate::hyprland::{
+        Event,
+        Workspace,
+        parse_line,
+    };
 
     const WORKSPACES: &str = r#"[
         {"id": 1, "name": "1", "monitor": "DP-1", "monitorID": 0, "windows": 2,

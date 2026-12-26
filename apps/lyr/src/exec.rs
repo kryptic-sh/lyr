@@ -5,7 +5,11 @@
 mod tree;
 
 use std::io;
-use std::process::{Child, Command, Stdio};
+use std::process::{
+    Child,
+    Command,
+    Stdio,
+};
 
 pub use tree::Tree;
 
@@ -126,7 +130,10 @@ fn shell(command: &str) -> Command {
 
 #[cfg(test)]
 mod tests {
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use super::spawn;
 

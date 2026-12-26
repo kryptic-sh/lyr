@@ -1,17 +1,36 @@
 use std::collections::HashMap;
 use std::os::unix::net::UnixStream;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 use std::time::Duration;
 
-use lyr_core::wifi_menu::{Security, Wifi};
+use lyr_core::wifi_menu::{
+    Security,
+    Wifi,
+};
 use tokio::sync::watch;
 use zbus::connection::Builder;
-use zbus::object_server::{InterfaceRef, SignalEmitter};
-use zbus::{Connection, Guid, ObjectPath, OwnedObjectPath, OwnedVariant};
+use zbus::object_server::{
+    InterfaceRef,
+    SignalEmitter,
+};
+use zbus::{
+    Connection,
+    Guid,
+    ObjectPath,
+    OwnedObjectPath,
+    OwnedVariant,
+};
 
 use super::super::NetworkManager;
 use super::since_boot;
-use crate::network::{Failed, Join};
+use crate::network::{
+    Failed,
+    Join,
+};
 
 const ROOT: &str = "/org/freedesktop/NetworkManager";
 const SETTINGS: &str = "/org/freedesktop/NetworkManager/Settings";

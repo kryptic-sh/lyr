@@ -8,19 +8,49 @@
 //! all again.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 use std::time::Duration;
 
 use futures_util::StreamExt;
 use futures_util::stream::select;
-use lyr_core::tray::menu::{self, Entry};
-use lyr_core::tray::{Item, Pixmap, Registry, Status, item_address};
+use lyr_core::tray::menu::{
+    self,
+    Entry,
+};
+use lyr_core::tray::{
+    Item,
+    Pixmap,
+    Registry,
+    Status,
+    item_address,
+};
 use tokio::sync::watch;
-use zbus::fdo::{DBusProxy, PropertiesProxy, RequestNameFlags};
-use zbus::message::{Header, Type};
-use zbus::names::{BusName, InterfaceName};
+use zbus::fdo::{
+    DBusProxy,
+    PropertiesProxy,
+    RequestNameFlags,
+};
+use zbus::message::{
+    Header,
+    Type,
+};
+use zbus::names::{
+    BusName,
+    InterfaceName,
+};
 use zbus::object_server::SignalEmitter;
-use zbus::{Connection, MatchRule, MessageStream, OwnedObjectPath, OwnedVariant, Variant};
+use zbus::{
+    Connection,
+    MatchRule,
+    MessageStream,
+    OwnedObjectPath,
+    OwnedVariant,
+    Variant,
+};
 
 use crate::bus::Follow;
 

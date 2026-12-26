@@ -1,8 +1,19 @@
 use std::path::Path;
 
-use lyr_config::{Colour, Custom, Platform, ReturnType, from_sources};
+use lyr_config::{
+    Colour,
+    Custom,
+    Platform,
+    ReturnType,
+    from_sources,
+};
 
-use super::{Output, View, parse, view};
+use super::{
+    Output,
+    View,
+    parse,
+    view,
+};
 
 /// The `[custom.test]` table `body` makes, on a bar that shows it.
 fn custom(body: &str) -> Custom {

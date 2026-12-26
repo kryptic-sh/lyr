@@ -3,11 +3,17 @@
 
 use std::io;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 use std::sync::mpsc;
 use std::thread::JoinHandle;
 
-use objc2_core_foundation::{CFRetained, CFRunLoop};
+use objc2_core_foundation::{
+    CFRetained,
+    CFRunLoop,
+};
 
 /// The thread's run loop, as the one handle another thread may hold.
 struct RunLoop(CFRetained<CFRunLoop>);
@@ -106,7 +112,10 @@ impl Drop for RunLoopThread {
 #[cfg(test)]
 mod tests {
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
 
     use super::RunLoopThread;
 

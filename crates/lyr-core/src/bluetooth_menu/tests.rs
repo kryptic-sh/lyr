@@ -1,10 +1,38 @@
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::{
-    Abilities, Adapter, Ask, BUSY, CONNECT, DISCONNECT, Device, DeviceAction, FORGET, GAP, Header,
-    PADDING, PAIR, Question, RENAME, SETTINGS, Shown, Switch, TRUST, Target, UNTRUST, order,
+    Abilities,
+    Adapter,
+    Ask,
+    BUSY,
+    CONNECT,
+    DISCONNECT,
+    Device,
+    DeviceAction,
+    FORGET,
+    GAP,
+    Header,
+    PADDING,
+    PAIR,
+    Question,
+    RENAME,
+    SETTINGS,
+    Shown,
+    Switch,
+    TRUST,
+    Target,
+    UNTRUST,
+    order,
 };
-use crate::draw::{DrawList, Item, Size};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+};
 use crate::hit::Regions;
 
 fn theme() -> Theme {

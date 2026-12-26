@@ -21,11 +21,28 @@
 use lyr_config::Theme;
 
 use super::{
-    Bar, Button, Content, DrawList, Entry, Item, Module, SizedPicture, Target, TextStyle,
-    background, module_box, separator,
+    Bar,
+    Button,
+    Content,
+    DrawList,
+    Entry,
+    Item,
+    Module,
+    SizedPicture,
+    Target,
+    TextStyle,
+    background,
+    module_box,
+    separator,
 };
-use crate::hit::{Rect, Regions};
-use crate::layout::{Slot, layout};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::layout::{
+    Slot,
+    layout,
+};
 use crate::window::ELLIPSIS;
 
 /// Lays out and draws `bar` down a side, in lines `line_height` tall.

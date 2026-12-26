@@ -4,7 +4,10 @@
 //! and saves what it opened on.
 
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use lyr_render::gpu::GpuChoice;
 
@@ -56,7 +59,10 @@ fn save(path: &Path, choice: &GpuChoice) -> io::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{read, save};
+    use super::{
+        read,
+        save,
+    };
 
     const SAVED: &str = "crcbl-gpu-choice 1\nbackend vk\nvendor 0x8086\ndevice 0xa7a1\nname Intel(R) Graphics (RPL-U)\n";
 

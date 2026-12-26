@@ -1,9 +1,25 @@
 use crcbl_mixer::{
-    Card, CardId, Choice, Device, DeviceId, Direction, MixerState, Stream, StreamId,
+    Card,
+    CardId,
+    Choice,
+    Device,
+    DeviceId,
+    Direction,
+    MixerState,
+    Stream,
+    StreamId,
 };
-use lyr_core::audio_menu::{Kind, Nodes};
+use lyr_core::audio_menu::{
+    Kind,
+    Nodes,
+};
 
-use super::{LINUX, WINDOWS, nodes_on, reading};
+use super::{
+    LINUX,
+    WINDOWS,
+    nodes_on,
+    reading,
+};
 
 const HEADSET: &str = "alsa_output.usb-SteelSeries_Arctis_Nova_7-00.analog-stereo";
 const SPEAKER: &str =
@@ -318,7 +334,13 @@ fn windows_names_a_stream_s_other_device_and_moves_nothing() {
 #[cfg(windows)]
 #[test]
 fn this_machine_s_audio_reads_and_each_row_finds_its_control() {
-    use super::{Flow, Mixer, Target, nodes, step};
+    use super::{
+        Flow,
+        Mixer,
+        Target,
+        nodes,
+        step,
+    };
 
     let mixer = Mixer::open(|| {}).expect("WASAPI answers");
     let state = mixer.state();

@@ -1,9 +1,26 @@
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::super::{
-    Bar, Button, Content, DrawList, Entry, Item, Module, Orientation, Picture, Target, build,
+    Bar,
+    Button,
+    Content,
+    DrawList,
+    Entry,
+    Item,
+    Module,
+    Orientation,
+    Picture,
+    Target,
+    build,
 };
-use super::{cut, wrap};
+use super::{
+    cut,
+    wrap,
+};
 use crate::hit::Rect;
 
 /// Every character is 10 px wide.

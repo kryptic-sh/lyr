@@ -36,7 +36,11 @@ pub fn mean(channels: &[f32]) -> Option<f32> {
 
 #[cfg(test)]
 mod tests {
-    use super::{bluetooth, mean, port};
+    use super::{
+        bluetooth,
+        mean,
+        port,
+    };
 
     #[test]
     fn the_four_character_codes_are_coreaudios() {

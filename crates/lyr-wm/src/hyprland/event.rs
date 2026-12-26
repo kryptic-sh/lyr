@@ -192,7 +192,13 @@ fn id_and_name(data: &str) -> Option<(WorkspaceId, String)> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Event, ParseError, named_workspace_id, parse_line, parse_workspace_id};
+    use super::{
+        Event,
+        ParseError,
+        named_workspace_id,
+        parse_line,
+        parse_workspace_id,
+    };
     use crate::hyprland::Tracker;
 
     fn parsed(line: &str) -> Event {

@@ -14,14 +14,23 @@
 
 use std::collections::HashMap;
 
-use lyr_core::network::{Link, Reading};
+use lyr_core::network::{
+    Link,
+    Reading,
+};
 use tokio::sync::watch;
 
 use crate::bus::Follow;
 use zbus::message::Type;
 use zbus::proxy::CacheProperties;
 use zbus::{
-    Connection, MatchRule, MessageStream, ObjectPath, OwnedObjectPath, OwnedVariant, Variant,
+    Connection,
+    MatchRule,
+    MessageStream,
+    ObjectPath,
+    OwnedObjectPath,
+    OwnedVariant,
+    Variant,
 };
 
 /// NetworkManager's root object.

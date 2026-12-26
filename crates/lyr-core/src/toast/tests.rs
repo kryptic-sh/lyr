@@ -1,16 +1,41 @@
 use std::ops::Range;
 use std::time::Duration;
 
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::{
-    Area, BORDER, INSET, PICTURE_MARGIN, PICTURE_PADDING, PICTURE_SIZE, PROGRESS_HEIGHT,
-    PROGRESS_ROW, Placed, TIME_GAP, WIDTH, draw, relative_time,
+    Area,
+    BORDER,
+    INSET,
+    PICTURE_MARGIN,
+    PICTURE_PADDING,
+    PICTURE_SIZE,
+    PROGRESS_HEIGHT,
+    PROGRESS_ROW,
+    Placed,
+    TIME_GAP,
+    WIDTH,
+    draw,
+    relative_time,
 };
-use crate::draw::{Item, Picture, TextStyle};
+use crate::draw::{
+    Item,
+    Picture,
+    TextStyle,
+};
 use crate::hit::Rect;
-use crate::markup::{Span, parse};
-use crate::notifications::{Incoming, Urgency};
+use crate::markup::{
+    Span,
+    parse,
+};
+use crate::notifications::{
+    Incoming,
+    Urgency,
+};
 
 fn theme() -> Theme {
     from_sources(None, Platform::Linux)

@@ -18,9 +18,17 @@ mod ipc;
 mod reply;
 
 #[cfg(unix)]
-pub use ipc::{Error, Events, Sway};
+pub use ipc::{
+    Error,
+    Events,
+    Sway,
+};
 #[cfg(unix)]
-pub use reply::{app_window, state, window_event_moves_focus};
+pub use reply::{
+    app_window,
+    state,
+    window_event_moves_focus,
+};
 
 use crate::Workspace;
 
@@ -152,7 +160,13 @@ pub const EXIT_COMMAND: &str = "exit";
 #[cfg(test)]
 mod tests {
     use super::{
-        EVENT, GET_WORKSPACES, HEADER_LENGTH, Header, Unquotable, WINDOW_EVENT, focus_command,
+        EVENT,
+        GET_WORKSPACES,
+        HEADER_LENGTH,
+        Header,
+        Unquotable,
+        WINDOW_EVENT,
+        focus_command,
         frame,
     };
     use crate::Workspace;

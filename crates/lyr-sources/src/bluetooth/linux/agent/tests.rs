@@ -3,9 +3,21 @@ use std::time::Duration;
 
 use tokio::sync::mpsc;
 use zbus::connection::Builder;
-use zbus::{Connection, Guid, ObjectPath};
+use zbus::{
+    Connection,
+    Guid,
+    ObjectPath,
+};
 
-use super::{Agent, Asked, PATH, Prompt, Question, Questions, Reply};
+use super::{
+    Agent,
+    Asked,
+    PATH,
+    Prompt,
+    Question,
+    Questions,
+    Reply,
+};
 
 const DEVICE: &str = "/org/bluez/hci0/dev_AA_BB_CC_DD_EE_FF";
 

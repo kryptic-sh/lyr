@@ -1,7 +1,11 @@
 //! What the running bar does for the tray: a press on an item's button, and
 //! the item's menu.
 
-use crcbl_shell::{Shell, ShellEvent, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+    WindowId,
+};
 use lyr_core::hit::Rect;
 use lyr_core::pointer::Press;
 
@@ -41,7 +45,10 @@ impl App {
     /// drawn at `rect`.
     #[cfg(target_os = "linux")]
     pub(super) fn tray_press(&self, bar: WindowId, rect: Rect, index: usize, press: Press) {
-        use lyr_core::tray::{Click, click};
+        use lyr_core::tray::{
+            Click,
+            click,
+        };
 
         use crate::sources::TrayRequest;
         let Some(item) = self.data.tray_shown().nth(index) else {

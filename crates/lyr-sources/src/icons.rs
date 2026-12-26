@@ -6,12 +6,28 @@ use std::collections::HashMap;
 use std::ffi::OsString;
 use std::io::Read;
 use std::os::unix::ffi::OsStringExt;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::sync::OnceLock;
 use std::time::Duration;
 
-use crcbl_image::theme::{FileVersion, HICOLOR, IconThemes, SearchPath};
-use crcbl_image::{Limits, Rgba8Image, jpeg, png, svg, webp, xpm};
+use crcbl_image::theme::{
+    FileVersion,
+    HICOLOR,
+    IconThemes,
+    SearchPath,
+};
+use crcbl_image::{
+    Limits,
+    Rgba8Image,
+    jpeg,
+    png,
+    svg,
+    webp,
+    xpm,
+};
 use lyr_core::draw::Picture;
 
 /// The largest icon read, each way: more than a tray ever draws, and a stop

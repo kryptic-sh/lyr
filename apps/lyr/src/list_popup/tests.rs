@@ -1,13 +1,32 @@
 use crcbl_shell::{
-    ButtonState, HeadlessShell, KeyCode, PhysicalPoint, PointerButton, Shell, ShellEvent,
-    WindowDesc, WindowId,
+    ButtonState,
+    HeadlessShell,
+    KeyCode,
+    PhysicalPoint,
+    PointerButton,
+    Shell,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
 };
-use lyr_config::{Platform, Position, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Position,
+    Theme,
+    from_sources,
+};
 use lyr_core::hit::Rect;
 use lyr_core::list_menu::PADDING;
-use lyr_core::power_menu::{Entry, entries, rows};
+use lyr_core::power_menu::{
+    Entry,
+    entries,
+    rows,
+};
 
-use super::{ListPopup, Outcome};
+use super::{
+    ListPopup,
+    Outcome,
+};
 use crate::tooltips::Look;
 
 /// Every character is 10 px wide.

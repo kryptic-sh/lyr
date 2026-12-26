@@ -4,7 +4,11 @@
 //! laptop's other driver at every start. The program keeps the saved text
 //! where it likes ([`remember`]); what to save and when is decided here.
 
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 
 use crcbl_app::backend::GpuBackend;
 use crcbl_app::gpu_choice::ChoiceOutcome;
@@ -92,10 +96,22 @@ pub(crate) fn opened(presenter: &Presenter) {
 #[cfg(test)]
 mod tests {
     use crcbl_app::backend::GpuBackend;
-    use crcbl_app::gpu_choice::{ChoiceOutcome, GpuChoice, Ignored};
-    use crcbl_hal::{AdapterId, AdapterInfo, BackendKind, DeviceType};
+    use crcbl_app::gpu_choice::{
+        ChoiceOutcome,
+        GpuChoice,
+        Ignored,
+    };
+    use crcbl_hal::{
+        AdapterId,
+        AdapterInfo,
+        BackendKind,
+        DeviceType,
+    };
 
-    use super::{Next, next};
+    use super::{
+        Next,
+        next,
+    };
 
     fn choice(backend: GpuBackend) -> GpuChoice {
         GpuChoice::of(

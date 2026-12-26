@@ -13,9 +13,19 @@
 
 use std::collections::HashMap;
 
-pub use lyr_core::bluetooth_menu::{Question, Reply};
-use tokio::sync::{mpsc, oneshot};
-use zbus::{Connection, ObjectPath, OwnedObjectPath};
+pub use lyr_core::bluetooth_menu::{
+    Question,
+    Reply,
+};
+use tokio::sync::{
+    mpsc,
+    oneshot,
+};
+use zbus::{
+    Connection,
+    ObjectPath,
+    OwnedObjectPath,
+};
 
 /// Where lyr serves its agent.
 pub const PATH: &str = "/sh/kryptic/lyr/agent";

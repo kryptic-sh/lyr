@@ -12,15 +12,37 @@
 //! Its panel is [`MenuPanel`]'s, recreated when its size changes (a scan
 //! finding a device).
 
-use crcbl_shell::{Shell, ShellEvent, TextPurpose, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+    TextPurpose,
+    WindowId,
+};
 use lyr_core::bluetooth_menu::{
-    self, Adapter, Ask, Device, DeviceAction, Header, PIN_LENGTH, Question, Reply, Shown, Target,
+    self,
+    Adapter,
+    Ask,
+    Device,
+    DeviceAction,
+    Header,
+    PIN_LENGTH,
+    Question,
+    Reply,
+    Shown,
+    Target,
     order,
 };
 use lyr_render::text::Text;
 
-use crate::keys::{self, Key};
-use crate::menu_panel::{Event, MenuPanel, Place};
+use crate::keys::{
+    self,
+    Key,
+};
+use crate::menu_panel::{
+    Event,
+    MenuPanel,
+    Place,
+};
 use crate::tooltips::Look;
 
 /// The open menu.

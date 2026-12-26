@@ -1,9 +1,15 @@
 //! The power-profile module (`docs/modules.md#power-and-battery`),
 //! following waybar 0.15.0's `power_profiles_daemon.cpp`.
 
-use lyr_config::{Format, PowerProfile as Config};
+use lyr_config::{
+    Format,
+    PowerProfile as Config,
+};
 
-use crate::icon::{compact, pick};
+use crate::icon::{
+    compact,
+    pick,
+};
 
 /// The active profile, as power-profiles-daemon names it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -69,9 +75,17 @@ pub fn cycle<'a>(available: &'a [String], active: &str, direction: Direction) ->
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Platform, from_sources};
+    use lyr_config::{
+        Platform,
+        from_sources,
+    };
 
-    use super::{Direction, Profile, cycle, view};
+    use super::{
+        Direction,
+        Profile,
+        cycle,
+        view,
+    };
 
     fn profile(name: &str) -> Profile {
         Profile {

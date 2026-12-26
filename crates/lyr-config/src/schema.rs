@@ -7,9 +7,15 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
-use crate::actions::{On, PowerMenu};
+use crate::actions::{
+    On,
+    PowerMenu,
+};
 use crate::colour::Colour;
-use crate::custom::{Custom, PREFIX};
+use crate::custom::{
+    Custom,
+    PREFIX,
+};
 use crate::format::Format;
 
 /// The whole config, after the user file is layered over the defaults. It is

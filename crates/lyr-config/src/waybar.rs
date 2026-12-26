@@ -7,13 +7,22 @@
 //! know is reported, never guessed at. waybar's `style.css` is not read; the
 //! theme stays lyr's.
 
-use std::fmt::{self, Write as _};
+use std::fmt::{
+    self,
+    Write as _,
+};
 use std::path::Path;
 
-use serde_json::{Map, Value};
+use serde_json::{
+    Map,
+    Value,
+};
 use toml::Table;
 
-use crate::{Platform, from_sources};
+use crate::{
+    Platform,
+    from_sources,
+};
 
 /// The converted config, and what could not be carried.
 #[derive(Clone, Debug, PartialEq, Eq)]

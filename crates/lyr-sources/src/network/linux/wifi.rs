@@ -8,16 +8,39 @@ use std::time::Duration;
 
 use futures_util::StreamExt;
 use futures_util::future::join_all;
-use lyr_core::wifi_menu::{AccessPoint, Profile, Radio, Security, Wifi};
+use lyr_core::wifi_menu::{
+    AccessPoint,
+    Profile,
+    Radio,
+    Security,
+    Wifi,
+};
 use tokio::sync::watch;
 use zbus::fdo::PropertiesProxy;
 use zbus::message::Type;
 use zbus::names::InterfaceName;
-use zbus::{MatchRule, MessageStream, ObjectPath, OwnedObjectPath, OwnedVariant, Variant};
+use zbus::{
+    MatchRule,
+    MessageStream,
+    ObjectPath,
+    OwnedObjectPath,
+    OwnedVariant,
+    Variant,
+};
 
-use super::{DEVICE_TYPE_WIFI, DeviceProxy, NONE, NetworkManager, ROOT, WirelessProxy};
+use super::{
+    DEVICE_TYPE_WIFI,
+    DeviceProxy,
+    NONE,
+    NetworkManager,
+    ROOT,
+    WirelessProxy,
+};
 use crate::bus::Follow;
-use crate::network::{Failed, Join};
+use crate::network::{
+    Failed,
+    Join,
+};
 
 /// NetworkManager's bus name, and an access point's interface.
 const SERVICE: &str = "org.freedesktop.NetworkManager";

@@ -4,18 +4,38 @@
 //! `IOPSNotificationCreateRunLoopSource` delivers to a run loop on a thread
 //! of its own, so nothing is polled.
 
-use std::ffi::{CStr, c_void};
+use std::ffi::{
+    CStr,
+    c_void,
+};
 use std::io;
 
 use objc2_core_foundation::{
-    CFArray, CFBoolean, CFDictionary, CFNumber, CFRetained, CFRunLoopSource, CFString, CFType,
+    CFArray,
+    CFBoolean,
+    CFDictionary,
+    CFNumber,
+    CFRetained,
+    CFRunLoopSource,
+    CFString,
+    CFType,
     kCFRunLoopDefaultMode,
 };
 use objc2_io_kit::{
-    IOPSCopyPowerSourcesInfo, IOPSCopyPowerSourcesList, IOPSGetPowerSourceDescription,
-    IOPSNotificationCreateRunLoopSource, kIOPSACPowerValue, kIOPSCurrentCapacityKey,
-    kIOPSInternalBatteryType, kIOPSIsChargedKey, kIOPSIsChargingKey, kIOPSIsPresentKey,
-    kIOPSMaxCapacityKey, kIOPSPowerSourceStateKey, kIOPSTimeToEmptyKey, kIOPSTimeToFullChargeKey,
+    IOPSCopyPowerSourcesInfo,
+    IOPSCopyPowerSourcesList,
+    IOPSGetPowerSourceDescription,
+    IOPSNotificationCreateRunLoopSource,
+    kIOPSACPowerValue,
+    kIOPSCurrentCapacityKey,
+    kIOPSInternalBatteryType,
+    kIOPSIsChargedKey,
+    kIOPSIsChargingKey,
+    kIOPSIsPresentKey,
+    kIOPSMaxCapacityKey,
+    kIOPSPowerSourceStateKey,
+    kIOPSTimeToEmptyKey,
+    kIOPSTimeToFullChargeKey,
     kIOPSTypeKey,
 };
 
@@ -162,7 +182,10 @@ impl Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, power_source};
+    use super::{
+        Watch,
+        power_source,
+    };
 
     #[test]
     fn the_battery_reads_and_a_watch_starts_and_stops() {

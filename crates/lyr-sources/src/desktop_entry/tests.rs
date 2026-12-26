@@ -1,7 +1,14 @@
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use super::{data_dirs, icon_in, name_in};
+use super::{
+    data_dirs,
+    icon_in,
+    name_in,
+};
 
 fn entry(dir: &Path, id: &str, text: &str) {
     let applications = dir.join("applications");

@@ -26,7 +26,11 @@ pub fn stepped(scalar: f32, delta: i32) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{percent, scalar, stepped};
+    use super::{
+        percent,
+        scalar,
+        stepped,
+    };
 
     #[test]
     fn a_scalar_is_a_percent_and_a_step_stays_in_range() {

@@ -7,7 +7,10 @@
 //! event-to-pixels target).
 
 use std::collections::BTreeMap;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 /// How often the counts are logged.
 const PERIOD: Duration = Duration::from_secs(60);
@@ -103,9 +106,15 @@ impl Stats {
 
 #[cfg(test)]
 mod tests {
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
-    use super::{PERIOD, Stats};
+    use super::{
+        PERIOD,
+        Stats,
+    };
 
     #[test]
     fn the_counts_are_logged_once_a_period_and_start_again() {

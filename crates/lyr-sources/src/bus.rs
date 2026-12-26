@@ -2,11 +2,21 @@
 
 use std::pin::pin;
 
-use futures_util::future::{Either, select};
-use futures_util::{FutureExt, Stream, StreamExt};
+use futures_util::future::{
+    Either,
+    select,
+};
+use futures_util::{
+    FutureExt,
+    Stream,
+    StreamExt,
+};
 use tokio::sync::watch;
 use zbus::Connection;
-use zbus::fdo::{RequestNameFlags, RequestNameReply};
+use zbus::fdo::{
+    RequestNameFlags,
+    RequestNameReply,
+};
 
 /// Asks the bus for `name` with `flags`, and says whether lyr now owns it.
 ///
@@ -140,8 +150,15 @@ pub fn publish<T: PartialEq>(sender: &watch::Sender<T>, value: T) -> bool {
 /// peer-to-peer connections the other tests use do not have.
 #[cfg(test)]
 pub mod test {
-    use std::io::{BufRead, BufReader};
-    use std::process::{Child, Command, Stdio};
+    use std::io::{
+        BufRead,
+        BufReader,
+    };
+    use std::process::{
+        Child,
+        Command,
+        Stdio,
+    };
 
     use zbus::Connection;
     use zbus::connection::Builder;
@@ -203,7 +220,10 @@ mod tests {
     use zbus::fdo::RequestNameFlags;
 
     use super::test::Bus;
-    use super::{claim, publish};
+    use super::{
+        claim,
+        publish,
+    };
 
     const NAME: &str = "sh.kryptic.lyr.Test";
 
@@ -257,7 +277,11 @@ mod follow_tests {
     use zbus::connection::Builder;
     use zbus::message::Type;
     use zbus::object_server::SignalEmitter;
-    use zbus::{Guid, MatchRule, MessageStream};
+    use zbus::{
+        Guid,
+        MatchRule,
+        MessageStream,
+    };
 
     use super::Follow;
 

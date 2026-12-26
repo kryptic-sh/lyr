@@ -7,20 +7,42 @@
 //! start-up.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 use std::time::Instant;
 
-use crcbl_image::raw::{self, ImageData};
+use crcbl_image::raw::{
+    self,
+    ImageData,
+};
 use lyr_core::draw::Picture;
-use lyr_core::notifications::{CloseReason, Expiry, Incoming, Store, Urgency};
+use lyr_core::notifications::{
+    CloseReason,
+    Expiry,
+    Incoming,
+    Store,
+    Urgency,
+};
 use tokio::sync::mpsc::UnboundedSender;
-use zbus::fdo::{DBusProxy, RequestNameFlags};
+use zbus::fdo::{
+    DBusProxy,
+    RequestNameFlags,
+};
 use zbus::names::BusName;
 use zbus::object_server::SignalEmitter;
-use zbus::{Connection, OwnedVariant};
+use zbus::{
+    Connection,
+    OwnedVariant,
+};
 
 use crate::desktop_entry;
-use crate::icons::{self, Icons};
+use crate::icons::{
+    self,
+    Icons,
+};
 
 /// The object path the spec puts the daemon at.
 pub const PATH: &str = "/org/freedesktop/Notifications";

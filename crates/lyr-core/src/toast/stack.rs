@@ -11,14 +11,35 @@
 //! while it fades out. A leaving toast is drawn from what it showed, since
 //! its notification may be gone from the store.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use lyr_config::Theme;
 
-use super::{Area, LayOut, MARGIN, WIDTH, close_button, draw};
-use crate::draw::{DrawList, Item, Size, TextStyle};
-use crate::hit::{Rect, Regions};
-use crate::notifications::{Notification, Store};
+use super::{
+    Area,
+    LayOut,
+    MARGIN,
+    WIDTH,
+    close_button,
+    draw,
+};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::notifications::{
+    Notification,
+    Store,
+};
 
 /// How long a toast takes to come up or go: swaync 0.12.6's
 /// `ANIMATION_DURATION`.

@@ -702,10 +702,19 @@ mod macos {
     use std::sync::mpsc;
 
     use crcbl_shell::ShellWaker;
-    use lyr_sources::audio::macos::{Flow, Which};
-    use lyr_sources::battery::macos::{Watch, power_source};
+    use lyr_sources::audio::macos::{
+        Flow,
+        Which,
+    };
+    use lyr_sources::battery::macos::{
+        Watch,
+        power_source,
+    };
 
-    use super::{MENU_REFRESH, Update};
+    use super::{
+        MENU_REFRESH,
+        Update,
+    };
 
     /// What the bar asks of the audio source.
     #[derive(Debug)]
@@ -733,7 +742,10 @@ mod macos {
         sender: mpsc::Sender<Update>,
         waker: Option<ShellWaker>,
     ) -> std::io::Result<mpsc::Sender<AudioRequest>> {
-        use lyr_sources::audio::macos::{self as audio, Watch};
+        use lyr_sources::audio::macos::{
+            self as audio,
+            Watch,
+        };
         let (requests, incoming) = mpsc::channel();
         let changes = requests.clone();
         std::thread::Builder::new()
@@ -848,7 +860,10 @@ mod macos {
         waker: Option<ShellWaker>,
     ) -> lyr_sources::bluetooth::macos::Watch {
         use lyr_sources::bluetooth::Tracker;
-        use lyr_sources::bluetooth::macos::{Watch, snapshot};
+        use lyr_sources::bluetooth::macos::{
+            Watch,
+            snapshot,
+        };
         let tracker = std::cell::RefCell::new(Tracker::default());
         let deliver = move || {
             let snapshot = snapshot(&mut tracker.borrow_mut());
@@ -931,7 +946,10 @@ mod macos {
         sender: mpsc::Sender<Update>,
         waker: Option<ShellWaker>,
     ) -> Option<lyr_sources::network::macos::Watch> {
-        use lyr_sources::network::macos::{Watch, reading};
+        use lyr_sources::network::macos::{
+            Watch,
+            reading,
+        };
         let deliver = move |reading| {
             // The main loop has gone when this fails: nothing is left to do.
             let _gone = sender.send(Update::Network(Some(reading)));
@@ -956,7 +974,10 @@ mod macos {
     ) -> lyr_sources::power_profile::macos::Watch {
         use lyr_core::power_profile::Profile;
         use lyr_sources::power_profile::Profiles;
-        use lyr_sources::power_profile::macos::{Watch, read};
+        use lyr_sources::power_profile::macos::{
+            Watch,
+            read,
+        };
         // The notification may come on any thread, and an mpsc sender is
         // not shared between threads, so each call sends through its own.
         let sender = std::sync::Mutex::new(sender);
@@ -1022,9 +1043,19 @@ mod windows {
     use std::sync::mpsc;
 
     use crcbl_shell::ShellWaker;
-    use lyr_sources::battery::windows::{Watch, status};
+    use lyr_sources::battery::windows::{
+        Watch,
+        status,
+    };
 
-    use super::{AUDIO_BACK, AUDIO_GONE, AUDIO_RETRY_FIRST, Update, audio_retry_after, deliver};
+    use super::{
+        AUDIO_BACK,
+        AUDIO_GONE,
+        AUDIO_RETRY_FIRST,
+        Update,
+        audio_retry_after,
+        deliver,
+    };
 
     /// What the Bluetooth source's thread is handed: a change to read, or
     /// what the menu asks.
@@ -1060,7 +1091,12 @@ mod windows {
         waker: Option<ShellWaker>,
     ) -> std::io::Result<mpsc::Sender<BluetoothWork>> {
         use lyr_sources::bluetooth::Tracker;
-        use lyr_sources::bluetooth::windows::{Scan, Watch, init, snapshot};
+        use lyr_sources::bluetooth::windows::{
+            Scan,
+            Watch,
+            init,
+            snapshot,
+        };
         let (work, incoming) = mpsc::channel();
         let changes = work.clone();
         std::thread::Builder::new()
@@ -1146,9 +1182,16 @@ mod windows {
         changed: &(impl Fn() + Clone + Send + Sync + 'static),
         pairing: Pairing<'_>,
     ) {
-        use lyr_core::bluetooth_menu::{DeviceAction, Switch};
+        use lyr_core::bluetooth_menu::{
+            DeviceAction,
+            Switch,
+        };
         use lyr_sources::bluetooth::win32::ids;
-        use lyr_sources::bluetooth::windows::{Scan, set_power, unpair};
+        use lyr_sources::bluetooth::windows::{
+            Scan,
+            set_power,
+            unpair,
+        };
 
         use super::BluetoothRequest;
         let (sender, waker) = (pairing.sender, pairing.waker);
@@ -1223,7 +1266,10 @@ mod windows {
     /// own, asking in the menu what the pairing needs; the worker reads
     /// again when it ends.
     fn start_pairing(id: String, device: String, pairing: Pairing<'_>) -> std::io::Result<()> {
-        use lyr_sources::bluetooth::windows::{init, pair};
+        use lyr_sources::bluetooth::windows::{
+            init,
+            pair,
+        };
         let (sender, waker, asked) = (
             pairing.sender.clone(),
             pairing.waker.cloned(),
@@ -1316,7 +1362,11 @@ mod windows {
         waker: Option<ShellWaker>,
         menu: std::sync::Arc<std::sync::atomic::AtomicBool>,
     ) -> std::io::Result<mpsc::Sender<WifiWork>> {
-        use lyr_sources::network::windows::wlan::{Client, Notice, since_boot};
+        use lyr_sources::network::windows::wlan::{
+            Client,
+            Notice,
+            since_boot,
+        };
         let (work, incoming) = mpsc::channel();
         let notices = work.clone();
         std::thread::Builder::new()
@@ -1435,7 +1485,11 @@ mod windows {
         request: super::JoinRequest,
     ) -> std::io::Result<Pending> {
         use lyr_sources::network::Join;
-        use lyr_sources::network::win32::wifi::{point, profile_xml, ssid_of};
+        use lyr_sources::network::win32::wifi::{
+            point,
+            profile_xml,
+            ssid_of,
+        };
         use lyr_sources::network::windows::wlan::guid;
         let text = request.device.clone();
         let device = guid(&text).ok_or_else(no_interface)?;
@@ -1485,7 +1539,10 @@ mod windows {
     ) -> crate::wifi_menu::Joined {
         use lyr_core::wifi_menu::Recovery;
         use lyr_sources::network::win32::wifi::recovery;
-        use lyr_sources::network::windows::wlan::{guid, reason_text};
+        use lyr_sources::network::windows::wlan::{
+            guid,
+            reason_text,
+        };
         let text = format!("Joining {} failed: {}", join.name, reason_text(reason));
         match recovery(join.saved, join.security, reason) {
             Recovery::NewPassword => crate::wifi_menu::Joined::NewPassword,
@@ -1514,7 +1571,10 @@ mod windows {
         sender: mpsc::Sender<Update>,
         waker: Option<ShellWaker>,
     ) -> std::io::Result<Option<lyr_sources::network::windows::Watch>> {
-        use lyr_sources::network::windows::{Watch, read};
+        use lyr_sources::network::windows::{
+            Watch,
+            read,
+        };
         let (changes, changed) = mpsc::channel::<()>();
         std::thread::Builder::new()
             .name("lyr network".to_owned())
@@ -1567,7 +1627,11 @@ mod windows {
         sender: mpsc::Sender<Update>,
         waker: Option<ShellWaker>,
     ) -> std::io::Result<mpsc::Sender<AudioWork>> {
-        use lyr_sources::audio::mixer::{Mixer, nodes, reading};
+        use lyr_sources::audio::mixer::{
+            Mixer,
+            nodes,
+            reading,
+        };
         let (work, incoming) = mpsc::channel();
         let changes = work.clone();
         std::thread::Builder::new()
@@ -1695,7 +1759,13 @@ mod windows {
         menu: &mut bool,
     ) -> Result<(), lyr_sources::audio::mixer::MixerError> {
         use lyr_sources::audio::mixer::{
-            choose, make_default, move_stream, set, set_mute, step, toggle_mute,
+            choose,
+            make_default,
+            move_stream,
+            set,
+            set_mute,
+            step,
+            toggle_mute,
         };
 
         use super::AudioRequest;
@@ -1722,7 +1792,10 @@ mod windows {
         sender: mpsc::Sender<Update>,
         waker: Option<ShellWaker>,
     ) -> Option<lyr_sources::window::windows::Watch> {
-        use lyr_sources::window::windows::{Watch, read};
+        use lyr_sources::window::windows::{
+            Watch,
+            read,
+        };
         let deliver = move |active| {
             // The main loop has gone when this fails: nothing is left to do.
             let _gone = sender.send(Update::ActiveWindow(active));
@@ -1797,7 +1870,10 @@ mod windows {
 mod linux {
     use std::ffi::OsString;
     use std::io;
-    use std::path::{Path, PathBuf};
+    use std::path::{
+        Path,
+        PathBuf,
+    };
     use std::sync::mpsc;
 
     use crcbl_shell::ShellWaker;
@@ -1807,24 +1883,46 @@ mod linux {
     use lyr_sources::battery::linux::UPower;
     use lyr_sources::bluetooth::Snapshot;
     use lyr_sources::bluetooth::linux::BlueZ;
-    use lyr_sources::bluetooth::linux::agent::{Asked, Questions};
+    use lyr_sources::bluetooth::linux::agent::{
+        Asked,
+        Questions,
+    };
     use lyr_sources::clock::linux::TimeDate;
     use lyr_sources::mpris::linux::Players;
     use lyr_sources::network::linux::NetworkManager;
     use lyr_sources::power::linux::Logind;
     use lyr_sources::power_profile::linux::PowerProfiles;
     use lyr_wm::Compositor;
-    use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender};
+    use tokio::sync::mpsc::{
+        UnboundedReceiver,
+        UnboundedSender,
+    };
     use tokio::sync::watch;
 
-    use std::sync::{Arc, Mutex};
+    use std::sync::{
+        Arc,
+        Mutex,
+    };
 
     use lyr_core::notifications::Store;
-    use lyr_sources::notifications::linux::{Daemon, serve_session};
+    use lyr_sources::notifications::linux::{
+        Daemon,
+        serve_session,
+    };
 
     use super::{
-        AUDIO_BACK, AUDIO_GONE, AUDIO_RETRY_FIRST, AudioRequest, BluetoothRequest, JoinRequest,
-        NotificationRequest, TrayRequest, Update, WifiRequest, WmRequest, audio_retry_after,
+        AUDIO_BACK,
+        AUDIO_GONE,
+        AUDIO_RETRY_FIRST,
+        AudioRequest,
+        BluetoothRequest,
+        JoinRequest,
+        NotificationRequest,
+        TrayRequest,
+        Update,
+        WifiRequest,
+        WmRequest,
+        audio_retry_after,
         deliver,
     };
     use crate::wifi_menu::Joined;
@@ -1922,7 +2020,10 @@ mod linux {
         mut requests: UnboundedReceiver<AudioRequest>,
         waker: Option<ShellWaker>,
     ) {
-        use std::sync::atomic::{AtomicBool, Ordering};
+        use std::sync::atomic::{
+            AtomicBool,
+            Ordering,
+        };
 
         use lyr_core::audio_menu::Nodes;
         use lyr_sources::audio::mixer::Audio;
@@ -2104,7 +2205,11 @@ mod linux {
         waker: Option<ShellWaker>,
     ) {
         use lyr_core::tray::Click;
-        use lyr_sources::tray::linux::{Listing, MenuChanges, session};
+        use lyr_sources::tray::linux::{
+            Listing,
+            MenuChanges,
+            session,
+        };
 
         let (host, served) = match session().await {
             Ok(tray) => tray,
@@ -2263,7 +2368,11 @@ mod linux {
     /// kept, deleted or offered a new password as
     /// [`lyr_core::wifi_menu::recovery`] says.
     async fn join(network: &NetworkManager, request: JoinRequest) -> Joined {
-        use lyr_core::wifi_menu::{Recovery, failure_text, recovery};
+        use lyr_core::wifi_menu::{
+            Recovery,
+            failure_text,
+            recovery,
+        };
         use lyr_sources::network::Join;
 
         let JoinRequest {
@@ -2718,13 +2827,23 @@ mod linux {
         use std::path::PathBuf;
         use std::time::Duration;
 
-        use lyr_core::bluetooth_menu::{DeviceAction, Reply};
+        use lyr_core::bluetooth_menu::{
+            DeviceAction,
+            Reply,
+        };
         use lyr_sources::bluetooth::linux::agent::Questions;
         use tokio::net::UnixListener;
-        use tokio::sync::{mpsc, oneshot};
+        use tokio::sync::{
+            mpsc,
+            oneshot,
+        };
 
         use super::{
-            BluetoothRequest, Update, answer_first, watch_wayland_path, wayland_socket_path,
+            BluetoothRequest,
+            Update,
+            answer_first,
+            watch_wayland_path,
+            wayland_socket_path,
         };
 
         /// The variables `pairs` set, and no others.
@@ -2881,7 +3000,11 @@ mod linux {
 mod tests {
     use std::time::Duration;
 
-    use super::{AUDIO_RETRY_FIRST, AUDIO_RETRY_LONGEST, audio_retry_after};
+    use super::{
+        AUDIO_RETRY_FIRST,
+        AUDIO_RETRY_LONGEST,
+        audio_retry_after,
+    };
 
     #[test]
     fn the_audio_retry_doubles_up_to_its_longest() {

@@ -18,29 +18,56 @@ mod wifi;
 mod window;
 
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::sync::PoisonError;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellBackend, ShellEvent, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellBackend,
+    ShellEvent,
+    WindowId,
+};
 use jiff::ZonedDateTime;
-use lyr_config::{Config, Platform};
+use lyr_config::{
+    Config,
+    Platform,
+};
 use lyr_core::clock::Tick;
 use lyr_render::text::Text;
 use lyr_shell::bars::Bars;
 
 use crate::audio_menu::AudioMenu;
 use crate::bluetooth_menu::BluetoothMenu;
-use crate::clock_panel::{ClockPanel, Contents};
+use crate::clock_panel::{
+    ClockPanel,
+    Contents,
+};
 use crate::control;
 use crate::menu_panel::Place;
-use crate::modules::{self, Data};
+use crate::modules::{
+    self,
+    Data,
+};
 use crate::power_menu::PowerMenu;
-use crate::sources::{self, Commands, Update};
+use crate::sources::{
+    self,
+    Commands,
+    Update,
+};
 use crate::stats::Stats;
 use crate::toasts::Toasts;
-use crate::tooltips::{Anchor, Look};
+use crate::tooltips::{
+    Anchor,
+    Look,
+};
 use crate::tray_menu::TrayMenu;
 use crate::wifi_menu::WifiMenu;
 use window::Window;

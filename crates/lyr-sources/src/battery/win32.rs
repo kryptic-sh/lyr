@@ -2,7 +2,11 @@
 //! on every platform's tests; [`super::windows`] reads it. The field values
 //! are the ones Microsoft's `SYSTEM_POWER_STATUS` reference documents.
 
-use lyr_core::battery::{Reading, Status, TimeTo};
+use lyr_core::battery::{
+    Reading,
+    Status,
+    TimeTo,
+};
 
 /// `ACLineStatus`: on mains power.
 const AC_ONLINE: u8 = 1;
@@ -71,7 +75,10 @@ impl PowerStatus {
 
 #[cfg(test)]
 mod tests {
-    use lyr_core::battery::{Status, TimeTo};
+    use lyr_core::battery::{
+        Status,
+        TimeTo,
+    };
 
     use super::PowerStatus;
 

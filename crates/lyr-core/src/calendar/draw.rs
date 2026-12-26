@@ -9,11 +9,27 @@
 //! Everything is bold and today underlined, as the dotfiles' calendar format
 //! marks them up.
 
-use jiff::civil::{Date, Weekday};
-use lyr_config::{Colour, Theme};
+use jiff::civil::{
+    Date,
+    Weekday,
+};
+use lyr_config::{
+    Colour,
+    Theme,
+};
 
-use super::{Mode, Week, month, weekdays};
-use crate::draw::{DrawList, Item, Size, TextStyle};
+use super::{
+    Mode,
+    Week,
+    month,
+    weekdays,
+};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
 use crate::hit::Rect;
 
 /// Months across in year mode: waybar's `mode-mon-col` in the dotfiles.

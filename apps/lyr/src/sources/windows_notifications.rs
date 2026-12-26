@@ -11,14 +11,33 @@
 //! granted again.
 
 use std::hash::Hash;
-use std::sync::{Arc, Mutex, PoisonError, mpsc};
-use std::time::{Duration, Instant, SystemTime};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+    mpsc,
+};
+use std::time::{
+    Duration,
+    Instant,
+    SystemTime,
+};
 
 use crcbl_shell::ShellWaker;
-use lyr_core::notifications::{Mirror, Store};
-use lyr_sources::notifications::windows::{NotificationError, Notifications, incoming};
+use lyr_core::notifications::{
+    Mirror,
+    Store,
+};
+use lyr_sources::notifications::windows::{
+    NotificationError,
+    Notifications,
+    incoming,
+};
 
-use super::{Update, deliver};
+use super::{
+    Update,
+    deliver,
+};
 
 /// How often Windows' notifications are read.
 const POLL: Duration = Duration::from_secs(2);
@@ -178,9 +197,18 @@ fn skipped(last: &mut usize, now: usize) -> bool {
 mod tests {
     use std::time::Instant;
 
-    use lyr_core::notifications::{Incoming, Mirror, Store};
+    use lyr_core::notifications::{
+        Incoming,
+        Mirror,
+        Store,
+    };
 
-    use super::{Work, fail, skipped, targets};
+    use super::{
+        Work,
+        fail,
+        skipped,
+        targets,
+    };
 
     #[test]
     fn a_dismissal_names_its_own_key_and_clear_all_of_them() {

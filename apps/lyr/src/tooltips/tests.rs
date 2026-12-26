@@ -1,12 +1,33 @@
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_shell::{HeadlessShell, Shell, WindowDesc, WindowId};
-use lyr_config::{Module, Platform, Position, Theme, from_sources};
+use crcbl_shell::{
+    HeadlessShell,
+    Shell,
+    WindowDesc,
+    WindowId,
+};
+use lyr_config::{
+    Module,
+    Platform,
+    Position,
+    Theme,
+    from_sources,
+};
 use lyr_core::draw::Target;
-use lyr_core::hit::{Rect, Regions};
+use lyr_core::hit::{
+    Rect,
+    Regions,
+};
 use lyr_core::tooltip::HOVER_DELAY;
 
-use super::{Anchor, Look, Tooltips};
+use super::{
+    Anchor,
+    Look,
+    Tooltips,
+};
 
 fn theme() -> Theme {
     from_sources(None, Platform::Linux)

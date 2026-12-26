@@ -95,7 +95,10 @@ impl<T> Regions<T> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Rect, Regions};
+    use super::{
+        Rect,
+        Regions,
+    };
 
     #[test]
     fn across_is_the_share_of_the_width_held_to_its_edges() {

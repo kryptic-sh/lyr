@@ -15,11 +15,17 @@ use tokio::sync::watch;
 use crate::bus::Follow;
 use zbus::Connection;
 use zbus::OwnedVariant;
-use zbus::fdo::{PropertiesChanged, PropertiesProxy};
+use zbus::fdo::{
+    PropertiesChanged,
+    PropertiesProxy,
+};
 use zbus::names::InterfaceName;
 use zbus::proxy::CacheProperties;
 
-use super::{Entry, Profiles};
+use super::{
+    Entry,
+    Profiles,
+};
 
 /// Where the daemon is: its bus name, which is also its interface, and its
 /// object path, newest first.

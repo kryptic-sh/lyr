@@ -1,15 +1,34 @@
 use std::collections::HashMap;
 use std::os::unix::net::UnixStream;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 use std::time::Duration;
 
 use futures_util::StreamExt;
-use lyr_core::notifications::{CloseReason, Store, Urgency};
+use lyr_core::notifications::{
+    CloseReason,
+    Store,
+    Urgency,
+};
 use tokio::sync::mpsc;
 use zbus::connection::Builder;
-use zbus::{Connection, Guid, OwnedVariant};
+use zbus::{
+    Connection,
+    Guid,
+    OwnedVariant,
+};
 
-use super::{Change, Daemon, NotificationsProxy, PATH, Served, entry_ids, notify};
+use super::{
+    Change,
+    Daemon,
+    NotificationsProxy,
+    PATH,
+    Served,
+    entry_ids,
+    notify,
+};
 
 struct Running {
     store: Arc<Mutex<Store>>,

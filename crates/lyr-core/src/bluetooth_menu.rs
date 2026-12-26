@@ -5,10 +5,23 @@
 
 use lyr_config::Theme;
 
-use crate::draw::{DrawList, Size, switch};
-use crate::hit::{Rect, Regions};
-use crate::menu::{self, button_width};
-pub use crate::menu::{GAP, PADDING};
+use crate::draw::{
+    DrawList,
+    Size,
+    switch,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::menu::{
+    self,
+    button_width,
+};
+pub use crate::menu::{
+    GAP,
+    PADDING,
+};
 
 /// The adapter's properties the module uses (`org.bluez.Adapter1`).
 #[derive(Clone, Debug, PartialEq, Eq)]

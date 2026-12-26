@@ -1,7 +1,10 @@
 //! The window-title module: the focused window's title, as waybar's
 //! `hyprland/window` shows it (0.15.0's `src/modules/hyprland/window.cpp`).
 
-use lyr_config::{Format, Window as Config};
+use lyr_config::{
+    Format,
+    Window as Config,
+};
 
 /// What the module draws.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -52,7 +55,12 @@ pub fn view(class: &str, title: &str, config: &Config) -> Option<View> {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Format, Platform, Window, from_sources};
+    use lyr_config::{
+        Format,
+        Platform,
+        Window,
+        from_sources,
+    };
 
     use super::view;
 

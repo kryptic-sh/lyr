@@ -2,7 +2,13 @@
 
 use std::ffi::OsString;
 
-use crate::{State, Workspace, hyprland, niri, sway};
+use crate::{
+    State,
+    Workspace,
+    hyprland,
+    niri,
+    sway,
+};
 
 /// What went wrong finding or talking to the compositor.
 #[derive(Debug, thiserror::Error)]
@@ -170,7 +176,10 @@ impl Changes {
 mod tests {
     use std::ffi::OsString;
 
-    use super::{Compositor, Error};
+    use super::{
+        Compositor,
+        Error,
+    };
 
     /// The variables `pairs` set, and no others.
     fn vars(pairs: &[(&str, &str)]) -> impl Fn(&str) -> Option<OsString> {

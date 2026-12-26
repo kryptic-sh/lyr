@@ -1,7 +1,22 @@
-use lyr_config::{Colour, Platform, Theme, from_sources};
+use lyr_config::{
+    Colour,
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::{
-    Bar, Button, Content, DrawList, Entry, Item, Module, Orientation, Picture, Target, TextStyle,
+    Bar,
+    Button,
+    Content,
+    DrawList,
+    Entry,
+    Item,
+    Module,
+    Orientation,
+    Picture,
+    Target,
+    TextStyle,
     build,
 };
 use crate::hit::Rect;

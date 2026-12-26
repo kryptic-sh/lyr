@@ -1,5 +1,15 @@
 use super::{
-    Click, Face, ITEM_PATH, IconSource, Item, Pixmap, Registry, Status, click, faces, item_address,
+    Click,
+    Face,
+    ITEM_PATH,
+    IconSource,
+    Item,
+    Pixmap,
+    Registry,
+    Status,
+    click,
+    faces,
+    item_address,
     scroll,
 };
 use crate::draw::Picture;

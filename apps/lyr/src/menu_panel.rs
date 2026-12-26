@@ -10,22 +10,51 @@
 //! follows its content's size in place (`Shell::set_panel`).
 
 use crcbl_shell::{
-    ButtonState, CloseReply, LogicalSize, Margins, MonitorId, PanelAnchor, PanelDesc,
-    PanelKeyboard, PanelLayer, PointerButton, PopupPlacement, Reserve, Shell, ShellEvent,
-    TextPurpose, WindowDesc, WindowId, WindowRole,
+    ButtonState,
+    CloseReply,
+    LogicalSize,
+    Margins,
+    MonitorId,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    PointerButton,
+    PopupPlacement,
+    Reserve,
+    Shell,
+    ShellEvent,
+    TextPurpose,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
 use lyr_config::Position;
-use lyr_core::draw::{DrawList, Item, Size};
-use lyr_core::hit::{Rect, Regions};
+use lyr_core::draw::{
+    DrawList,
+    Item,
+    Size,
+};
+use lyr_core::hit::{
+    Rect,
+    Regions,
+};
 use lyr_core::pointer::Press;
 use lyr_render::surface::Surface;
 use lyr_render::text::Text;
 use lyr_shell::bars::NAMESPACE;
 
 use crate::input::Pointer;
-use crate::keys::{self, Key};
+use crate::keys::{
+    self,
+    Key,
+};
 use crate::toasts::EDGE_MARGIN;
-use crate::tooltips::{Anchor, Look, Tooltips};
+use crate::tooltips::{
+    Anchor,
+    Look,
+    Tooltips,
+};
 
 /// An open menu's panel.
 pub struct MenuPanel<T> {
@@ -771,15 +800,42 @@ impl<T: Copy + PartialEq> MenuPanel<T> {
 #[cfg(test)]
 mod tests {
     use crcbl_shell::{
-        ButtonState, HeadlessShell, KeyCode, MonitorId, PanelAnchor, PhysicalPoint, PointerButton,
-        ScrollDelta, Shell, ShellEvent,
+        ButtonState,
+        HeadlessShell,
+        KeyCode,
+        MonitorId,
+        PanelAnchor,
+        PhysicalPoint,
+        PointerButton,
+        ScrollDelta,
+        Shell,
+        ShellEvent,
     };
-    use lyr_config::{Platform, Position, from_sources};
-    use lyr_core::draw::{Item, Size};
-    use lyr_core::hit::{Rect, Regions};
+    use lyr_config::{
+        Platform,
+        Position,
+        from_sources,
+    };
+    use lyr_core::draw::{
+        Item,
+        Size,
+    };
+    use lyr_core::hit::{
+        Rect,
+        Regions,
+    };
     use lyr_core::menu;
 
-    use super::{Event, GAP, MenuPanel, Place, held, panel_desc, placement, popup_anchor};
+    use super::{
+        Event,
+        GAP,
+        MenuPanel,
+        Place,
+        held,
+        panel_desc,
+        placement,
+        popup_anchor,
+    };
     use crate::toasts::EDGE_MARGIN;
 
     #[test]

@@ -1,9 +1,20 @@
 //! One bar window's state.
 
 use crcbl_shell::MonitorId;
-use lyr_config::{Bar, Module, Position};
-use lyr_core::draw::{DrawList, Size, Target};
-use lyr_core::hit::{Rect, Regions};
+use lyr_config::{
+    Bar,
+    Module,
+    Position,
+};
+use lyr_core::draw::{
+    DrawList,
+    Size,
+    Target,
+};
+use lyr_core::hit::{
+    Rect,
+    Regions,
+};
 use lyr_render::surface::Surface;
 
 use crate::input::Pointer;
@@ -138,7 +149,11 @@ fn size_on(window: Size, output: Size, from: Position, bar: &Bar) -> Size {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Platform, Position, from_sources};
+    use lyr_config::{
+        Platform,
+        Position,
+        from_sources,
+    };
     use lyr_core::draw::Size;
 
     use super::size_on;

@@ -2,14 +2,24 @@
 
 use crcbl_ui::DrawList;
 use crcbl_ui::font::Font;
-use crcbl_ui::font::face::{FontStyle, FontWeight, select_face};
+use crcbl_ui::font::face::{
+    FontStyle,
+    FontWeight,
+    select_face,
+};
 use crcbl_ui::font::layout::TextLayout;
-use crcbl_ui::font::rich::{RichLayout, RichRun};
+use crcbl_ui::font::rich::{
+    RichLayout,
+    RichRun,
+};
 use glam::Vec2;
 use lyr_core::draw::TextStyle;
 use lyr_core::hit::Rect;
 use lyr_core::markup::Span;
-use lyr_core::toast::{self, Placed};
+use lyr_core::toast::{
+    self,
+    Placed,
+};
 
 use crate::fonts::Styles;
 

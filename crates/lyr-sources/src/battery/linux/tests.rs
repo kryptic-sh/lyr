@@ -1,13 +1,23 @@
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
-use lyr_core::battery::{Reading, Status, TimeTo};
+use lyr_core::battery::{
+    Reading,
+    Status,
+    TimeTo,
+};
 use tokio::sync::watch;
 use zbus::connection::Builder;
 use zbus::object_server::InterfaceRef;
-use zbus::{Connection, Guid};
+use zbus::{
+    Connection,
+    Guid,
+};
 
-use super::{DISPLAY_DEVICE, UPower};
+use super::{
+    DISPLAY_DEVICE,
+    UPower,
+};
 
 /// A stand-in for UPower's display device, with the properties lyr reads.
 struct FakeDevice {

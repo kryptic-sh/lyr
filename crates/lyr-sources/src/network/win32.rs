@@ -94,7 +94,12 @@ pub fn parse_guid(text: &str) -> Option<u128> {
 mod tests {
     use std::net::Ipv4Addr;
 
-    use super::{Adapter, Wifi, link, parse_guid};
+    use super::{
+        Adapter,
+        Wifi,
+        link,
+        parse_guid,
+    };
 
     #[test]
     fn a_radio_is_off_when_every_phy_is_switched_off() {

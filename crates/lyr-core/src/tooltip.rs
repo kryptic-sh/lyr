@@ -4,7 +4,10 @@
 //! ("browse mode"). A click hides it until the pointer moves to another
 //! target. The constants are `gtktooltip.c`'s at GTK 3.24.43.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 /// How long the pointer rests on a target before its tooltip shows.
 pub const HOVER_DELAY: Duration = Duration::from_millis(500);
@@ -94,9 +97,17 @@ impl<T: PartialEq> Tooltip<T> {
 
 #[cfg(test)]
 mod tests {
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
-    use super::{BROWSE_DELAY, BROWSE_WINDOW, HOVER_DELAY, Tooltip};
+    use super::{
+        BROWSE_DELAY,
+        BROWSE_WINDOW,
+        HOVER_DELAY,
+        Tooltip,
+    };
 
     const MS: Duration = Duration::from_millis(1);
 

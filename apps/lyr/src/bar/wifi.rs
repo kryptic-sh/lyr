@@ -1,15 +1,25 @@
 //! What the running bar does for the Wi-Fi menu: opening and closing it,
 //! drawing it as NetworkManager changes, and carrying out what it asks.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellEvent};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+};
 
 use super::App;
 use crate::menu_panel::Place;
 use crate::tooltips::Look;
-use crate::wifi_menu::{DOUBLE_CLICK, Outcome, WifiMenu};
+use crate::wifi_menu::{
+    DOUBLE_CLICK,
+    Outcome,
+    WifiMenu,
+};
 
 impl App {
     /// Opens the Wi-Fi menu at `place` at `now`, or
@@ -156,7 +166,10 @@ impl App {
     fn wifi_act(&self, outcome: Outcome) {
         use lyr_sources::network::Join;
 
-        use crate::sources::{JoinRequest, WifiRequest};
+        use crate::sources::{
+            JoinRequest,
+            WifiRequest,
+        };
         let Some(wifi) = &self.data.wifi else {
             return;
         };

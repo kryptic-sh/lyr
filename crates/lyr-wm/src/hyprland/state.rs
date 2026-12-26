@@ -3,7 +3,11 @@
 use std::collections::HashMap;
 
 use super::Event;
-use crate::{State, Workspace, WorkspaceId};
+use crate::{
+    State,
+    Workspace,
+    WorkspaceId,
+};
 
 /// The [`State`] Hyprland's events keep current, with what folding them
 /// needs besides.

@@ -4,7 +4,12 @@
 //! symbol, not the scancode crcbl names `key_code` after. `wtype`'s Down
 //! arrived as `key_code: Escape` and closed the Wi-Fi menu.
 
-use crcbl_shell::{ButtonState, Keysym, ShellEvent, WindowId};
+use crcbl_shell::{
+    ButtonState,
+    Keysym,
+    ShellEvent,
+    WindowId,
+};
 
 /// A key lyr's menus answer to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -79,9 +84,19 @@ pub fn settled_focus(events: Vec<ShellEvent>) -> Vec<ShellEvent> {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_shell::{ButtonState, KeyCode, Keysym, ShellEvent};
+    use crcbl_shell::{
+        ButtonState,
+        KeyCode,
+        Keysym,
+        ShellEvent,
+    };
 
-    use super::{Key, moved, pressed, settled_focus};
+    use super::{
+        Key,
+        moved,
+        pressed,
+        settled_focus,
+    };
 
     /// A key event as a keyboard whose keymap puts `keysym` on the scancode
     /// evdev calls Escape, as `wtype`'s does.

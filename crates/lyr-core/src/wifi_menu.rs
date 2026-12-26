@@ -7,9 +7,21 @@ use std::time::Duration;
 
 use lyr_config::Theme;
 
-use crate::draw::{DrawList, Size, switch};
-use crate::hit::{Rect, Regions};
-use crate::menu::{self, GAP, PADDING, button_width};
+use crate::draw::{
+    DrawList,
+    Size,
+    switch,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::menu::{
+    self,
+    GAP,
+    PADDING,
+    button_width,
+};
 
 /// NetworkManager's `NM80211ApFlags` privacy bit.
 const PRIVACY: u32 = 0x1;

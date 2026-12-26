@@ -3,12 +3,27 @@
 //! straight from the pixels for a pixmap, else the theme's missing-image
 //! icon, with its overlay icon in the corner, as waybar draws it.
 
-use crcbl_image::{Rgba8Image, raw, resize};
+use crcbl_image::{
+    Rgba8Image,
+    raw,
+    resize,
+};
 use lyr_core::draw::Picture;
-use lyr_core::tray::{IconSource, Item, MISSING_ICON, Pixmap};
+use lyr_core::tray::{
+    IconSource,
+    Item,
+    MISSING_ICON,
+    Pixmap,
+};
 
-pub use crate::icons::{Icons, icon_theme_setting};
-use crate::icons::{LIMITS, picture};
+pub use crate::icons::{
+    Icons,
+    icon_theme_setting,
+};
+use crate::icons::{
+    LIMITS,
+    picture,
+};
 
 impl Icons {
     /// `item`'s icon for drawing about `size` pixels tall: its first source

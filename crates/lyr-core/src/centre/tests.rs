@@ -1,12 +1,37 @@
 use std::time::Instant;
 
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
-use super::{ART_MARGIN, ART_SIZE, ART_SPACING, GAP, Shown, Target, draw};
-use crate::draw::{Item, Picture, TextStyle};
-use crate::notifications::{Incoming, Store, Urgency};
+use super::{
+    ART_MARGIN,
+    ART_SIZE,
+    ART_SPACING,
+    GAP,
+    Shown,
+    Target,
+    draw,
+};
+use crate::draw::{
+    Item,
+    Picture,
+    TextStyle,
+};
+use crate::notifications::{
+    Incoming,
+    Store,
+    Urgency,
+};
 use crate::toast::tests::lay_out;
-use crate::toast::{BORDER, CLOSE_INSET, CLOSE_SIZE, INSET};
+use crate::toast::{
+    BORDER,
+    CLOSE_INSET,
+    CLOSE_SIZE,
+    INSET,
+};
 
 fn theme() -> Theme {
     from_sources(None, Platform::Linux)
@@ -262,7 +287,11 @@ fn a_link_in_an_entry_is_its_own_target() {
 
 #[test]
 fn a_media_player_is_a_card_with_its_controls_before_the_history() {
-    use crate::media::{Control, Player, Status};
+    use crate::media::{
+        Control,
+        Player,
+        Status,
+    };
     let theme = theme();
     let now = Instant::now();
     let mut store = Store::default();
@@ -325,7 +354,11 @@ fn a_media_player_is_a_card_with_its_controls_before_the_history() {
 
 #[test]
 fn a_media_player_s_art_stands_left_of_its_text() {
-    use crate::media::{Artwork, Player, Status};
+    use crate::media::{
+        Artwork,
+        Player,
+        Status,
+    };
     let theme = theme();
     let store = Store::default();
     // Twice as wide as tall, so it fills the square's width.
@@ -377,7 +410,10 @@ fn a_media_player_s_art_stands_left_of_its_text() {
 
 #[test]
 fn a_player_with_no_subtitle_has_its_title_centred() {
-    use crate::media::{Player, Status};
+    use crate::media::{
+        Player,
+        Status,
+    };
     let theme = theme();
     let store = Store::default();
     let players = [Player {
@@ -418,7 +454,11 @@ fn a_player_with_no_subtitle_has_its_title_centred() {
 
 #[test]
 fn a_symbolic_icon_is_drawn_in_the_text_s_colour() {
-    use crate::media::{Artwork, Player, Status};
+    use crate::media::{
+        Artwork,
+        Player,
+        Status,
+    };
     let theme = theme();
     let store = Store::default();
     let icon = Picture::new(1, 1, vec![40, 40, 40, 128]).expect("a picture");

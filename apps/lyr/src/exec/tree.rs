@@ -15,7 +15,10 @@
 //!   only [`Tree::kill`] does.
 
 use std::io;
-use std::process::{Child, Command};
+use std::process::{
+    Child,
+    Command,
+};
 
 /// The process tree of one started script.
 #[derive(Debug)]
@@ -38,7 +41,10 @@ pub(super) fn prepare(command: &mut Command) {
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt as _;
-        use windows_sys::Win32::System::Threading::{CREATE_NO_WINDOW, CREATE_SUSPENDED};
+        use windows_sys::Win32::System::Threading::{
+            CREATE_NO_WINDOW,
+            CREATE_SUSPENDED,
+        };
         // Replaces the flags `child` set, so its own is kept here.
         command.creation_flags(CREATE_NO_WINDOW | CREATE_SUSPENDED);
     }
@@ -97,19 +103,38 @@ impl Tree {
 #[cfg(windows)]
 mod windows {
     use std::io;
-    use std::os::windows::io::{AsRawHandle as _, FromRawHandle as _, OwnedHandle};
+    use std::os::windows::io::{
+        AsRawHandle as _,
+        FromRawHandle as _,
+        OwnedHandle,
+    };
     use std::process::Child;
 
-    use windows_sys::Win32::Foundation::{HANDLE, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::Foundation::{
+        HANDLE,
+        INVALID_HANDLE_VALUE,
+    };
     use windows_sys::Win32::System::Diagnostics::ToolHelp::{
-        CreateToolhelp32Snapshot, TH32CS_SNAPTHREAD, THREADENTRY32, Thread32First, Thread32Next,
+        CreateToolhelp32Snapshot,
+        TH32CS_SNAPTHREAD,
+        THREADENTRY32,
+        Thread32First,
+        Thread32Next,
     };
     use windows_sys::Win32::System::JobObjects::{
-        AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
-        JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation,
-        SetInformationJobObject, TerminateJobObject,
+        AssignProcessToJobObject,
+        CreateJobObjectW,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JobObjectExtendedLimitInformation,
+        SetInformationJobObject,
+        TerminateJobObject,
     };
-    use windows_sys::Win32::System::Threading::{OpenThread, ResumeThread, THREAD_SUSPEND_RESUME};
+    use windows_sys::Win32::System::Threading::{
+        OpenThread,
+        ResumeThread,
+        THREAD_SUSPEND_RESUME,
+    };
 
     use super::Tree;
 

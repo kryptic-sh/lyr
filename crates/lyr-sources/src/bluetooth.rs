@@ -5,8 +5,18 @@
 //! IOBluetooth's controller and devices in the same shape, and `windows`
 //! WinRT's adapter, radio and paired devices, shaped by [`win32`].
 
-use lyr_core::bluetooth::{Device as Shown, Reading, State};
-pub use lyr_core::bluetooth_menu::{Abilities, Adapter, Device, DeviceAction, Switch};
+use lyr_core::bluetooth::{
+    Device as Shown,
+    Reading,
+    State,
+};
+pub use lyr_core::bluetooth_menu::{
+    Abilities,
+    Adapter,
+    Device,
+    DeviceAction,
+    Switch,
+};
 
 #[cfg(target_os = "linux")]
 pub mod linux;
@@ -78,7 +88,12 @@ impl Tracker {
 mod tests {
     use lyr_core::bluetooth::State;
 
-    use super::{Abilities, Adapter, Device, Tracker};
+    use super::{
+        Abilities,
+        Adapter,
+        Device,
+        Tracker,
+    };
 
     fn adapter(powered: bool) -> Adapter {
         Adapter {

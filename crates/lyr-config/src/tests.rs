@@ -1,6 +1,13 @@
 use std::path::Path;
 
-use super::{Colour, ConfigError, Item, Platform, Position, from_sources};
+use super::{
+    Colour,
+    ConfigError,
+    Item,
+    Platform,
+    Position,
+    from_sources,
+};
 
 fn user(text: &str, platform: Platform) -> Result<super::Config, ConfigError> {
     from_sources(Some((Path::new("config.toml"), text)), platform)
@@ -278,7 +285,10 @@ fn the_defaults_write_every_glyph_as_an_escape() {
 
 #[test]
 fn the_defaults_bind_waybars_clicks() {
-    use super::{Binding, Builtin};
+    use super::{
+        Binding,
+        Builtin,
+    };
     let config = from_sources(None, Platform::Linux).expect("defaults");
     let builtin = |binding: &Option<Binding>| match binding {
         Some(Binding::Builtin(builtin)) => Some(*builtin),
@@ -420,7 +430,10 @@ fn the_window_module_takes_title_class_and_a_positive_length() {
 
 #[test]
 fn the_bell_opens_windows_notification_centre_there_only() {
-    use super::{Binding, Builtin};
+    use super::{
+        Binding,
+        Builtin,
+    };
     let centre = Binding::Exec {
         exec: r#"start "" ms-actioncenter:"#.to_owned(),
     };

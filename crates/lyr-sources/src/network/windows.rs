@@ -10,7 +10,10 @@
 //! reads on a thread of its own, since a WLAN callback must not call back
 //! into the WLAN API.
 
-use std::ffi::{CStr, c_void};
+use std::ffi::{
+    CStr,
+    c_void,
+};
 use std::io;
 use std::mem::ManuallyDrop;
 use std::net::Ipv4Addr;
@@ -18,27 +21,70 @@ use std::ptr;
 
 use lyr_core::network::Reading;
 use windows_sys::Win32::Foundation::{
-    ERROR_BUFFER_OVERFLOW, ERROR_NO_DATA, HANDLE, NO_ERROR, WIN32_ERROR,
+    ERROR_BUFFER_OVERFLOW,
+    ERROR_NO_DATA,
+    HANDLE,
+    NO_ERROR,
+    WIN32_ERROR,
 };
 use windows_sys::Win32::NetworkManagement::IpHelper::{
-    CancelMibChangeNotify2, GAA_FLAG_INCLUDE_GATEWAYS, GAA_FLAG_SKIP_ANYCAST,
-    GAA_FLAG_SKIP_DNS_SERVER, GAA_FLAG_SKIP_MULTICAST, GetAdaptersAddresses, GetBestInterface,
-    IF_TYPE_IEEE80211, IP_ADAPTER_ADDRESSES_LH, MIB_IPFORWARD_ROW2, MIB_IPINTERFACE_ROW,
-    MIB_NOTIFICATION_TYPE, MIB_UNICASTIPADDRESS_ROW, NotifyIpInterfaceChange, NotifyRouteChange2,
+    CancelMibChangeNotify2,
+    GAA_FLAG_INCLUDE_GATEWAYS,
+    GAA_FLAG_SKIP_ANYCAST,
+    GAA_FLAG_SKIP_DNS_SERVER,
+    GAA_FLAG_SKIP_MULTICAST,
+    GetAdaptersAddresses,
+    GetBestInterface,
+    IF_TYPE_IEEE80211,
+    IP_ADAPTER_ADDRESSES_LH,
+    MIB_IPFORWARD_ROW2,
+    MIB_IPINTERFACE_ROW,
+    MIB_NOTIFICATION_TYPE,
+    MIB_UNICASTIPADDRESS_ROW,
+    NotifyIpInterfaceChange,
+    NotifyRouteChange2,
     NotifyUnicastIpAddressChange,
 };
 use windows_sys::Win32::NetworkManagement::Ndis::IfOperStatusUp;
 use windows_sys::Win32::NetworkManagement::WiFi::{
-    L2_NOTIFICATION_DATA, WLAN_API_VERSION_2_0, WLAN_CONNECTION_ATTRIBUTES, WLAN_INTERFACE_INFO,
-    WLAN_INTERFACE_INFO_LIST, WLAN_NOTIFICATION_SOURCE_ACM, WLAN_NOTIFICATION_SOURCE_MSM,
-    WLAN_NOTIFICATION_SOURCE_NONE, WLAN_PHY_RADIO_STATE, WLAN_RADIO_STATE, WlanCloseHandle,
-    WlanEnumInterfaces, WlanFreeMemory, WlanOpenHandle, WlanQueryInterface,
-    WlanRegisterNotification, wlan_intf_opcode_current_connection, wlan_intf_opcode_radio_state,
+    L2_NOTIFICATION_DATA,
+    WLAN_API_VERSION_2_0,
+    WLAN_CONNECTION_ATTRIBUTES,
+    WLAN_INTERFACE_INFO,
+    WLAN_INTERFACE_INFO_LIST,
+    WLAN_NOTIFICATION_SOURCE_ACM,
+    WLAN_NOTIFICATION_SOURCE_MSM,
+    WLAN_NOTIFICATION_SOURCE_NONE,
+    WLAN_PHY_RADIO_STATE,
+    WLAN_RADIO_STATE,
+    WlanCloseHandle,
+    WlanEnumInterfaces,
+    WlanFreeMemory,
+    WlanOpenHandle,
+    WlanQueryInterface,
+    WlanRegisterNotification,
+    wlan_intf_opcode_current_connection,
+    wlan_intf_opcode_radio_state,
 };
-use windows_sys::Win32::Networking::WinSock::{AF_INET, AF_UNSPEC, SOCKADDR_IN, SOCKET_ADDRESS};
-use windows_sys::core::{GUID, PCSTR, PCWSTR};
+use windows_sys::Win32::Networking::WinSock::{
+    AF_INET,
+    AF_UNSPEC,
+    SOCKADDR_IN,
+    SOCKET_ADDRESS,
+};
+use windows_sys::core::{
+    GUID,
+    PCSTR,
+    PCWSTR,
+};
 
-use super::win32::{Adapter, Wifi, link, parse_guid, radio_off};
+use super::win32::{
+    Adapter,
+    Wifi,
+    link,
+    parse_guid,
+    radio_off,
+};
 
 pub mod wlan;
 
@@ -526,7 +572,11 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, adapters, read};
+    use super::{
+        Watch,
+        adapters,
+        read,
+    };
 
     #[test]
     fn this_machine_s_network_reads_and_a_watch_registers() {

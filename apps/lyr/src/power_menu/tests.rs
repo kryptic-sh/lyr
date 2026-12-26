@@ -1,5 +1,8 @@
 use lyr_config::Platform;
-use lyr_core::power_menu::{Entry, entries};
+use lyr_core::power_menu::{
+    Entry,
+    entries,
+};
 
 use super::configured;
 

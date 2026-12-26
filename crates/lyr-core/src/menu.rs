@@ -1,9 +1,17 @@
 //! What the Bluetooth and Wi-Fi menus draw alike: rows of text and buttons
 //! in the bar's module box, a field for typing, and the keyboard's outline.
 
-use lyr_config::{Colour, Theme};
+use lyr_config::{
+    Colour,
+    Theme,
+};
 
-use crate::draw::{DrawList, Item, Size, TextStyle};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
 use crate::hit::Rect;
 
 /// The menu's padding, around its rows.

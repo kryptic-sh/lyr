@@ -1,8 +1,21 @@
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl_image::{Rgba8Image, png};
+use crcbl_image::{
+    Rgba8Image,
+    png,
+};
 
-use super::{Icons, MAX_FILE_BYTES, data_url, file_uri_path, icon_theme_setting, percent_decode};
+use super::{
+    Icons,
+    MAX_FILE_BYTES,
+    data_url,
+    file_uri_path,
+    icon_theme_setting,
+    percent_decode,
+};
 
 fn write_png(path: &Path, rgba: [u8; 4]) {
     let image = Rgba8Image::new(1, 1, rgba.to_vec()).expect("an image");

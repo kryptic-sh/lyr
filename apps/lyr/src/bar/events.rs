@@ -4,12 +4,20 @@
 use std::time::Instant;
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellBackend, ShellEvent, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellBackend,
+    ShellEvent,
+    WindowId,
+};
 use lyr_core::hit::Regions;
 use lyr_render::surface::Surface;
 use lyr_shell::bars::Bars;
 
-use lyr_config::{Builtin, Platform};
+use lyr_config::{
+    Builtin,
+    Platform,
+};
 use lyr_core::centre::Target;
 use lyr_core::control::Request;
 use lyr_core::pointer::Press;
@@ -18,13 +26,22 @@ use lyr_core::power_menu;
 use super::App;
 use super::window::Window;
 use crate::bluetooth_menu::Outcome as BluetoothOutcome;
-use crate::clock_panel::{Contents, Outcome as ClockOutcome};
+use crate::clock_panel::{
+    Contents,
+    Outcome as ClockOutcome,
+};
 use crate::control;
-use crate::input::{self, Pointer};
+use crate::input::{
+    self,
+    Pointer,
+};
 use crate::list_popup::Outcome;
 use crate::power_menu::PowerMenu;
 use crate::toasts::Clicked;
-use crate::tooltips::{Look, Tooltips};
+use crate::tooltips::{
+    Look,
+    Tooltips,
+};
 
 impl App {
     /// Applies `event`, which arrived at `instant`.
@@ -393,7 +410,11 @@ impl App {
     /// Carries out a click in the Bluetooth menu.
     #[cfg(any(target_os = "linux", windows))]
     fn bluetooth_act(&mut self, target: lyr_core::bluetooth_menu::Target) {
-        use lyr_core::bluetooth_menu::{Switch, Target, order};
+        use lyr_core::bluetooth_menu::{
+            Switch,
+            Target,
+            order,
+        };
 
         use crate::sources::BluetoothRequest;
         let Some(adapter) = &self.data.bluetooth_adapter else {
@@ -827,10 +848,21 @@ fn activation_token(shell: &mut dyn Shell, window: Option<WindowId>) -> Option<S
 #[cfg(test)]
 mod tests {
     use crcbl_shell::{
-        HeadlessShell, MonitorId, MonitorInfo, PhysicalRect, Shell, ShellBackend, ShellError,
-        ShellEvent, WindowDesc,
+        HeadlessShell,
+        MonitorId,
+        MonitorInfo,
+        PhysicalRect,
+        Shell,
+        ShellBackend,
+        ShellError,
+        ShellEvent,
+        WindowDesc,
     };
-    use lyr_config::{Bar, Layer, Position};
+    use lyr_config::{
+        Bar,
+        Layer,
+        Position,
+    };
     use lyr_shell::bars::Bars;
 
     use super::compositor_lost_window;

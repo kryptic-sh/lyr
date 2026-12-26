@@ -76,7 +76,10 @@ pub enum Control {
 
 #[cfg(test)]
 mod tests {
-    use super::{Status, subtitle};
+    use super::{
+        Status,
+        subtitle,
+    };
 
     #[test]
     fn the_subtitle_joins_the_artist_and_the_album() {

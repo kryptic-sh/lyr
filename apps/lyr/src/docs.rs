@@ -3,7 +3,10 @@
 //! while building a package, so nothing here reads a config, opens a display or
 //! reaches for the control socket.
 
-use std::io::{self, Write};
+use std::io::{
+    self,
+    Write,
+};
 use std::path::Path;
 use std::process::ExitCode;
 

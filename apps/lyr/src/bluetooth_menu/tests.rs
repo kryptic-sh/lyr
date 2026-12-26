@@ -1,13 +1,34 @@
 use crcbl_shell::{
-    ButtonState, HeadlessShell, KeyCode, PhysicalPoint, PointerButton, Shell, ShellEvent,
+    ButtonState,
+    HeadlessShell,
+    KeyCode,
+    PhysicalPoint,
+    PointerButton,
+    Shell,
+    ShellEvent,
     TextPurpose,
 };
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 use lyr_core::bluetooth_menu::{
-    Adapter, Ask, Device, PADDING, PIN_LENGTH, Question, Reply, Switch, Target,
+    Adapter,
+    Ask,
+    Device,
+    PADDING,
+    PIN_LENGTH,
+    Question,
+    Reply,
+    Switch,
+    Target,
 };
 
-use super::{BluetoothMenu, Outcome};
+use super::{
+    BluetoothMenu,
+    Outcome,
+};
 use crate::menu_panel::Place;
 use crate::tooltips::Look;
 

@@ -9,12 +9,31 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use jiff::ZonedDateTime;
-use lyr_config::{Colour, Config, Platform, Position, from_sources};
-use lyr_core::battery::{Reading, Status, TimeTo};
-use lyr_core::draw::{Bar, DrawList, Item, Orientation, build};
+use lyr_config::{
+    Colour,
+    Config,
+    Platform,
+    Position,
+    from_sources,
+};
+use lyr_core::battery::{
+    Reading,
+    Status,
+    TimeTo,
+};
+use lyr_core::draw::{
+    Bar,
+    DrawList,
+    Item,
+    Orientation,
+    build,
+};
 use lyr_core::hit::Rect;
 
-use super::{Data, entries};
+use super::{
+    Data,
+    entries,
+};
 
 /// A line of text in [`bar`]'s side bars.
 const LINE_HEIGHT: f32 = 20.0;

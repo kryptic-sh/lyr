@@ -13,24 +13,54 @@ use std::io;
 use std::ptr;
 use std::time::Duration;
 
-use lyr_core::wifi_menu::{Radio, Wifi};
+use lyr_core::wifi_menu::{
+    Radio,
+    Wifi,
+};
 use windows_sys::Win32::Foundation::NO_ERROR;
 use windows_sys::Win32::NetworkManagement::WiFi::{
-    L2_NOTIFICATION_DATA, WLAN_AVAILABLE_NETWORK, WLAN_AVAILABLE_NETWORK_LIST,
-    WLAN_CONNECTION_NOTIFICATION_DATA, WLAN_CONNECTION_PARAMETERS, WLAN_INTERFACE_INFO,
-    WLAN_INTERFACE_INFO_LIST, WLAN_NOTIFICATION_SOURCE_ACM, WLAN_NOTIFICATION_SOURCE_MSM,
-    WLAN_PHY_RADIO_STATE, WlanConnect, WlanDeleteProfile, WlanDisconnect, WlanEnumInterfaces,
-    WlanFreeMemory, WlanGetAvailableNetworkList, WlanReasonCodeToString, WlanRegisterNotification,
-    WlanScan, WlanSetInterface, WlanSetProfile, dot11_BSS_type_infrastructure,
-    wlan_connection_mode_profile, wlan_interface_state_not_ready, wlan_intf_opcode_radio_state,
-    wlan_notification_acm_connection_attempt_fail, wlan_notification_acm_connection_complete,
-    wlan_notification_acm_scan_complete, wlan_notification_acm_scan_fail,
+    L2_NOTIFICATION_DATA,
+    WLAN_AVAILABLE_NETWORK,
+    WLAN_AVAILABLE_NETWORK_LIST,
+    WLAN_CONNECTION_NOTIFICATION_DATA,
+    WLAN_CONNECTION_PARAMETERS,
+    WLAN_INTERFACE_INFO,
+    WLAN_INTERFACE_INFO_LIST,
+    WLAN_NOTIFICATION_SOURCE_ACM,
+    WLAN_NOTIFICATION_SOURCE_MSM,
+    WLAN_PHY_RADIO_STATE,
+    WlanConnect,
+    WlanDeleteProfile,
+    WlanDisconnect,
+    WlanEnumInterfaces,
+    WlanFreeMemory,
+    WlanGetAvailableNetworkList,
+    WlanReasonCodeToString,
+    WlanRegisterNotification,
+    WlanScan,
+    WlanSetInterface,
+    WlanSetProfile,
+    dot11_BSS_type_infrastructure,
+    wlan_connection_mode_profile,
+    wlan_interface_state_not_ready,
+    wlan_intf_opcode_radio_state,
+    wlan_notification_acm_connection_attempt_fail,
+    wlan_notification_acm_connection_complete,
+    wlan_notification_acm_scan_complete,
+    wlan_notification_acm_scan_fail,
 };
 use windows_sys::Win32::System::SystemInformation::GetTickCount64;
 use windows_sys::core::GUID;
 
-use super::super::win32::wifi::{Entry, format_guid, listing};
-use super::{Wlan, radio_state};
+use super::super::win32::wifi::{
+    Entry,
+    format_guid,
+    listing,
+};
+use super::{
+    Wlan,
+    radio_state,
+};
 
 /// `DOT11_RADIO_STATE`'s on and off, from Microsoft's reference.
 const RADIO_ON: i32 = 1;
@@ -431,7 +461,11 @@ unsafe extern "system" fn notified(data: *mut L2_NOTIFICATION_DATA, context: *mu
 mod tests {
     use windows_sys::core::GUID;
 
-    use super::{Client, since_boot, to_u128};
+    use super::{
+        Client,
+        since_boot,
+        to_u128,
+    };
 
     #[test]
     fn a_guid_is_the_number_it_was_made_from() {

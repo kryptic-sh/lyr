@@ -1,6 +1,19 @@
-use lyr_config::{Config, Format, Icon, Platform, from_sources};
+use lyr_config::{
+    Config,
+    Format,
+    Icon,
+    Platform,
+    from_sources,
+};
 
-use super::{MuteLink, Mutes, Sink, Source, mic, volume};
+use super::{
+    MuteLink,
+    Mutes,
+    Sink,
+    Source,
+    mic,
+    volume,
+};
 
 fn defaults() -> Config {
     from_sources(None, Platform::Linux).expect("defaults")

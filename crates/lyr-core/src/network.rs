@@ -1,9 +1,15 @@
 //! The network module (`docs/modules.md#network`), following waybar
 //! 0.15.0's `network.cpp`.
 
-use lyr_config::{Format, Network as Config};
+use lyr_config::{
+    Format,
+    Network as Config,
+};
 
-use crate::icon::{compact, pick};
+use crate::icon::{
+    compact,
+    pick,
+};
 
 /// The link's state, decided as waybar's `getNetworkState` does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -136,9 +142,19 @@ pub fn view(state: State, link: &Link, config: &Config) -> View {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Format, Network, Platform, from_sources};
+    use lyr_config::{
+        Format,
+        Network,
+        Platform,
+        from_sources,
+    };
 
-    use super::{Link, Reading, State, view};
+    use super::{
+        Link,
+        Reading,
+        State,
+        view,
+    };
 
     fn defaults() -> Network {
         from_sources(None, Platform::Linux)

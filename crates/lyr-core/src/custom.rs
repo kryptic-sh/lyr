@@ -10,10 +10,18 @@
 
 use std::fmt;
 
-use lyr_config::{Colour, Custom, Icons, ReturnType};
+use lyr_config::{
+    Colour,
+    Custom,
+    Icons,
+    ReturnType,
+};
 use serde_json::Value;
 
-use crate::icon::{pick, ramp};
+use crate::icon::{
+    pick,
+    ramp,
+};
 use crate::markup;
 use crate::window::cut;
 

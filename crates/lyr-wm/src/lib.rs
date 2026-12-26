@@ -17,5 +17,14 @@ mod state;
 pub mod sway;
 
 #[cfg(unix)]
-pub use compositor::{Changes, Compositor, Error};
-pub use state::{State, Step, Workspace, WorkspaceId};
+pub use compositor::{
+    Changes,
+    Compositor,
+    Error,
+};
+pub use state::{
+    State,
+    Step,
+    Workspace,
+    WorkspaceId,
+};

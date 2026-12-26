@@ -1,15 +1,37 @@
 use std::os::unix::net::UnixStream;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 use std::time::Duration;
 
 use futures_util::StreamExt;
-use lyr_core::tray::{Click, Pixmap, Status};
+use lyr_core::tray::{
+    Click,
+    Pixmap,
+    Status,
+};
 use tokio::sync::watch;
 use zbus::connection::Builder;
-use zbus::object_server::{InterfaceRef, SignalEmitter};
-use zbus::{Connection, Guid, OwnedObjectPath};
+use zbus::object_server::{
+    InterfaceRef,
+    SignalEmitter,
+};
+use zbus::{
+    Connection,
+    Guid,
+    OwnedObjectPath,
+};
 
-use super::{Host, Listing, Served, ToolTip, WATCHER_PATH, with_call_timeout};
+use super::{
+    Host,
+    Listing,
+    Served,
+    ToolTip,
+    WATCHER_PATH,
+    with_call_timeout,
+};
 
 /// Where the fake item says it is: p2p connections carry no sender, so it
 /// registers with its name and path together.
@@ -372,7 +394,10 @@ async fn a_new_title_is_read_again() {
 #[tokio::test]
 async fn the_watcher_signals_each_change() {
     use zbus::message::Type;
-    use zbus::{MatchRule, MessageStream};
+    use zbus::{
+        MatchRule,
+        MessageStream,
+    };
 
     let running = running("/MenuBar").await;
     let rule = MatchRule::builder()

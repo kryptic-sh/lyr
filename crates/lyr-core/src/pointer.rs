@@ -5,7 +5,13 @@
 //! `[<module>.on]` bindings, or the workspace buttons' own behaviour, turn it
 //! into an [`Action`] for the caller to carry out.
 
-use lyr_config::{Binding, Builtin, Config, Module, On};
+use lyr_config::{
+    Binding,
+    Builtin,
+    Config,
+    Module,
+    On,
+};
 
 use crate::draw::Target;
 
@@ -96,9 +102,20 @@ fn bindings(module: Module, config: &Config) -> Option<&On> {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Builtin, Config, Module, Platform, from_sources};
+    use lyr_config::{
+        Builtin,
+        Config,
+        Module,
+        Platform,
+        from_sources,
+    };
 
-    use super::{Action, Direction, Press, action};
+    use super::{
+        Action,
+        Direction,
+        Press,
+        action,
+    };
     use crate::draw::Target;
 
     fn defaults() -> Config {

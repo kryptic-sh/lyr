@@ -1,8 +1,16 @@
 use std::path::Path;
 
-use super::{ImportError, import, strip_jsonc};
+use super::{
+    ImportError,
+    import,
+    strip_jsonc,
+};
 use crate::actions::Binding;
-use crate::{Format, Platform, from_sources};
+use crate::{
+    Format,
+    Platform,
+    from_sources,
+};
 
 fn format(text: &str) -> Format {
     Format::parse(text).expect("a format")

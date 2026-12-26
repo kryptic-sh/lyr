@@ -1,15 +1,36 @@
 use std::collections::HashMap;
 use std::os::unix::net::UnixStream;
 use std::path::Path;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
-use crcbl_image::{Rgba8Image, png};
+use crcbl_image::{
+    Rgba8Image,
+    png,
+};
 use zbus::connection::Builder;
-use zbus::{Connection, Guid, OwnedVariant};
+use zbus::{
+    Connection,
+    Guid,
+    OwnedVariant,
+};
 
-use super::{ART_SIZE, Art, NO_ART_ICON, PATH, control, read};
+use super::{
+    ART_SIZE,
+    Art,
+    NO_ART_ICON,
+    PATH,
+    control,
+    read,
+};
 use crate::icons::Icons;
-use lyr_core::media::{Artwork, Control, Status};
+use lyr_core::media::{
+    Artwork,
+    Control,
+    Status,
+};
 
 const NAME: &str = "org.mpris.MediaPlayer2.test";
 

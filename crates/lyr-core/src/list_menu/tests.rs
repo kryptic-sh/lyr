@@ -1,8 +1,21 @@
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
-use super::{DISABLED_OPACITY, Menu, PADDING, Row};
+use super::{
+    DISABLED_OPACITY,
+    Menu,
+    PADDING,
+    Row,
+};
 use crate::draw::Item;
-use crate::power_menu::{Entry, entries, rows};
+use crate::power_menu::{
+    Entry,
+    entries,
+    rows,
+};
 
 fn theme() -> Theme {
     from_sources(None, Platform::Linux)

@@ -1,12 +1,18 @@
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
-use lyr_core::bluetooth::{Reading, State};
+use lyr_core::bluetooth::{
+    Reading,
+    State,
+};
 use tokio::sync::watch;
 use zbus::connection::Builder;
 use zbus::fdo::ObjectManager;
 use zbus::object_server::InterfaceRef;
-use zbus::{Connection, Guid};
+use zbus::{
+    Connection,
+    Guid,
+};
 
 use super::BlueZ;
 use crate::bluetooth::Snapshot;
@@ -226,7 +232,10 @@ impl RecordingDevice {
 
 #[tokio::test]
 async fn the_menu_s_actions_reach_the_adapter_and_the_device() {
-    use crate::bluetooth::{DeviceAction, Switch};
+    use crate::bluetooth::{
+        DeviceAction,
+        Switch,
+    };
     let calls = Calls::default();
     let (server, client) = UnixStream::pair().expect("socket pair");
     let server = Builder::unix_stream(server)

@@ -1,13 +1,35 @@
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use std::time::Duration;
 
 use super::{
-    AccessPoint, Header, Network, Profile, Radio, Recovery, Scan, Security, Shown, Target, Wifi,
-    draw, failure_text, networks, password_fits, recovery, scan_is_fresh,
+    AccessPoint,
+    Header,
+    Network,
+    Profile,
+    Radio,
+    Recovery,
+    Scan,
+    Security,
+    Shown,
+    Target,
+    Wifi,
+    draw,
+    failure_text,
+    networks,
+    password_fits,
+    recovery,
+    scan_is_fresh,
 };
 use crate::draw::Item;
-use crate::menu::{GAP, PADDING};
+use crate::menu::{
+    GAP,
+    PADDING,
+};
 
 fn theme() -> Theme {
     from_sources(None, Platform::Linux)

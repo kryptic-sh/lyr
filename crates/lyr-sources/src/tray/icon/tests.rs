@@ -1,10 +1,21 @@
 use std::path::Path;
 
-use crcbl_image::{Rgba8Image, png};
+use crcbl_image::{
+    Rgba8Image,
+    png,
+};
 use lyr_core::draw::Picture;
-use lyr_core::tray::{Item, Pixmap, Status};
+use lyr_core::tray::{
+    Item,
+    Pixmap,
+    Status,
+};
 
-use super::{Icons, over_pixel, pixmap};
+use super::{
+    Icons,
+    over_pixel,
+    pixmap,
+};
 
 /// The theme the fixtures are in, named so no real theme can answer for it.
 const THEME: &str = "lyr-test-theme";

@@ -1,7 +1,22 @@
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::{
-    GAP, Kind, MAX_PERCENT, Node, Nodes, PADDING, Setting, Step, Tab, Target, draw, level_at,
+    GAP,
+    Kind,
+    MAX_PERCENT,
+    Node,
+    Nodes,
+    PADDING,
+    Setting,
+    Step,
+    Tab,
+    Target,
+    draw,
+    level_at,
 };
 use crate::draw::Item;
 

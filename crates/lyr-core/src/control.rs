@@ -151,7 +151,11 @@ impl FromStr for Request {
 
 #[cfg(test)]
 mod tests {
-    use super::{Event, Panel, Request};
+    use super::{
+        Event,
+        Panel,
+        Request,
+    };
 
     #[test]
     fn every_request_survives_the_wire() {

@@ -10,7 +10,11 @@ use std::collections::HashMap;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
-use crate::{State, Workspace, WorkspaceId};
+use crate::{
+    State,
+    Workspace,
+    WorkspaceId,
+};
 
 /// A workspace as niri reports it.
 #[derive(Clone, Debug, Deserialize)]

@@ -167,7 +167,14 @@ pub fn rows(menu: &Entry, nested: bool) -> Vec<Row<Pick>> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Entry, Pick, Toggle, label, rows, toggle};
+    use super::{
+        Entry,
+        Pick,
+        Toggle,
+        label,
+        rows,
+        toggle,
+    };
 
     #[test]
     fn a_label_loses_its_access_key_marks() {

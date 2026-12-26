@@ -2,9 +2,16 @@
 //! ([`Adapter`], [`Device`]) so [`super::Tracker`] gives the reading on every
 //! platform's tests; [`super::windows`] reads it through WinRT.
 
-use lyr_core::bluetooth_menu::{Question, Reply};
+use lyr_core::bluetooth_menu::{
+    Question,
+    Reply,
+};
 
-use super::{Abilities, Adapter, Device};
+use super::{
+    Abilities,
+    Adapter,
+    Device,
+};
 
 /// `Windows.Devices.Radios.RadioState`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -145,10 +152,22 @@ pub fn accept(reply: &Reply) -> Option<Option<&str>> {
 
 #[cfg(test)]
 mod tests {
-    use lyr_core::bluetooth_menu::{Question, Reply};
+    use lyr_core::bluetooth_menu::{
+        Question,
+        Reply,
+    };
 
     use super::{
-        Abilities, Endpoint, Kind, Radio, accept, adapter, devices, format_address, ids, question,
+        Abilities,
+        Endpoint,
+        Kind,
+        Radio,
+        accept,
+        adapter,
+        devices,
+        format_address,
+        ids,
+        question,
     };
 
     #[test]

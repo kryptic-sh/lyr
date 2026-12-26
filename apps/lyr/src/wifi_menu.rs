@@ -7,16 +7,39 @@
 //!
 //! Its panel is [`MenuPanel`]'s.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_shell::{Shell, ShellEvent, TextPurpose, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+    TextPurpose,
+    WindowId,
+};
 use lyr_core::wifi_menu::{
-    self, Header, Network, Scan, Shown, Target, Wifi, password_fits, scan_is_fresh,
+    self,
+    Header,
+    Network,
+    Scan,
+    Shown,
+    Target,
+    Wifi,
+    password_fits,
+    scan_is_fresh,
 };
 use lyr_render::text::Text;
 
-use crate::keys::{self, Key};
-use crate::menu_panel::{Event, MenuPanel, Place};
+use crate::keys::{
+    self,
+    Key,
+};
+use crate::menu_panel::{
+    Event,
+    MenuPanel,
+    Place,
+};
 use crate::tooltips::Look;
 
 /// How long the menu shows "Scanning…" at most: NetworkManager can take a

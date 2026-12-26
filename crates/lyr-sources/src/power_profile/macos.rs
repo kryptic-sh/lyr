@@ -8,9 +8,15 @@ use std::ptr::NonNull;
 use block2::RcBlock;
 use lyr_core::power_profile::Profile;
 use objc2::rc::Retained;
-use objc2::runtime::{AnyObject, NSObjectProtocol, ProtocolObject};
+use objc2::runtime::{
+    AnyObject,
+    NSObjectProtocol,
+    ProtocolObject,
+};
 use objc2_foundation::{
-    NSNotification, NSNotificationCenter, NSProcessInfo,
+    NSNotification,
+    NSNotificationCenter,
+    NSProcessInfo,
     NSProcessInfoPowerStateDidChangeNotification,
 };
 
@@ -63,7 +69,10 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, read};
+    use super::{
+        Watch,
+        read,
+    };
 
     #[test]
     fn the_mode_reads_and_a_watch_starts_and_stops() {

@@ -135,7 +135,11 @@ async fn the_mixer_reads_the_defaults_and_the_menu() {
 #[tokio::test]
 #[ignore = "steps this machine's default sink down and back; run with --ignored"]
 async fn the_mixer_steps_the_default_sink_both_ways() {
-    use lyr_sources::audio::mixer::{Audio, Flow, Target};
+    use lyr_sources::audio::mixer::{
+        Audio,
+        Flow,
+        Target,
+    };
 
     let audio = Audio::open().await.expect("the mixer opens");
     let (states, mut changed) = tokio::sync::watch::channel(Default::default());

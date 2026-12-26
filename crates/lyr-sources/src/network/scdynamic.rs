@@ -72,7 +72,13 @@ pub fn link(primary: &Primary, wifi: Option<&Wifi>) -> Link {
 
 #[cfg(test)]
 mod tests {
-    use super::{Primary, Wifi, link, prefix, signal};
+    use super::{
+        Primary,
+        Wifi,
+        link,
+        prefix,
+        signal,
+    };
 
     #[test]
     fn the_signal_is_waybars() {

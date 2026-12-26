@@ -6,7 +6,10 @@
 pub mod draw;
 
 use jiff::Span;
-use jiff::civil::{Date, Weekday};
+use jiff::civil::{
+    Date,
+    Weekday,
+};
 
 /// One row of a month: its week number, and the day of the month in each of
 /// the seven columns, `None` outside the month.

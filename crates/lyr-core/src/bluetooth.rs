@@ -4,9 +4,15 @@
 //! With no controller at all the module is hidden, as battery is on a machine
 //! with no battery, so that case never reaches the view.
 
-use lyr_config::{Bluetooth as Config, Format};
+use lyr_config::{
+    Bluetooth as Config,
+    Format,
+};
 
-use crate::icon::{compact, pick};
+use crate::icon::{
+    compact,
+    pick,
+};
 
 /// The controller's state.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -114,9 +120,19 @@ pub fn view(reading: &Reading, config: &Config) -> View {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Bluetooth, Format, Platform, from_sources};
+    use lyr_config::{
+        Bluetooth,
+        Format,
+        Platform,
+        from_sources,
+    };
 
-    use super::{Device, Reading, State, view};
+    use super::{
+        Device,
+        Reading,
+        State,
+        view,
+    };
 
     fn defaults() -> Bluetooth {
         from_sources(None, Platform::Linux)

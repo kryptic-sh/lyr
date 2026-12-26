@@ -105,7 +105,12 @@ impl State {
 
 #[cfg(test)]
 mod tests {
-    use super::{State, Step, Workspace, WorkspaceId};
+    use super::{
+        State,
+        Step,
+        Workspace,
+        WorkspaceId,
+    };
 
     fn state(ids: &[(WorkspaceId, &str)], active: Option<WorkspaceId>) -> State {
         State {

@@ -3,13 +3,24 @@
 //! with a submenu opens it in place, with a Back row; a grab popup cannot
 //! change size, so each step opens the popup again.
 
-use crcbl_shell::{Shell, ShellEvent, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+    WindowId,
+};
 use lyr_config::Position;
 use lyr_core::hit::Rect;
-use lyr_core::tray::menu::{Entry, Pick, rows};
+use lyr_core::tray::menu::{
+    Entry,
+    Pick,
+    rows,
+};
 use lyr_render::text::Text;
 
-use crate::list_popup::{ListPopup, Outcome as PopupOutcome};
+use crate::list_popup::{
+    ListPopup,
+    Outcome as PopupOutcome,
+};
 use crate::tooltips::Look;
 
 /// An item's menu as read, and where to show it. Only Linux has a tray

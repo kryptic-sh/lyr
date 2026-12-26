@@ -7,8 +7,16 @@
 
 use std::time::Duration;
 
-use jiff::fmt::strtime::{BrokenDownTime, Config, PosixCustom};
-use jiff::{Timestamp, ZonedDateTime, tz::TimeZone};
+use jiff::fmt::strtime::{
+    BrokenDownTime,
+    Config,
+    PosixCustom,
+};
+use jiff::{
+    Timestamp,
+    ZonedDateTime,
+    tz::TimeZone,
+};
 
 /// How often the clock's text can change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -95,7 +103,11 @@ mod tests {
     use jiff::ZonedDateTime;
     use jiff::fmt::strtime;
 
-    use super::{Tick, format_at, view};
+    use super::{
+        Tick,
+        format_at,
+        view,
+    };
 
     /// The time `text` names (RFC 3339), in a fixed zone of its offset.
     fn at(text: &str) -> ZonedDateTime {

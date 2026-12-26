@@ -6,8 +6,15 @@
 use std::process::Command;
 use std::time::Duration;
 
-use lyr_wm::sway::{Error, Events, Sway};
-use lyr_wm::{State, Workspace};
+use lyr_wm::sway::{
+    Error,
+    Events,
+    Sway,
+};
+use lyr_wm::{
+    State,
+    Workspace,
+};
 
 /// How long sway gets to report a change before the test fails.
 const CHANGE_TIMEOUT: Duration = Duration::from_secs(10);

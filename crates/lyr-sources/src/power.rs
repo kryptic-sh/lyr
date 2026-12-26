@@ -128,8 +128,13 @@ mod tests {
     use lyr_core::power_menu::Entry;
 
     use super::{
-        Exit, REBOOT_VIA_KEXEC, SOFT_REBOOT_IF_NEXTROOT_SET_UP, WindowsCall, macos_command,
-        reboot_flags, windows_call,
+        Exit,
+        REBOOT_VIA_KEXEC,
+        SOFT_REBOOT_IF_NEXTROOT_SET_UP,
+        WindowsCall,
+        macos_command,
+        reboot_flags,
+        windows_call,
     };
 
     #[test]

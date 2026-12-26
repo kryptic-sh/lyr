@@ -7,9 +7,18 @@
 //! past [`MAX_BYTES`] it becomes `lyr.log.1`, replacing the one before, and a
 //! new `lyr.log` starts.
 
-use std::fs::{File, OpenOptions};
-use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::fs::{
+    File,
+    OpenOptions,
+};
+use std::io::{
+    self,
+    Write,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::sync::Mutex;
 
 use tracing_subscriber::EnvFilter;

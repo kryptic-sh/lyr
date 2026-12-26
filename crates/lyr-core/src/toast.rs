@@ -13,10 +13,23 @@ use std::time::Duration;
 
 use lyr_config::Theme;
 
-use crate::draw::{self, DrawList, Item, Size, TextStyle};
+use crate::draw::{
+    self,
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
 use crate::hit::Rect;
-use crate::markup::{self, Span, Style};
-use crate::notifications::{Incoming, Urgency};
+use crate::markup::{
+    self,
+    Span,
+    Style,
+};
+use crate::notifications::{
+    Incoming,
+    Urgency,
+};
 
 /// swaync's `notification-window-width`.
 pub const WIDTH: f32 = 500.0;

@@ -2,10 +2,20 @@
 //! device pixels it covers and placed once, and the ones a frame stopped
 //! drawing given back.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 
-use crcbl_image::{Limits, Rgba8Image, resize::resize};
-use crcbl_ui::image::{AtlasImage, ImageAtlas};
+use crcbl_image::{
+    Limits,
+    Rgba8Image,
+    resize::resize,
+};
+use crcbl_ui::image::{
+    AtlasImage,
+    ImageAtlas,
+};
 use lyr_core::draw::Picture;
 
 /// A picture at the size it is drawn, in device pixels.

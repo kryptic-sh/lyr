@@ -11,20 +11,43 @@ use std::ptr;
 
 use lyr_core::power_menu::Entry;
 use windows_sys::Win32::Foundation::{
-    CloseHandle, ERROR_NOT_ALL_ASSIGNED, GetLastError, HANDLE, LUID,
+    CloseHandle,
+    ERROR_NOT_ALL_ASSIGNED,
+    GetLastError,
+    HANDLE,
+    LUID,
 };
 use windows_sys::Win32::Security::{
-    AdjustTokenPrivileges, LUID_AND_ATTRIBUTES, LookupPrivilegeValueW, SE_PRIVILEGE_ENABLED,
-    SE_SHUTDOWN_NAME, TOKEN_ADJUST_PRIVILEGES, TOKEN_PRIVILEGES, TOKEN_QUERY,
+    AdjustTokenPrivileges,
+    LUID_AND_ATTRIBUTES,
+    LookupPrivilegeValueW,
+    SE_PRIVILEGE_ENABLED,
+    SE_SHUTDOWN_NAME,
+    TOKEN_ADJUST_PRIVILEGES,
+    TOKEN_PRIVILEGES,
+    TOKEN_QUERY,
 };
 use windows_sys::Win32::System::Power::SetSuspendState;
 use windows_sys::Win32::System::Shutdown::{
-    EWX_LOGOFF, EWX_POWEROFF, EWX_REBOOT, ExitWindowsEx, LockWorkStation,
-    SHTDN_REASON_FLAG_PLANNED, SHTDN_REASON_MAJOR_OTHER, SHTDN_REASON_MINOR_OTHER,
+    EWX_LOGOFF,
+    EWX_POWEROFF,
+    EWX_REBOOT,
+    ExitWindowsEx,
+    LockWorkStation,
+    SHTDN_REASON_FLAG_PLANNED,
+    SHTDN_REASON_MAJOR_OTHER,
+    SHTDN_REASON_MINOR_OTHER,
 };
-use windows_sys::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
+use windows_sys::Win32::System::Threading::{
+    GetCurrentProcess,
+    OpenProcessToken,
+};
 
-use super::{Exit, WindowsCall, windows_call};
+use super::{
+    Exit,
+    WindowsCall,
+    windows_call,
+};
 
 /// `Ok` when a Win32 call reported success, else the thread's last error.
 fn check(succeeded: bool) -> io::Result<()> {
@@ -140,15 +163,28 @@ pub fn carry_out(entry: Entry) -> io::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use std::{ptr, slice};
+    use std::{
+        ptr,
+        slice,
+    };
 
     use windows_sys::Win32::Foundation::LUID;
     use windows_sys::Win32::Security::{
-        AdjustTokenPrivileges, GetTokenInformation, LUID_AND_ATTRIBUTES, LookupPrivilegeValueW,
-        SE_PRIVILEGE_ENABLED, SE_SHUTDOWN_NAME, TOKEN_PRIVILEGES, TokenPrivileges,
+        AdjustTokenPrivileges,
+        GetTokenInformation,
+        LUID_AND_ATTRIBUTES,
+        LookupPrivilegeValueW,
+        SE_PRIVILEGE_ENABLED,
+        SE_SHUTDOWN_NAME,
+        TOKEN_PRIVILEGES,
+        TokenPrivileges,
     };
 
-    use super::{Token, check, enable_shutdown_privilege};
+    use super::{
+        Token,
+        check,
+        enable_shutdown_privilege,
+    };
 
     fn shutdown_luid() -> LUID {
         let mut luid = LUID::default();

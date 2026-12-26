@@ -2,7 +2,14 @@
 
 use std::path::PathBuf;
 
-use crcbl_font::{BOLD_WEIGHT, FontMatch, FontQuery, FontStyle, NORMAL_WEIGHT, SystemFonts};
+use crcbl_font::{
+    BOLD_WEIGHT,
+    FontMatch,
+    FontQuery,
+    FontStyle,
+    NORMAL_WEIGHT,
+    SystemFonts,
+};
 use crcbl_ui::font::Font;
 
 /// The family lyr falls back to when the configured one is not installed.
@@ -105,7 +112,10 @@ pub fn load(family: &str) -> Result<Loaded, Error> {
 #[cfg(test)]
 mod tests {
     use crcbl_ui::font::GlyphId;
-    use lyr_config::{Platform, from_sources};
+    use lyr_config::{
+        Platform,
+        from_sources,
+    };
     use lyr_core::draw::TextStyle;
 
     use crate::text::Text;

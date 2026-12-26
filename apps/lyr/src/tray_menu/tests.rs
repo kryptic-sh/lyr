@@ -1,14 +1,45 @@
 use crcbl_shell::{
-    ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode, HeadlessShell,
-    KeyCode, LogicalRect, LogicalSize, MimeType, MonitorInfo, PhysicalPoint, PointerMode,
-    PopupDesc, PopupInput, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent, SizeConstraints,
-    SurfaceTarget, WindowDesc, WindowId, WindowRole, WindowState,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    HeadlessShell,
+    KeyCode,
+    LogicalRect,
+    LogicalSize,
+    MimeType,
+    MonitorInfo,
+    PhysicalPoint,
+    PointerMode,
+    PopupDesc,
+    PopupInput,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    SurfaceTarget,
+    WindowDesc,
+    WindowId,
+    WindowRole,
+    WindowState,
 };
-use lyr_config::{Platform, Position, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Position,
+    Theme,
+    from_sources,
+};
 use lyr_core::hit::Rect;
 use lyr_core::tray::menu::Entry;
 
-use super::{Outcome, Read, TrayMenu};
+use super::{
+    Outcome,
+    Read,
+    TrayMenu,
+};
 use crate::tooltips::Look;
 
 /// Every character is 10 px wide.

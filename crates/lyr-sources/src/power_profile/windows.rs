@@ -10,7 +10,9 @@ use std::mem::ManuallyDrop;
 use std::ptr;
 
 use windows_sys::Win32::System::Power::{
-    EFFECTIVE_POWER_MODE, EFFECTIVE_POWER_MODE_V2, PowerRegisterForEffectivePowerModeNotifications,
+    EFFECTIVE_POWER_MODE,
+    EFFECTIVE_POWER_MODE_V2,
+    PowerRegisterForEffectivePowerModeNotifications,
     PowerUnregisterFromEffectivePowerModeNotifications,
 };
 

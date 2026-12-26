@@ -13,14 +13,27 @@
 //!   for a pipe gives other users read access only, which cannot send a
 //!   request.
 
-use std::io::{self, BufRead as _, BufReader, Write as _};
+use std::io::{
+    self,
+    BufRead as _,
+    BufReader,
+    Write as _,
+};
 use std::path::PathBuf;
 use std::sync::mpsc;
 use std::time::Duration;
 
 use crcbl_shell::ShellWaker;
-use interprocess::local_socket::traits::{ListenerExt as _, Stream as _};
-use interprocess::local_socket::{GenericFilePath, ListenerOptions, Stream, ToFsName as _};
+use interprocess::local_socket::traits::{
+    ListenerExt as _,
+    Stream as _,
+};
+use interprocess::local_socket::{
+    GenericFilePath,
+    ListenerOptions,
+    Stream,
+    ToFsName as _,
+};
 use lyr_core::control::Request;
 
 /// The reply to a request the bar carried out.
@@ -231,9 +244,17 @@ pub fn send(path: PathBuf, request: Request) -> io::Result<String> {
 mod tests {
     use std::path::PathBuf;
 
-    use lyr_core::control::{Panel, Request};
+    use lyr_core::control::{
+        Panel,
+        Request,
+    };
 
-    use super::{ListenError, OK, listen, send};
+    use super::{
+        ListenError,
+        OK,
+        listen,
+        send,
+    };
 
     /// A socket path no other test or lyr uses.
     fn unique(name: &str) -> PathBuf {

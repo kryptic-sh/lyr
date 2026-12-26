@@ -8,10 +8,23 @@
 
 use lyr_config::Theme;
 
-use crate::draw::{DrawList, Item, Size};
-use crate::hit::{Rect, Regions};
-use crate::menu::{self, button_width};
-pub use crate::menu::{GAP, PADDING};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::menu::{
+    self,
+    button_width,
+};
+pub use crate::menu::{
+    GAP,
+    PADDING,
+};
 
 /// One of the menu's tabs.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

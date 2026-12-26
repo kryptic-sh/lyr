@@ -90,7 +90,13 @@ pub const fn exit_request(dialect: Dialect) -> &'static str {
 
 #[cfg(test)]
 mod tests {
-    use super::{Dialect, exit_request, focus_request, focus_window_request, lua_long_string};
+    use super::{
+        Dialect,
+        exit_request,
+        focus_request,
+        focus_window_request,
+        lua_long_string,
+    };
 
     #[test]
     fn exit_is_spelled_for_each_dialect() {

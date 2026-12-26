@@ -9,7 +9,11 @@ use std::fmt;
 use std::time::Duration;
 
 use serde::Deserialize;
-use serde::de::{self, Deserializer, Visitor};
+use serde::de::{
+    self,
+    Deserializer,
+    Visitor,
+};
 
 use crate::actions::On;
 use crate::colour::Colour;

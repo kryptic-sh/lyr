@@ -9,10 +9,20 @@
 
 use std::sync::Arc;
 
-use lyr_config::{Colour, Theme};
+use lyr_config::{
+    Colour,
+    Theme,
+};
 
-use crate::hit::{Rect, Regions};
-use crate::layout::{Form, Slot, layout};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::layout::{
+    Form,
+    Slot,
+    layout,
+};
 
 mod vertical;
 

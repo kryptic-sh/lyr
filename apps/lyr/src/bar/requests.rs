@@ -5,12 +5,26 @@ use std::sync::PoisonError;
 
 use anyhow::Context as _;
 use crcbl_shell::Shell;
-use lyr_config::{Module, Platform};
+use lyr_config::{
+    Module,
+    Platform,
+};
 use lyr_core::clock::Tick;
-use lyr_core::control::{Event, Panel, Request};
+use lyr_core::control::{
+    Event,
+    Panel,
+    Request,
+};
 
-use super::{App, load_text, next_tick};
-use crate::control::{self, Incoming};
+use super::{
+    App,
+    load_text,
+    next_tick,
+};
+use crate::control::{
+    self,
+    Incoming,
+};
 use crate::menu_panel::Place;
 
 impl App {

@@ -1,20 +1,48 @@
 //! Presenting a draw list on one window: crcbl-app's presenter and
 //! crcbl-frame's UI pass, as `crates/crcbl-app/examples/ui_window.rs` does.
 
-use std::sync::{Mutex, PoisonError};
+use std::sync::{
+    Mutex,
+    PoisonError,
+};
 
 use crcbl_app::adapter::PowerPreference;
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::present::{FrameOutcome, PresentError, Presenter, PresenterDesc, SharedGpu};
-use crcbl_frame::{
-    GraphError, ImportedImage, InitialClaim, RenderGraph, TransientPool, UiRenderer,
+use crcbl_app::present::{
+    FrameOutcome,
+    PresentError,
+    Presenter,
+    PresenterDesc,
+    SharedGpu,
 };
-use crcbl_hal::{AcquiredFrame, CommandBufferHandle, CommandEncoderDesc, HalError, ResourceState};
-use crcbl_shell::{Shell, ShellError, ShellEvent, WindowId};
+use crcbl_frame::{
+    GraphError,
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
+};
+use crcbl_hal::{
+    AcquiredFrame,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    HalError,
+    ResourceState,
+};
+use crcbl_shell::{
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowId,
+};
 use crcbl_ui::DrawList;
 use crcbl_ui::image::ImageAtlas;
 use crcbl_ui::text::FontAtlas;
-use lyr_core::draw::{DrawList as Bar, Size};
+use lyr_core::draw::{
+    DrawList as Bar,
+    Size,
+};
 
 use crate::pictures::Pictures;
 use crate::text::Text;
@@ -365,22 +393,45 @@ mod tests {
     use std::time::Duration;
 
     use crcbl_app::backend::GpuBackend;
-    use crcbl_app::window::{open_window, wait_for_configure};
-    use crcbl_shell::{HeadlessShell, Shell, WindowDesc};
+    use crcbl_app::window::{
+        open_window,
+        wait_for_configure,
+    };
+    use crcbl_shell::{
+        HeadlessShell,
+        Shell,
+        WindowDesc,
+    };
     use crcbl_ui::DrawList;
 
-    use crcbl_app::present::{Presenter, PresenterDesc};
+    use crcbl_app::present::{
+        Presenter,
+        PresenterDesc,
+    };
     use crcbl_app::readback::Rgba8Frame;
-    use crcbl_image::{Limits, Rgba8Image, png};
+    use crcbl_image::{
+        Limits,
+        Rgba8Image,
+        png,
+    };
     use crcbl_ui::font::Font;
     use lyr_config::Colour;
-    use lyr_core::draw::{DrawList as Bar, Item, Picture, Size, TextStyle};
+    use lyr_core::draw::{
+        DrawList as Bar,
+        Item,
+        Picture,
+        Size,
+        TextStyle,
+    };
     use lyr_core::hit::Rect;
 
     use crate::text::Text;
     use crate::translate::translate;
 
-    use super::{Error, Surface};
+    use super::{
+        Error,
+        Surface,
+    };
 
     #[test]
     fn each_present_waits_for_the_shells_answer() {

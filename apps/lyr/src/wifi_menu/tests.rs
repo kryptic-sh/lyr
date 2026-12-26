@@ -1,10 +1,35 @@
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_shell::{HeadlessShell, KeyCode, Shell, ShellEvent, TextPurpose};
-use lyr_config::{Platform, Theme, from_sources};
-use lyr_core::wifi_menu::{AccessPoint, Profile, Radio, Scan, Security, Wifi};
+use crcbl_shell::{
+    HeadlessShell,
+    KeyCode,
+    Shell,
+    ShellEvent,
+    TextPurpose,
+};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
+use lyr_core::wifi_menu::{
+    AccessPoint,
+    Profile,
+    Radio,
+    Scan,
+    Security,
+    Wifi,
+};
 
-use super::{Joined, Outcome, SCAN_WAIT, WifiMenu};
+use super::{
+    Joined,
+    Outcome,
+    SCAN_WAIT,
+    WifiMenu,
+};
 use crate::menu_panel::Place;
 use crate::tooltips::Look;
 

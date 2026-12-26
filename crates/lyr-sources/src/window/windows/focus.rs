@@ -6,11 +6,24 @@
 
 use std::io;
 
-use windows_sys::Win32::Foundation::{HWND, LPARAM};
+use windows_sys::Win32::Foundation::{
+    HWND,
+    LPARAM,
+};
 use windows_sys::Win32::System::Threading::GetCurrentProcessId;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GW_OWNER, GWL_EXSTYLE, GetWindow, GetWindowLongPtrW, GetWindowThreadProcessId,
-    IsIconic, IsWindowVisible, SW_RESTORE, SetForegroundWindow, ShowWindow, WS_EX_TOOLWINDOW,
+    EnumWindows,
+    GW_OWNER,
+    GWL_EXSTYLE,
+    GetWindow,
+    GetWindowLongPtrW,
+    GetWindowThreadProcessId,
+    IsIconic,
+    IsWindowVisible,
+    SW_RESTORE,
+    SetForegroundWindow,
+    ShowWindow,
+    WS_EX_TOOLWINDOW,
 };
 use windows_sys::core::BOOL;
 
@@ -145,7 +158,10 @@ fn is_app_window(window: HWND) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{launchable, start_target};
+    use super::{
+        launchable,
+        start_target,
+    };
 
     #[test]
     fn only_an_applications_folder_entry_is_launched() {

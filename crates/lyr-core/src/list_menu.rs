@@ -5,8 +5,16 @@
 
 use lyr_config::Theme;
 
-use crate::draw::{DrawList, Item, Size, TextStyle};
-use crate::hit::{Rect, Regions};
+use crate::draw::{
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
 
 /// The space between the menu's edge and its rows.
 pub const PADDING: f32 = 8.0;

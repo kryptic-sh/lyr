@@ -14,16 +14,58 @@ mod format;
 mod schema;
 pub mod waybar;
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-pub use actions::{Binding, Builtin, Exec, On, PowerMenu};
-pub use colour::{Colour, InvalidColour};
-pub use custom::{Custom, Icons, Interval, ReturnType, Runs};
-pub use format::{Format, InvalidFormat};
-pub use hjkl_config::{ConfigError, ConfigSource};
+pub use actions::{
+    Binding,
+    Builtin,
+    Exec,
+    On,
+    PowerMenu,
+};
+pub use colour::{
+    Colour,
+    InvalidColour,
+};
+pub use custom::{
+    Custom,
+    Icons,
+    Interval,
+    ReturnType,
+    Runs,
+};
+pub use format::{
+    Format,
+    InvalidFormat,
+};
+pub use hjkl_config::{
+    ConfigError,
+    ConfigSource,
+};
 pub use schema::{
-    Bar, Battery, Bluetooth, Clock, Config, Icon, Item, Layer, Layout, Mic, Module, NamedIcons,
-    Network, Notifications, Position, PowerProfile, Theme, Volume, Window, Workspaces,
+    Bar,
+    Battery,
+    Bluetooth,
+    Clock,
+    Config,
+    Icon,
+    Item,
+    Layer,
+    Layout,
+    Mic,
+    Module,
+    NamedIcons,
+    Network,
+    Notifications,
+    Position,
+    PowerProfile,
+    Theme,
+    Volume,
+    Window,
+    Workspaces,
 };
 
 /// The built-in config.

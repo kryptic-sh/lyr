@@ -4,7 +4,12 @@
 //! profile, not access points, so an entry's SSID, in hex, stands for its
 //! access point's path.
 
-use lyr_core::wifi_menu::{AccessPoint, Profile, Recovery, Security};
+use lyr_core::wifi_menu::{
+    AccessPoint,
+    Profile,
+    Recovery,
+    Security,
+};
 
 /// `DOT11_AUTH_ALGORITHM` and `DOT11_CIPHER_ALGORITHM` values, from
 /// Microsoft's `wlantypes.h`, spelled out here so the mapping is tested
@@ -209,12 +214,24 @@ pub fn format_guid(guid: u128) -> String {
 
 #[cfg(test)]
 mod tests {
-    use lyr_core::wifi_menu::{Recovery, Security};
+    use lyr_core::wifi_menu::{
+        Recovery,
+        Security,
+    };
 
     use super::super::parse_guid;
     use super::{
-        CONNECTED, Entry, HAS_PROFILE, PSK_MISMATCH, format_guid, listing, point, profile_xml,
-        recovery, security, ssid_of,
+        CONNECTED,
+        Entry,
+        HAS_PROFILE,
+        PSK_MISMATCH,
+        format_guid,
+        listing,
+        point,
+        profile_xml,
+        recovery,
+        security,
+        ssid_of,
     };
 
     fn entry(ssid: &str, auth: i32, cipher: i32, secured: bool) -> Entry {

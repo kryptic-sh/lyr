@@ -9,18 +9,37 @@
 //! the stack's size in place (`Shell::set_panel`), so a toast arriving or
 //! going does not flicker the others.
 
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 use std::time::Instant;
 
 use crcbl_shell::{
-    Margins, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer, Reserve, Shell, ShellEvent,
-    WindowDesc, WindowId, WindowRole,
+    Margins,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    Reserve,
+    Shell,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
-use lyr_core::draw::{DrawList, Size};
+use lyr_core::draw::{
+    DrawList,
+    Size,
+};
 use lyr_core::hit::Regions;
 use lyr_core::notifications::Store;
 use lyr_core::pointer::Press;
-use lyr_core::toast::stack::{Part, Stack};
+use lyr_core::toast::stack::{
+    Part,
+    Stack,
+};
 use lyr_render::surface::Surface;
 use lyr_render::text::Text;
 use lyr_shell::bars::NAMESPACE;

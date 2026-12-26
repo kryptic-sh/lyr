@@ -4,7 +4,11 @@
 //! them: capacities in the units `Max Capacity` gives (a percentage on
 //! current Macs), times in minutes with `-1` while macOS is still estimating.
 
-use lyr_core::battery::{Reading, Status, TimeTo};
+use lyr_core::battery::{
+    Reading,
+    Status,
+    TimeTo,
+};
 
 /// The description's fields lyr reads, for one internal battery.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -67,7 +71,10 @@ impl PowerSource {
 
 #[cfg(test)]
 mod tests {
-    use lyr_core::battery::{Status, TimeTo};
+    use lyr_core::battery::{
+        Status,
+        TimeTo,
+    };
 
     use super::PowerSource;
 

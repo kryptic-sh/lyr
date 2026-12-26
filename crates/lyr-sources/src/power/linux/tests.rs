@@ -1,11 +1,23 @@
 use std::os::unix::net::UnixStream;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use zbus::connection::Builder;
-use zbus::{Connection, Guid};
+use zbus::{
+    Connection,
+    Guid,
+};
 
-use super::{Error, Logind};
-use crate::power::{REBOOT_VIA_KEXEC, SOFT_REBOOT_IF_NEXTROOT_SET_UP};
+use super::{
+    Error,
+    Logind,
+};
+use crate::power::{
+    REBOOT_VIA_KEXEC,
+    SOFT_REBOOT_IF_NEXTROOT_SET_UP,
+};
 
 type Calls = Arc<Mutex<Vec<String>>>;
 

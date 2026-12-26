@@ -14,14 +14,37 @@
 //! `Enter` acts on the outlined one, and `Delete` dismisses its notification
 //! (swaync's `keyboard-shortcuts`).
 
-use crcbl_shell::{CloseReply, Shell, ShellEvent, WindowDesc, WindowId, WindowRole};
-use jiff::civil::{Date, Weekday};
-use lyr_config::{Colour, Theme};
+use crcbl_shell::{
+    CloseReply,
+    Shell,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    WindowRole,
+};
+use jiff::civil::{
+    Date,
+    Weekday,
+};
+use lyr_config::{
+    Colour,
+    Theme,
+};
 use std::time::Instant;
 
-use lyr_core::calendar::{self, Mode};
-use lyr_core::centre::{self, Target};
-use lyr_core::draw::{DrawList, Item, Size};
+use lyr_core::calendar::{
+    self,
+    Mode,
+};
+use lyr_core::centre::{
+    self,
+    Target,
+};
+use lyr_core::draw::{
+    DrawList,
+    Item,
+    Size,
+};
 use lyr_core::hit::Rect;
 use lyr_core::hit::Regions;
 use lyr_core::media::Player;
@@ -32,8 +55,16 @@ use lyr_render::text::Text;
 use lyr_shell::bars::NAMESPACE;
 
 use crate::input::Pointer;
-use crate::keys::{self, Key};
-use crate::menu_panel::{Place, logical, panel_desc, pressed_outside};
+use crate::keys::{
+    self,
+    Key,
+};
+use crate::menu_panel::{
+    Place,
+    logical,
+    panel_desc,
+    pressed_outside,
+};
 use crate::tooltips::Look;
 
 /// swaync's `control-center-width`, the narrowest the notification centre

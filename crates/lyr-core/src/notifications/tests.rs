@@ -1,6 +1,17 @@
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use super::{Expiry, Incoming, LOW_TIMEOUT, Mirror, NORMAL_TIMEOUT, Store, Urgency};
+use super::{
+    Expiry,
+    Incoming,
+    LOW_TIMEOUT,
+    Mirror,
+    NORMAL_TIMEOUT,
+    Store,
+    Urgency,
+};
 
 fn from(app: &str, summary: &str) -> Incoming {
     Incoming {

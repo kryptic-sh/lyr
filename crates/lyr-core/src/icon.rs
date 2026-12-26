@@ -1,7 +1,11 @@
 //! Choosing an icon: from a ramp by a percentage, or from named icons by
 //! state.
 
-use lyr_config::{Format, Icon, NamedIcons};
+use lyr_config::{
+    Format,
+    Icon,
+    NamedIcons,
+};
 
 /// The icon for the first of `names` that `icons` has, else its `default`,
 /// else none. A ramp is indexed by `value` out of 100. This is waybar's
@@ -60,9 +64,17 @@ pub fn ramp<T>(icons: &[T], value: u32, max: u32) -> Option<&T> {
 
 #[cfg(test)]
 mod tests {
-    use lyr_config::{Format, Icon, NamedIcons};
+    use lyr_config::{
+        Format,
+        Icon,
+        NamedIcons,
+    };
 
-    use super::{compact, pick, ramp};
+    use super::{
+        compact,
+        pick,
+        ramp,
+    };
 
     fn icons(entries: &[(&str, Icon)]) -> NamedIcons {
         entries

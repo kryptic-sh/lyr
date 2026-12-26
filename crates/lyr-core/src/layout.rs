@@ -124,7 +124,12 @@ fn fit<'a>(
 
 #[cfg(test)]
 mod tests {
-    use super::{Form, Placed, Slot, layout};
+    use super::{
+        Form,
+        Placed,
+        Slot,
+        layout,
+    };
 
     const fn slot(full: f32) -> Slot {
         Slot {

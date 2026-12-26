@@ -9,11 +9,29 @@ use std::time::Instant;
 
 use lyr_config::Theme;
 
-use crate::draw::{self, DrawList, Item, Size, TextStyle};
-use crate::hit::{Rect, Regions};
-use crate::media::{Artwork, Control, Player, Status};
+use crate::draw::{
+    self,
+    DrawList,
+    Item,
+    Size,
+    TextStyle,
+};
+use crate::hit::{
+    Rect,
+    Regions,
+};
+use crate::media::{
+    Artwork,
+    Control,
+    Player,
+    Status,
+};
 use crate::notifications::Store;
-use crate::toast::{self, Area, LayOut};
+use crate::toast::{
+    self,
+    Area,
+    LayOut,
+};
 
 /// What a click in the centre lands on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

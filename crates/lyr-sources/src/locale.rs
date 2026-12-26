@@ -83,7 +83,10 @@ pub fn from_apple(value: usize) -> Option<u8> {
 
 #[cfg(windows)]
 fn windows() -> Option<u8> {
-    use windows_sys::Win32::Globalization::{GetLocaleInfoEx, LOCALE_IFIRSTDAYOFWEEK};
+    use windows_sys::Win32::Globalization::{
+        GetLocaleInfoEx,
+        LOCALE_IFIRSTDAYOFWEEK,
+    };
 
     // The value is one digit; room for it, its terminator and some spare.
     let mut buffer = [0_u16; 8];
@@ -104,7 +107,13 @@ fn windows() -> Option<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::{first_weekday, from_apple, from_posix, from_region, from_windows};
+    use super::{
+        first_weekday,
+        from_apple,
+        from_posix,
+        from_region,
+        from_windows,
+    };
 
     #[test]
     fn windows_counts_from_monday() {

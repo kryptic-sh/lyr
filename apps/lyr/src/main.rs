@@ -35,9 +35,18 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::error::ErrorKind;
-use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
+use clap::{
+    CommandFactory,
+    Parser,
+    Subcommand,
+    ValueEnum,
+};
 use clap_complete::Shell;
-use lyr_core::control::{Event, Panel, Request};
+use lyr_core::control::{
+    Event,
+    Panel,
+    Request,
+};
 
 /// Command-line interface: `lyr [-c config] [command]`.
 #[derive(Debug, Parser)]

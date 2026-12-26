@@ -2,11 +2,21 @@
 //! Windows, `sh -c` on Unix.
 
 use std::path::Path;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use lyr_config::{Config, Platform, from_sources};
+use lyr_config::{
+    Config,
+    Platform,
+    from_sources,
+};
 
-use super::{Runner, Shown};
+use super::{
+    Runner,
+    Shown,
+};
 
 /// How long a test waits for a script before it fails.
 const PATIENCE: Duration = Duration::from_secs(20);

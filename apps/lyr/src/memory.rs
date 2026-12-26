@@ -58,7 +58,10 @@ pub fn give_back() {
 
 #[cfg(all(test, target_os = "linux", target_env = "gnu"))]
 mod tests {
-    use std::sync::{Mutex, PoisonError};
+    use std::sync::{
+        Mutex,
+        PoisonError,
+    };
 
     /// Held by each test here: they measure the whole process's memory, so
     /// one running beside another would see its allocations.

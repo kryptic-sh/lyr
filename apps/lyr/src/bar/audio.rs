@@ -3,11 +3,18 @@
 //! asks.
 
 use anyhow::Context as _;
-use crcbl_shell::{Shell, ShellEvent};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+};
 use lyr_core::audio_menu::Tab;
 
 use super::App;
-use crate::audio_menu::{Action, AudioMenu, Outcome};
+use crate::audio_menu::{
+    Action,
+    AudioMenu,
+    Outcome,
+};
 use crate::menu_panel::Place;
 use crate::tooltips::Look;
 
@@ -108,7 +115,10 @@ impl App {
     #[cfg(target_os = "macos")]
     fn audio_act(&self, tab: Tab, id: String, action: Action) {
         use lyr_core::audio_menu::Step;
-        use lyr_sources::audio::macos::{Flow, Which};
+        use lyr_sources::audio::macos::{
+            Flow,
+            Which,
+        };
         let flow = match tab {
             Tab::Output | Tab::Playback => Flow::Output,
             Tab::Input | Tab::Recording => Flow::Input,
@@ -147,7 +157,10 @@ impl App {
     #[cfg(any(target_os = "linux", windows))]
     fn audio_act(&self, tab: Tab, id: String, action: Action) {
         use lyr_core::audio_menu::Step;
-        use lyr_sources::audio::mixer::{Flow, Target};
+        use lyr_sources::audio::mixer::{
+            Flow,
+            Target,
+        };
         let flow = match tab {
             Tab::Playback | Tab::Output => Flow::Output,
             Tab::Recording | Tab::Input => Flow::Input,

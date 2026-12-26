@@ -2,10 +2,17 @@
 //! (`docs/surfaces.md`).
 
 use crcbl_ui::DrawList;
-use crcbl_ui::draw_list::{Border, CornerRadii};
+use crcbl_ui::draw_list::{
+    Border,
+    CornerRadii,
+};
 use crcbl_ui::image::AtlasImage;
 use glam::Vec2;
-use lyr_core::draw::{DrawList as Bar, Item, Picture};
+use lyr_core::draw::{
+    DrawList as Bar,
+    Item,
+    Picture,
+};
 
 use crate::colour::linear;
 use crate::text::Text;
@@ -99,10 +106,17 @@ fn push(list: &mut DrawList, item: &Item, text: &Text, scale: f32, place: &mut P
 
 #[cfg(test)]
 mod tests {
-    use crcbl_ui::draw_list::{ClipRect, DrawCommand};
+    use crcbl_ui::draw_list::{
+        ClipRect,
+        DrawCommand,
+    };
     use crcbl_ui::font::Font;
     use lyr_config::Colour;
-    use lyr_core::draw::{DrawList as Bar, Item, TextStyle};
+    use lyr_core::draw::{
+        DrawList as Bar,
+        Item,
+        TextStyle,
+    };
     use lyr_core::hit::Rect;
 
     use super::translate;

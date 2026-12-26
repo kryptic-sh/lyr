@@ -4,13 +4,33 @@
 use std::collections::HashMap;
 #[cfg(any(target_os = "linux", windows))]
 use std::sync::PoisonError;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use jiff::ZonedDateTime;
-use lyr_config::{Config, Item, Module};
-use lyr_core::battery::{self, Level, Reading};
+use lyr_config::{
+    Config,
+    Item,
+    Module,
+};
+use lyr_core::battery::{
+    self,
+    Level,
+    Reading,
+};
 use lyr_core::clock;
-use lyr_core::draw::{self, Bar, Content, DrawList, Entry, Orientation, Size, Target};
+use lyr_core::draw::{
+    self,
+    Bar,
+    Content,
+    DrawList,
+    Entry,
+    Orientation,
+    Size,
+    Target,
+};
 use lyr_core::hit::Regions;
 use lyr_render::text::Text;
 
@@ -537,11 +557,29 @@ mod snapshots;
 #[cfg(test)]
 mod tests {
     use jiff::ZonedDateTime;
-    use lyr_config::{Item as LayoutItem, Module, Platform, from_sources};
-    use lyr_core::draw::{Content, Entry, Target};
-    use lyr_core::tray::{Item, Status};
+    use lyr_config::{
+        Item as LayoutItem,
+        Module,
+        Platform,
+        from_sources,
+    };
+    use lyr_core::draw::{
+        Content,
+        Entry,
+        Target,
+    };
+    use lyr_core::tray::{
+        Item,
+        Status,
+    };
 
-    use super::{Data, content, entries, tooltip, zone_name};
+    use super::{
+        Data,
+        content,
+        entries,
+        tooltip,
+        zone_name,
+    };
 
     #[test]
     fn the_power_button_is_its_glyph_with_its_tooltip() {
@@ -592,7 +630,11 @@ mod tests {
 
     #[test]
     fn a_crowded_top_bar_shows_these_modules_icon_alone_rather_than_none() {
-        use lyr_core::draw::{Bar, Orientation, build};
+        use lyr_core::draw::{
+            Bar,
+            Orientation,
+            build,
+        };
 
         // Each format shows its icon beside more.
         let config = from_sources(
@@ -866,7 +908,10 @@ mod tests {
 
 #[cfg(test)]
 mod bluetooth_tests {
-    use lyr_core::bluetooth_menu::{Device, Question};
+    use lyr_core::bluetooth_menu::{
+        Device,
+        Question,
+    };
 
     use super::Data;
 

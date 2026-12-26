@@ -2,11 +2,28 @@
 //! (`docs/surfaces.md`).
 
 use crcbl_shell::{
-    CloseReply, LogicalSize, Margins, MonitorId, MonitorInfo, PanelAnchor, PanelDesc,
-    PanelKeyboard, PanelLayer, Reserve, Shell, ShellError, ShellEvent, WindowDesc, WindowId,
+    CloseReply,
+    LogicalSize,
+    Margins,
+    MonitorId,
+    MonitorInfo,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    Reserve,
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
     WindowRole,
 };
-use lyr_config::{Bar, Layer, Position};
+use lyr_config::{
+    Bar,
+    Layer,
+    Position,
+};
 
 /// The layer-shell namespace and app id, which compositor rules match on.
 pub const NAMESPACE: &str = "lyr";

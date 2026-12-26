@@ -4,9 +4,15 @@
 //! It follows waybar 0.15.0's battery module (`src/modules/battery.cpp`) for
 //! the parts the dotfiles use, so the bar reads the same after the switch.
 
-use lyr_config::{Battery as Config, Format};
+use lyr_config::{
+    Battery as Config,
+    Format,
+};
 
-use crate::icon::{compact, ramp};
+use crate::icon::{
+    compact,
+    ramp,
+};
 
 /// What the battery is doing, as the source resolved it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -8,16 +8,46 @@
 //! controls.
 
 #[cfg(target_os = "linux")]
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 #[cfg(target_os = "linux")]
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 
-use crcbl_mixer::{Action, Device, Direction, MixerState, StreamId};
-pub use crcbl_mixer::{Interest, Mixer, MixerError};
-use lyr_core::audio::{Sink, Source};
-use lyr_core::audio_menu::{Kind, Node, Nodes, Setting};
+use crcbl_mixer::{
+    Action,
+    Device,
+    Direction,
+    MixerState,
+    StreamId,
+};
+pub use crcbl_mixer::{
+    Interest,
+    Mixer,
+    MixerError,
+};
+use lyr_core::audio::{
+    Sink,
+    Source,
+};
+use lyr_core::audio_menu::{
+    Kind,
+    Node,
+    Nodes,
+    Setting,
+};
 #[cfg(target_os = "linux")]
-use tokio::sync::{Notify, oneshot, watch};
+use tokio::sync::{
+    Notify,
+    oneshot,
+    watch,
+};
 
 #[cfg(target_os = "linux")]
 use crate::bus::publish;

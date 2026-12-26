@@ -2,11 +2,19 @@ use std::collections::HashMap;
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
-use lyr_core::network::{Reading, State};
+use lyr_core::network::{
+    Reading,
+    State,
+};
 use tokio::sync::watch;
 use zbus::connection::Builder;
 use zbus::object_server::InterfaceRef;
-use zbus::{Connection, Guid, OwnedObjectPath, OwnedVariant};
+use zbus::{
+    Connection,
+    Guid,
+    OwnedObjectPath,
+    OwnedVariant,
+};
 
 use super::NetworkManager;
 

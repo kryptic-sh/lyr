@@ -13,21 +13,49 @@
 //! bar's main thread, whose run loop runs.
 
 use std::cell::RefCell;
-use std::ffi::{c_int, c_uint};
+use std::ffi::{
+    c_int,
+    c_uint,
+};
 use std::ptr::NonNull;
 
 use block2::RcBlock;
 use objc2::rc::Retained;
-use objc2::runtime::{AnyObject, NSObject, NSObjectProtocol, ProtocolObject};
-use objc2::{AnyThread, DefinedClass, define_class, msg_send, sel};
-use objc2_foundation::{NSArray, NSNotification, NSNotificationCenter, NSString};
+use objc2::runtime::{
+    AnyObject,
+    NSObject,
+    NSObjectProtocol,
+    ProtocolObject,
+};
+use objc2::{
+    AnyThread,
+    DefinedClass,
+    define_class,
+    msg_send,
+    sel,
+};
+use objc2_foundation::{
+    NSArray,
+    NSNotification,
+    NSNotificationCenter,
+    NSString,
+};
 use objc2_io_bluetooth::{
-    BluetoothHCIPowerState, IOBluetoothDevice, IOBluetoothHostController,
+    BluetoothHCIPowerState,
+    IOBluetoothDevice,
+    IOBluetoothHostController,
     IOBluetoothHostControllerPoweredOffNotification,
-    IOBluetoothHostControllerPoweredOnNotification, IOBluetoothUserNotification,
+    IOBluetoothHostControllerPoweredOnNotification,
+    IOBluetoothUserNotification,
 };
 
-use super::{Abilities, Adapter, Device, Snapshot, Tracker};
+use super::{
+    Abilities,
+    Adapter,
+    Device,
+    Snapshot,
+    Tracker,
+};
 
 /// The adapter's path, which nothing else names on macOS.
 const DEFAULT_ADAPTER: &str = "default";
@@ -256,7 +284,11 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Tracker, Watch, snapshot};
+    use super::{
+        Tracker,
+        Watch,
+        snapshot,
+    };
 
     #[test]
     fn the_controller_reads_and_a_watch_starts_and_stops() {

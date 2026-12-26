@@ -11,16 +11,34 @@ use std::ptr::NonNull;
 
 use lyr_core::network::Reading;
 use objc2_core_foundation::{
-    CFArray, CFDictionary, CFRetained, CFRunLoopSource, CFString, CFType, kCFRunLoopDefaultMode,
+    CFArray,
+    CFDictionary,
+    CFRetained,
+    CFRunLoopSource,
+    CFString,
+    CFType,
+    kCFRunLoopDefaultMode,
 };
 use objc2_core_wlan::CWWiFiClient;
 use objc2_system_configuration::{
-    SCDynamicStore, SCDynamicStoreContext, kSCCompAnyRegex, kSCDynamicStoreDomainState,
-    kSCDynamicStorePropNetPrimaryInterface, kSCEntNetAirPort, kSCEntNetIPv4, kSCEntNetLink,
-    kSCPropNetIPv4Addresses, kSCPropNetIPv4Router, kSCPropNetIPv4SubnetMasks,
+    SCDynamicStore,
+    SCDynamicStoreContext,
+    kSCCompAnyRegex,
+    kSCDynamicStoreDomainState,
+    kSCDynamicStorePropNetPrimaryInterface,
+    kSCEntNetAirPort,
+    kSCEntNetIPv4,
+    kSCEntNetLink,
+    kSCPropNetIPv4Addresses,
+    kSCPropNetIPv4Router,
+    kSCPropNetIPv4SubnetMasks,
 };
 
-use super::scdynamic::{Primary, Wifi, link};
+use super::scdynamic::{
+    Primary,
+    Wifi,
+    link,
+};
 use crate::macos_runloop::RunLoopThread;
 
 /// A dictionary from the store, keyed by CFStrings.
@@ -245,7 +263,10 @@ fn register(context: *mut OnChange) -> Option<Registration> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, reading};
+    use super::{
+        Watch,
+        reading,
+    };
 
     #[test]
     fn the_network_reads_and_a_watch_starts_and_stops() {

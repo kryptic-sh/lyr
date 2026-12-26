@@ -1,14 +1,37 @@
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::sync::{
+    Arc,
+    Mutex,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_shell::{
-    ButtonState, HeadlessShell, PhysicalPoint, PointerButton, Shell, ShellEvent, WindowId,
+    ButtonState,
+    HeadlessShell,
+    PhysicalPoint,
+    PointerButton,
+    Shell,
+    ShellEvent,
+    WindowId,
 };
-use lyr_config::{Platform, Theme, from_sources};
-use lyr_core::notifications::{Incoming, NORMAL_TIMEOUT, Store};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
+use lyr_core::notifications::{
+    Incoming,
+    NORMAL_TIMEOUT,
+    Store,
+};
 use lyr_core::toast::stack::ANIMATION;
 
-use super::{Clicked, Toasts};
+use super::{
+    Clicked,
+    Toasts,
+};
 use crate::tooltips::Look;
 
 /// Every character is 10 px wide.
@@ -280,7 +303,11 @@ fn a_click_on_an_action_button_asks_for_that_action() {
 
 #[test]
 fn the_close_button_shows_under_the_pointer_and_dismisses() {
-    use lyr_core::toast::{CLOSE_INSET, CLOSE_SIZE, WIDTH};
+    use lyr_core::toast::{
+        CLOSE_INSET,
+        CLOSE_SIZE,
+        WIDTH,
+    };
     let mut setup = setup();
     let start = Instant::now();
     let id = setup.notify("hello", start);

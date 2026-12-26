@@ -7,12 +7,34 @@
 use std::time::Instant;
 
 use crcbl_shell::{
-    LogicalPoint, LogicalRect, LogicalSize, PopupDesc, PopupInput, Shell, ShellCaps, ShellEvent,
-    WindowDesc, WindowId, WindowRole,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    PopupDesc,
+    PopupInput,
+    Shell,
+    ShellCaps,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
-use lyr_config::{Module, Position, Theme};
-use lyr_core::draw::{self, DrawList, Size, Target, TextStyle};
-use lyr_core::hit::{Rect, Regions};
+use lyr_config::{
+    Module,
+    Position,
+    Theme,
+};
+use lyr_core::draw::{
+    self,
+    DrawList,
+    Size,
+    Target,
+    TextStyle,
+};
+use lyr_core::hit::{
+    Rect,
+    Regions,
+};
 use lyr_core::toast::LayOut;
 use lyr_core::tooltip::Tooltip;
 use lyr_render::surface::Surface;

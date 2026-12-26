@@ -1,6 +1,16 @@
-use lyr_config::{Battery, Platform, from_sources};
+use lyr_config::{
+    Battery,
+    Platform,
+    from_sources,
+};
 
-use super::{Level, Reading, Status, TimeTo, view};
+use super::{
+    Level,
+    Reading,
+    Status,
+    TimeTo,
+    view,
+};
 
 /// The battery table the bar ships with: the dotfiles' waybar settings.
 fn defaults() -> Battery {

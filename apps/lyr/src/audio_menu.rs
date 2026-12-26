@@ -10,15 +10,36 @@
 //! Its panel is [`MenuPanel`]'s, recreated when its size changes (a stream
 //! starting).
 
-use crcbl_shell::{Shell, ShellEvent, WindowId};
+use crcbl_shell::{
+    Shell,
+    ShellEvent,
+    WindowId,
+};
 use lyr_config::Position;
-use lyr_core::audio_menu::{self, Nodes, Step, Tab, Target, level_at};
+use lyr_core::audio_menu::{
+    self,
+    Nodes,
+    Step,
+    Tab,
+    Target,
+    level_at,
+};
 use lyr_core::list_menu::Row;
 use lyr_render::text::Text;
 
-use crate::keys::{self, Key};
-use crate::list_popup::{self, ListPopup};
-use crate::menu_panel::{Event, MenuPanel, Place};
+use crate::keys::{
+    self,
+    Key,
+};
+use crate::list_popup::{
+    self,
+    ListPopup,
+};
+use crate::menu_panel::{
+    Event,
+    MenuPanel,
+    Place,
+};
 use crate::tooltips::Look;
 
 /// The open menu.

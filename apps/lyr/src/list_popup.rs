@@ -6,19 +6,41 @@
 //! click outside it closes it (both reported by crcbl as a close request).
 
 use crcbl_shell::{
-    CloseReply, LogicalPoint, LogicalRect, LogicalSize, PopupDesc, PopupInput, Shell, ShellCaps,
-    ShellEvent, WindowDesc, WindowId, WindowRole,
+    CloseReply,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    PopupDesc,
+    PopupInput,
+    Shell,
+    ShellCaps,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
 use lyr_config::Position;
-use lyr_core::draw::{DrawList, Size};
-use lyr_core::hit::{Rect, Regions};
-use lyr_core::list_menu::{Menu, Row};
+use lyr_core::draw::{
+    DrawList,
+    Size,
+};
+use lyr_core::hit::{
+    Rect,
+    Regions,
+};
+use lyr_core::list_menu::{
+    Menu,
+    Row,
+};
 use lyr_render::surface::Surface;
 use lyr_render::text::Text;
 use lyr_shell::bars::NAMESPACE;
 
 use crate::input::Pointer;
-use crate::keys::{self, Key};
+use crate::keys::{
+    self,
+    Key,
+};
 use crate::tooltips::Look;
 
 /// An open list menu, whose rows stand for `T`s.

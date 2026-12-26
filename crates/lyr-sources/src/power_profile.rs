@@ -52,7 +52,10 @@ impl Profiles {
 
 #[cfg(test)]
 mod tests {
-    use super::{Entry, Profiles};
+    use super::{
+        Entry,
+        Profiles,
+    };
 
     fn entries() -> Vec<Entry> {
         [

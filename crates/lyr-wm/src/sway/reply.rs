@@ -7,7 +7,11 @@
 use serde::Deserialize;
 
 use crate::app::is_app;
-use crate::{State, Workspace, WorkspaceId};
+use crate::{
+    State,
+    Workspace,
+    WorkspaceId,
+};
 
 /// One entry of the `GET_WORKSPACES` reply.
 #[derive(Deserialize)]
@@ -165,7 +169,11 @@ pub fn window_event_moves_focus(event: &str) -> serde_json::Result<bool> {
 
 #[cfg(test)]
 mod tests {
-    use super::{app_window, state, window_event_moves_focus};
+    use super::{
+        app_window,
+        state,
+        window_event_moves_focus,
+    };
     use crate::Workspace;
 
     /// Two outputs, as `GET_WORKSPACES` lists them: by output, numbered

@@ -1,9 +1,19 @@
-use jiff::civil::{Date, Weekday};
-use lyr_config::{Platform, Theme, from_sources};
+use jiff::civil::{
+    Date,
+    Weekday,
+};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 
 use super::draw;
 use crate::calendar::Mode;
-use crate::draw::{Item, TextStyle};
+use crate::draw::{
+    Item,
+    TextStyle,
+};
 use crate::hit::Rect;
 
 fn theme() -> Theme {

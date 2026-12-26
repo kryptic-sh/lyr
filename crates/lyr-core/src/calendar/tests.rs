@@ -1,6 +1,16 @@
-use jiff::civil::{Date, Weekday};
+use jiff::civil::{
+    Date,
+    Weekday,
+};
 
-use super::{Mode, Week, month, shift, week_number, weekdays};
+use super::{
+    Mode,
+    Week,
+    month,
+    shift,
+    week_number,
+    weekdays,
+};
 
 fn date(year: i16, month: i8, day: i8) -> Date {
     Date::new(year, month, day).expect("a date")
@@ -90,8 +100,13 @@ fn week_numbers_match_strftime() {
 #[test]
 fn the_header_starts_on_the_first_weekday() {
     use Weekday::{
-        Friday as Fri, Monday as Mon, Saturday as Sat, Sunday as Sun, Thursday as Thu,
-        Tuesday as Tue, Wednesday as Wed,
+        Friday as Fri,
+        Monday as Mon,
+        Saturday as Sat,
+        Sunday as Sun,
+        Thursday as Thu,
+        Tuesday as Tue,
+        Wednesday as Wed,
     };
     assert_eq!(weekdays(Sun), [Sun, Mon, Tue, Wed, Thu, Fri, Sat]);
     assert_eq!(weekdays(Mon), [Mon, Tue, Wed, Thu, Fri, Sat, Sun]);

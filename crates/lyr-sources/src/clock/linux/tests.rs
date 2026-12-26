@@ -3,8 +3,14 @@ use std::time::Duration;
 
 use tokio::sync::watch;
 use zbus::connection::Builder;
-use zbus::object_server::{InterfaceRef, SignalEmitter};
-use zbus::{Connection, Guid};
+use zbus::object_server::{
+    InterfaceRef,
+    SignalEmitter,
+};
+use zbus::{
+    Connection,
+    Guid,
+};
 
 use super::TimeDate;
 

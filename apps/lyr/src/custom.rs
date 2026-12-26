@@ -9,16 +9,37 @@
 //! goes, on a reload ([`Runner::restart`]), and when the bar quits (the
 //! runner is dropped).
 
-use std::io::{self, BufRead as _, BufReader, Read as _};
+use std::io::{
+    self,
+    BufRead as _,
+    BufReader,
+    Read as _,
+};
 use std::process::ExitStatus;
-use std::sync::{Arc, Mutex, PoisonError, mpsc};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+    mpsc,
+};
 use std::time::Duration;
 
 use crcbl_shell::ShellWaker;
-use lyr_config::{Config, Module, ReturnType, Runs};
-use lyr_core::custom::{Output, parse};
+use lyr_config::{
+    Config,
+    Module,
+    ReturnType,
+    Runs,
+};
+use lyr_core::custom::{
+    Output,
+    parse,
+};
 
-use crate::exec::{self, Tree};
+use crate::exec::{
+    self,
+    Tree,
+};
 
 /// One script's new output for the bar on `output`: `None` leaves the
 /// module out.

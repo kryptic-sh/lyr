@@ -14,24 +14,58 @@ use std::io;
 use std::mem::size_of;
 use std::ptr::NonNull;
 
-use lyr_core::audio::{Sink, Source};
-use lyr_core::audio_menu::{Node, Nodes};
-use objc2_core_audio::{
-    AudioObjectAddPropertyListener, AudioObjectGetPropertyData, AudioObjectGetPropertyDataSize,
-    AudioObjectHasProperty, AudioObjectID, AudioObjectPropertyAddress, AudioObjectPropertyElement,
-    AudioObjectPropertyScope, AudioObjectPropertySelector, AudioObjectRemovePropertyListener,
-    AudioObjectSetPropertyData, kAudioDevicePropertyDeviceUID, kAudioDevicePropertyMute,
-    kAudioDevicePropertyStreams, kAudioDevicePropertyTransportType,
-    kAudioDevicePropertyVolumeScalar, kAudioHardwarePropertyDefaultInputDevice,
-    kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDevices,
-    kAudioObjectPropertyElementMain, kAudioObjectPropertyElementWildcard, kAudioObjectPropertyName,
-    kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyScopeInput,
-    kAudioObjectPropertyScopeOutput, kAudioObjectSystemObject, kAudioObjectUnknown,
+use lyr_core::audio::{
+    Sink,
+    Source,
 };
-use objc2_core_foundation::{CFRetained, CFString};
+use lyr_core::audio_menu::{
+    Node,
+    Nodes,
+};
+use objc2_core_audio::{
+    AudioObjectAddPropertyListener,
+    AudioObjectGetPropertyData,
+    AudioObjectGetPropertyDataSize,
+    AudioObjectHasProperty,
+    AudioObjectID,
+    AudioObjectPropertyAddress,
+    AudioObjectPropertyElement,
+    AudioObjectPropertyScope,
+    AudioObjectPropertySelector,
+    AudioObjectRemovePropertyListener,
+    AudioObjectSetPropertyData,
+    kAudioDevicePropertyDeviceUID,
+    kAudioDevicePropertyMute,
+    kAudioDevicePropertyStreams,
+    kAudioDevicePropertyTransportType,
+    kAudioDevicePropertyVolumeScalar,
+    kAudioHardwarePropertyDefaultInputDevice,
+    kAudioHardwarePropertyDefaultOutputDevice,
+    kAudioHardwarePropertyDevices,
+    kAudioObjectPropertyElementMain,
+    kAudioObjectPropertyElementWildcard,
+    kAudioObjectPropertyName,
+    kAudioObjectPropertyScopeGlobal,
+    kAudioObjectPropertyScopeInput,
+    kAudioObjectPropertyScopeOutput,
+    kAudioObjectSystemObject,
+    kAudioObjectUnknown,
+};
+use objc2_core_foundation::{
+    CFRetained,
+    CFString,
+};
 
-use super::coreaudio::{bluetooth, mean, port};
-use super::level::{percent, scalar, stepped};
+use super::coreaudio::{
+    bluetooth,
+    mean,
+    port,
+};
+use super::level::{
+    percent,
+    scalar,
+    stepped,
+};
 
 /// Which way sound goes through a default device.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -628,7 +662,11 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, sink, source};
+    use super::{
+        Watch,
+        sink,
+        source,
+    };
 
     #[test]
     fn the_defaults_read_and_a_watch_starts_and_stops() {

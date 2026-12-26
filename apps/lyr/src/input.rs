@@ -1,11 +1,24 @@
 //! Pointer input on a bar: where the pointer is, what a click or a wheel step
 //! lands on, and carrying out the action it asks for.
 
-use crcbl_shell::{ButtonState, PointerButton, ScrollDelta, ShellEvent};
-use lyr_config::{Builtin, Config, Module};
+use crcbl_shell::{
+    ButtonState,
+    PointerButton,
+    ScrollDelta,
+    ShellEvent,
+};
+use lyr_config::{
+    Builtin,
+    Config,
+    Module,
+};
 use lyr_core::draw::Target;
 use lyr_core::hit::Regions;
-use lyr_core::pointer::{self, Action, Press};
+use lyr_core::pointer::{
+    self,
+    Action,
+    Press,
+};
 
 use crate::exec;
 use crate::modules::Data;
@@ -146,7 +159,10 @@ pub fn act(
         Action::Builtin(
             builtin @ (lyr_config::Builtin::CycleProfile | lyr_config::Builtin::CycleProfileBack),
         ) => {
-            use lyr_core::power_profile::{Direction, cycle};
+            use lyr_core::power_profile::{
+                Direction,
+                cycle,
+            };
             let profiles = data.power_profile.as_ref()?;
             let direction = if builtin == lyr_config::Builtin::CycleProfile {
                 Direction::Next
@@ -183,12 +199,18 @@ pub fn act(
             let step = i32::try_from(step).unwrap_or(i32::MAX);
             #[cfg(target_os = "macos")]
             let default = {
-                use lyr_sources::audio::macos::{Flow, Which};
+                use lyr_sources::audio::macos::{
+                    Flow,
+                    Which,
+                };
                 |input| Which::Default(if input { Flow::Input } else { Flow::Output })
             };
             #[cfg(any(target_os = "linux", windows))]
             let default = {
-                use lyr_sources::audio::mixer::{Flow, Target};
+                use lyr_sources::audio::mixer::{
+                    Flow,
+                    Target,
+                };
                 |input| Target::Default(if input { Flow::Input } else { Flow::Output })
             };
             let which = default(input);
@@ -258,7 +280,10 @@ mod tests {
     use crcbl_shell::ScrollDelta;
     use lyr_core::pointer::Press;
 
-    use super::{PIXELS_PER_STEP, Pointer};
+    use super::{
+        PIXELS_PER_STEP,
+        Pointer,
+    };
 
     #[test]
     fn a_detent_is_one_step_and_its_sign_is_the_direction() {

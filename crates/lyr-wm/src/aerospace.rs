@@ -13,7 +13,11 @@
 
 use serde::Deserialize;
 
-use crate::{State, Workspace, WorkspaceId};
+use crate::{
+    State,
+    Workspace,
+    WorkspaceId,
+};
 
 /// The command lyr runs.
 pub const PROGRAM: &str = "aerospace";
@@ -108,15 +112,31 @@ pub fn focus_args(workspace: &Workspace) -> [&str; 3] {
 }
 
 #[cfg(target_os = "macos")]
-pub use run::{Error, focus, read};
+pub use run::{
+    Error,
+    focus,
+    read,
+};
 
 #[cfg(target_os = "macos")]
 mod run {
     use std::io;
-    use std::process::{Command, Output};
+    use std::process::{
+        Command,
+        Output,
+    };
 
-    use super::{FOCUSED_WINDOW, LIST_WORKSPACES, PROGRAM, focus_args, state};
-    use crate::{State, Workspace};
+    use super::{
+        FOCUSED_WINDOW,
+        LIST_WORKSPACES,
+        PROGRAM,
+        focus_args,
+        state,
+    };
+    use crate::{
+        State,
+        Workspace,
+    };
 
     /// What went wrong running AeroSpace's command.
     #[derive(Debug, thiserror::Error)]
@@ -184,7 +204,10 @@ mod run {
 
 #[cfg(test)]
 mod tests {
-    use super::{focus_args, state};
+    use super::{
+        focus_args,
+        state,
+    };
     use crate::Workspace;
 
     /// Two monitors, workspace 2 focused, as `list-workspaces --all --json`

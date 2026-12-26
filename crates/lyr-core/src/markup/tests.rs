@@ -1,4 +1,13 @@
-use super::{Span, Style, escape, links, openable, parse, plain, text_of};
+use super::{
+    Span,
+    Style,
+    escape,
+    links,
+    openable,
+    parse,
+    plain,
+    text_of,
+};
 
 const BOLD: Style = Style {
     bold: true,

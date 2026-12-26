@@ -1,10 +1,28 @@
 use crcbl_shell::{
-    HeadlessShell, LogicalSize, MonitorId, MonitorInfo, PanelAnchor, PanelLayer, PhysicalRect,
-    Reserve, Shell, ShellError, ShellEvent, WindowId, WindowRole,
+    HeadlessShell,
+    LogicalSize,
+    MonitorId,
+    MonitorInfo,
+    PanelAnchor,
+    PanelLayer,
+    PhysicalRect,
+    Reserve,
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowId,
+    WindowRole,
 };
-use lyr_config::{Bar, Layer, Position};
+use lyr_config::{
+    Bar,
+    Layer,
+    Position,
+};
 
-use super::{Bars, window_desc};
+use super::{
+    Bars,
+    window_desc,
+};
 
 fn bar(output: &[&str]) -> Bar {
     Bar {

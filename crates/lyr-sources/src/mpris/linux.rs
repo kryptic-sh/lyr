@@ -3,9 +3,16 @@
 //! `/org/mpris/MediaPlayer2`, re-read when a player comes or goes
 //! (`NameOwnerChanged`) or changes (`PropertiesChanged`). Nothing is polled.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 
 use futures_util::StreamExt;
 use futures_util::stream;
@@ -13,15 +20,29 @@ use tokio::sync::watch;
 use zbus::fdo::DBusProxy;
 use zbus::message::Type;
 use zbus::proxy::CacheProperties;
-use zbus::{Connection, MatchRule, MessageStream, OwnedVariant};
+use zbus::{
+    Connection,
+    MatchRule,
+    MessageStream,
+    OwnedVariant,
+};
 
 use crcbl_image::theme::FileVersion;
 use lyr_core::draw::Picture;
-use lyr_core::media::{self, Artwork, Control, Player, Status};
+use lyr_core::media::{
+    self,
+    Artwork,
+    Control,
+    Player,
+    Status,
+};
 
 use crate::bus::Follow;
 use crate::desktop_entry;
-use crate::icons::{self, Icons};
+use crate::icons::{
+    self,
+    Icons,
+};
 
 /// The bus names MPRIS players take.
 pub const PREFIX: &str = "org.mpris.MediaPlayer2.";

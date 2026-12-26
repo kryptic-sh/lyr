@@ -18,7 +18,11 @@ mod ipc;
 mod tracker;
 
 #[cfg(unix)]
-pub use ipc::{Error, Events, Niri};
+pub use ipc::{
+    Error,
+    Events,
+    Niri,
+};
 #[cfg(unix)]
 pub use tracker::Tracker;
 
@@ -54,7 +58,10 @@ pub fn focus_request(workspace: &Workspace) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{focus_request, focus_window_request};
+    use super::{
+        focus_request,
+        focus_window_request,
+    };
     use crate::Workspace;
 
     #[test]

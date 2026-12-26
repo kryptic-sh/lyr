@@ -6,15 +6,37 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use serde::Deserialize;
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{
+    AsyncReadExt,
+    AsyncWriteExt,
+};
 use tokio::net::UnixStream;
 
 use super::{
-    EXIT_COMMAND, GET_TREE, GET_WORKSPACES, HEADER_LENGTH, Header, OUTPUT_EVENT, RUN_COMMAND,
-    SHUTDOWN_EVENT, SUBSCRIBE, SUBSCRIPTION, Unquotable, WINDOW_EVENT, WORKSPACE_EVENT, app_window,
-    focus_command, focus_window_command, frame, state, window_event_moves_focus,
+    EXIT_COMMAND,
+    GET_TREE,
+    GET_WORKSPACES,
+    HEADER_LENGTH,
+    Header,
+    OUTPUT_EVENT,
+    RUN_COMMAND,
+    SHUTDOWN_EVENT,
+    SUBSCRIBE,
+    SUBSCRIPTION,
+    Unquotable,
+    WINDOW_EVENT,
+    WORKSPACE_EVENT,
+    app_window,
+    focus_command,
+    focus_window_command,
+    frame,
+    state,
+    window_event_moves_focus,
 };
-use crate::{State, Workspace};
+use crate::{
+    State,
+    Workspace,
+};
 
 /// How long a request may take before lyr gives up on it, as for Hyprland.
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(5);
@@ -349,18 +371,43 @@ impl Events {
 mod tests {
     use std::path::Path;
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
     use std::time::Duration;
 
-    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-    use tokio::net::{UnixListener, UnixStream};
+    use tokio::io::{
+        AsyncReadExt,
+        AsyncWriteExt,
+    };
+    use tokio::net::{
+        UnixListener,
+        UnixStream,
+    };
 
     use super::super::{
-        GET_TREE, GET_WORKSPACES, HEADER_LENGTH, Header, RUN_COMMAND, SHUTDOWN_EVENT, SUBSCRIBE,
-        Unquotable, WINDOW_EVENT, WORKSPACE_EVENT, frame,
+        GET_TREE,
+        GET_WORKSPACES,
+        HEADER_LENGTH,
+        Header,
+        RUN_COMMAND,
+        SHUTDOWN_EVENT,
+        SUBSCRIBE,
+        Unquotable,
+        WINDOW_EVENT,
+        WORKSPACE_EVENT,
+        frame,
     };
-    use super::{Error, Events, Sway};
-    use crate::{State, Workspace};
+    use super::{
+        Error,
+        Events,
+        Sway,
+    };
+    use crate::{
+        State,
+        Workspace,
+    };
 
     /// Workspace 1 focused, before any event.
     const BEFORE: &str = r#"[

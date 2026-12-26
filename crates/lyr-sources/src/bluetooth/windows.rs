@@ -18,23 +18,68 @@
 //! fails when they no longer match the filter.
 
 use std::io;
-use std::sync::{Arc, Mutex, PoisonError};
-
-use lyr_core::bluetooth_menu::{Question, Reply};
-use windows_collections::{IIterable, IVectorView};
-use windows_core::{EventRevoker, HRESULT, HSTRING, IInspectable, Interface, Ref};
-use windows_sys::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
-
-use bindings::{
-    BluetoothAdapter, BluetoothDevice, BluetoothLEDevice, DeviceInformation, DeviceInformationKind,
-    DeviceInformationPairing, DeviceInformationUpdate, DevicePairingKinds,
-    DevicePairingRequestedEventArgs, DevicePairingResultStatus, DeviceUnpairingResultStatus,
-    DeviceWatcher, IDeviceInformation2, IDeviceInformationPairing2, IReference, Radio as WinRadio,
-    RadioAccessStatus, RadioState,
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
 };
 
-use super::win32::{Endpoint, Kind, Radio, accept, adapter as shaped, devices, question};
-use super::{Adapter, Snapshot, Tracker};
+use lyr_core::bluetooth_menu::{
+    Question,
+    Reply,
+};
+use windows_collections::{
+    IIterable,
+    IVectorView,
+};
+use windows_core::{
+    EventRevoker,
+    HRESULT,
+    HSTRING,
+    IInspectable,
+    Interface,
+    Ref,
+};
+use windows_sys::Win32::System::Com::{
+    COINIT_MULTITHREADED,
+    CoInitializeEx,
+};
+
+use bindings::{
+    BluetoothAdapter,
+    BluetoothDevice,
+    BluetoothLEDevice,
+    DeviceInformation,
+    DeviceInformationKind,
+    DeviceInformationPairing,
+    DeviceInformationUpdate,
+    DevicePairingKinds,
+    DevicePairingRequestedEventArgs,
+    DevicePairingResultStatus,
+    DeviceUnpairingResultStatus,
+    DeviceWatcher,
+    IDeviceInformation2,
+    IDeviceInformationPairing2,
+    IReference,
+    Radio as WinRadio,
+    RadioAccessStatus,
+    RadioState,
+};
+
+use super::win32::{
+    Endpoint,
+    Kind,
+    Radio,
+    accept,
+    adapter as shaped,
+    devices,
+    question,
+};
+use super::{
+    Adapter,
+    Snapshot,
+    Tracker,
+};
 
 /// Generated, with WinRT's names, and left as windows-bindgen wrote it so
 /// the staleness test can compare it byte for byte. Its classes deref to
@@ -512,7 +557,13 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Scan, Tracker, Watch, init, snapshot};
+    use super::{
+        Scan,
+        Tracker,
+        Watch,
+        init,
+        snapshot,
+    };
 
     #[test]
     fn this_machine_s_bluetooth_reads_and_a_watch_starts() {

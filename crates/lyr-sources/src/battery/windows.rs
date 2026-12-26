@@ -8,13 +8,20 @@ use std::io;
 use std::mem::ManuallyDrop;
 use std::ptr;
 
-use windows_sys::Win32::Foundation::{ERROR_SUCCESS, HANDLE};
+use windows_sys::Win32::Foundation::{
+    ERROR_SUCCESS,
+    HANDLE,
+};
 use windows_sys::Win32::System::Power::{
-    DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS, GetSystemPowerStatus, PowerSettingRegisterNotification,
-    PowerSettingUnregisterNotification, SYSTEM_POWER_STATUS,
+    DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS,
+    GetSystemPowerStatus,
+    PowerSettingRegisterNotification,
+    PowerSettingUnregisterNotification,
+    SYSTEM_POWER_STATUS,
 };
 use windows_sys::Win32::System::SystemServices::{
-    GUID_ACDC_POWER_SOURCE, GUID_BATTERY_PERCENTAGE_REMAINING,
+    GUID_ACDC_POWER_SOURCE,
+    GUID_BATTERY_PERCENTAGE_REMAINING,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::DEVICE_NOTIFY_CALLBACK;
 use windows_sys::core::GUID;
@@ -146,7 +153,10 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, status};
+    use super::{
+        Watch,
+        status,
+    };
 
     #[test]
     fn the_status_reads_and_a_watch_registers_both_settings() {

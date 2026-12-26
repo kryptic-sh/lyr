@@ -11,14 +11,31 @@ pub mod agent;
 
 use futures_util::stream::select;
 use tokio::sync::watch;
-use zbus::fdo::{ManagedObjects, ObjectManagerProxy};
+use zbus::fdo::{
+    ManagedObjects,
+    ObjectManagerProxy,
+};
 use zbus::message::Type;
 use zbus::proxy::CacheProperties;
-use zbus::{Connection, MatchRule, MessageStream, ObjectPath, OwnedVariant};
+use zbus::{
+    Connection,
+    MatchRule,
+    MessageStream,
+    ObjectPath,
+    OwnedVariant,
+};
 
 use crate::bus::Follow;
 
-use super::{Abilities, Adapter, Device, DeviceAction, Snapshot, Switch, Tracker};
+use super::{
+    Abilities,
+    Adapter,
+    Device,
+    DeviceAction,
+    Snapshot,
+    Switch,
+    Tracker,
+};
 
 /// BlueZ's service name.
 const SERVICE: &str = "org.bluez";

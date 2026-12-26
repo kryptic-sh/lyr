@@ -41,10 +41,19 @@ fn render(state: &str, config: &Config) -> String {
 mod tests {
     use std::time::Instant;
 
-    use lyr_config::{Platform, from_sources};
+    use lyr_config::{
+        Platform,
+        from_sources,
+    };
 
-    use super::{stateless, view};
-    use crate::notifications::{Incoming, Store};
+    use super::{
+        stateless,
+        view,
+    };
+    use crate::notifications::{
+        Incoming,
+        Store,
+    };
 
     fn incoming(transient: bool) -> Incoming {
         Incoming {

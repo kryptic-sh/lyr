@@ -15,11 +15,27 @@ use std::thread::JoinHandle;
 
 use windows_sys::Win32::Foundation::HWND;
 use windows_sys::Win32::System::Threading::GetCurrentThreadId;
-use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
+use windows_sys::Win32::UI::Accessibility::{
+    HWINEVENTHOOK,
+    SetWinEventHook,
+    UnhookWinEvent,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CHILDID_SELF, DispatchMessageW, EVENT_OBJECT_NAMECHANGE, EVENT_SYSTEM_FOREGROUND,
-    GetForegroundWindow, GetMessageW, GetWindowTextW, GetWindowThreadProcessId, MSG, OBJID_WINDOW,
-    PM_NOREMOVE, PeekMessageW, PostThreadMessageW, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+    CHILDID_SELF,
+    DispatchMessageW,
+    EVENT_OBJECT_NAMECHANGE,
+    EVENT_SYSTEM_FOREGROUND,
+    GetForegroundWindow,
+    GetMessageW,
+    GetWindowTextW,
+    GetWindowThreadProcessId,
+    MSG,
+    OBJID_WINDOW,
+    PM_NOREMOVE,
+    PeekMessageW,
+    PostThreadMessageW,
+    WINEVENT_OUTOFCONTEXT,
+    WINEVENT_SKIPOWNPROCESS,
     WM_QUIT,
 };
 
@@ -170,7 +186,10 @@ impl Drop for Watch {
 
 #[cfg(test)]
 mod tests {
-    use super::{Watch, read};
+    use super::{
+        Watch,
+        read,
+    };
 
     #[test]
     fn the_foreground_window_reads_and_a_watch_starts_and_stops() {

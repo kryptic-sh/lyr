@@ -3,13 +3,25 @@
 //! holds a copy ([`lyr_core::notifications::Mirror`]) rather than what it
 //! was sent.
 
-use std::time::{Instant, SystemTime};
+use std::time::{
+    Instant,
+    SystemTime,
+};
 
-use crcbl_notify::{Notification, NotificationId};
+use crcbl_notify::{
+    Notification,
+    NotificationId,
+};
 use lyr_core::markup;
-use lyr_core::notifications::{Expiry, Incoming};
+use lyr_core::notifications::{
+    Expiry,
+    Incoming,
+};
 
-pub use crcbl_notify::{NotificationError, Notifications};
+pub use crcbl_notify::{
+    NotificationError,
+    Notifications,
+};
 
 /// `notification` as the store holds it, under its id, with the moment it
 /// arrived on lyr's clock, given that `now` is the same moment on both
@@ -80,9 +92,16 @@ fn received(arrived: SystemTime, (instant, system): (Instant, SystemTime)) -> In
 
 #[cfg(test)]
 mod tests {
-    use std::time::{Duration, Instant, SystemTime};
+    use std::time::{
+        Duration,
+        Instant,
+        SystemTime,
+    };
 
-    use super::{received, sender_names};
+    use super::{
+        received,
+        sender_names,
+    };
 
     #[test]
     fn a_sender_is_named_by_its_id_its_program_or_package_and_its_name() {

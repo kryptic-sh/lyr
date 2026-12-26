@@ -1,6 +1,10 @@
 use lyr_config::Platform;
 
-use super::{Entry, entries, rows};
+use super::{
+    Entry,
+    entries,
+    rows,
+};
 
 #[test]
 fn the_entries_are_menu_power_s_in_its_order() {

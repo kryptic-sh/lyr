@@ -1,18 +1,36 @@
 use std::time::Instant;
 
 use crcbl_shell::{
-    ButtonState, HeadlessShell, KeyCode, PhysicalPoint, PointerButton, ScrollDelta, Shell,
+    ButtonState,
+    HeadlessShell,
+    KeyCode,
+    PhysicalPoint,
+    PointerButton,
+    ScrollDelta,
+    Shell,
     ShellEvent,
 };
 use jiff::civil::Date;
-use lyr_config::{Platform, Theme, from_sources};
+use lyr_config::{
+    Platform,
+    Theme,
+    from_sources,
+};
 use lyr_core::calendar::Mode;
 use lyr_core::centre::Target;
 use lyr_core::notifications::Store;
 use lyr_core::pointer::Press;
 
-use super::{CENTRE_WIDTH, ClockPanel, Contents, Outcome};
-use crate::menu_panel::{GAP, Place};
+use super::{
+    CENTRE_WIDTH,
+    ClockPanel,
+    Contents,
+    Outcome,
+};
+use crate::menu_panel::{
+    GAP,
+    Place,
+};
 use crate::tooltips::Look;
 
 /// Every character is 10 px wide.

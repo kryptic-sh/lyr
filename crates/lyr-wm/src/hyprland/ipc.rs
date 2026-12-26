@@ -2,15 +2,32 @@
 
 use std::ffi::OsString;
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader, Lines};
+use tokio::io::{
+    AsyncBufReadExt,
+    AsyncReadExt,
+    AsyncWriteExt,
+    BufReader,
+    Lines,
+};
 use tokio::net::UnixStream;
 
 use super::{
-    Dialect, Event, ParseError, Tracker, Workspace, exit_request, focus_request,
-    focus_window_request, parse_line, snapshot,
+    Dialect,
+    Event,
+    ParseError,
+    Tracker,
+    Workspace,
+    exit_request,
+    focus_request,
+    focus_window_request,
+    parse_line,
+    snapshot,
 };
 
 /// How long a request may take before lyr gives up on it. `hyprctl` uses
@@ -254,11 +271,21 @@ mod tests {
     use std::path::Path;
     use std::time::Duration;
 
-    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::io::{
+        AsyncReadExt,
+        AsyncWriteExt,
+    };
     use tokio::net::UnixListener;
 
-    use super::{Error, Hyprland, socket_dir};
-    use crate::hyprland::{Dialect, Event};
+    use super::{
+        Error,
+        Hyprland,
+        socket_dir,
+    };
+    use crate::hyprland::{
+        Dialect,
+        Event,
+    };
 
     fn vars<'a>(pairs: &'a [(&'a str, &'a Path)]) -> impl Fn(&str) -> Option<OsString> + 'a {
         move |name| {
