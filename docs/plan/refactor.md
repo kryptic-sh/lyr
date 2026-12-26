@@ -298,8 +298,8 @@ add `Breaking` entries.
 
 ## Checks
 
-- Per slice: `cargo fmt --all -- --check`, clippy and `cargo nextest run` for
-  the crates touched. For Windows and macOS code, clippy with
+- Per slice: `cargo fmtv --check`, clippy and `cargo nextest run` for the crates
+  touched. For Windows and macOS code, clippy with
   `--target x86_64-pc-windows-gnu` or `aarch64-apple-darwin` where installed.
 - Before a push: the list under "This project" in `AGENTS.md`.
 - For a **[CI]** slice: a CI run on its branch, by pull request or by hand,

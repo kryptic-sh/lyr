@@ -8,7 +8,7 @@
 
 <!-- How was this verified? -->
 
-- [ ] `cargo fmt`
+- [ ] `cargo fmtv`
 - [ ] `cargo clippy --all-targets --all-features --workspace -- -D warnings`
 - [ ] `cargo test --workspace --all-features`
 - [ ] Public API change documented in `CHANGELOG.md`

@@ -27,7 +27,7 @@ the body.
 ## Development
 
 ```sh
-cargo fmt --all
+cargo fmtv
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
