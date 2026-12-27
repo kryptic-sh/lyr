@@ -8,6 +8,14 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Security
+
+- Another local program could cut a part of lyr off from D-Bus with one message,
+  on systems whose bus passes on header fields it doesn't know (dbus-broker
+  does): the tray, notifications, media controls, network, Bluetooth or battery,
+  for example, then stopped working until lyr was restarted. `zbus` is updated
+  to 6.9.0, which ignores such fields (RUSTSEC-2026-0724).
+
 ## [0.8.0] - 2026-12-23
 
 ### Added
