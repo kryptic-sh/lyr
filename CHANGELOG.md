@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-28
+
 ### Security
 
 - Another local program could cut a part of lyr off from D-Bus with one message,
@@ -704,7 +706,8 @@ and this project adheres to
   tables. An invalid config is an error naming the key, such as
   ``theme.border: `teal` is not a colour``.
 
-[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/kryptic-sh/lyr/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/kryptic-sh/lyr/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/kryptic-sh/lyr/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/kryptic-sh/lyr/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/kryptic-sh/lyr/compare/v0.6.0...v0.7.0

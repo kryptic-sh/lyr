@@ -948,7 +948,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lyr-bin"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -974,7 +974,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-config"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "hjkl-config",
  "jiff",
@@ -986,7 +986,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-core"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "jiff",
  "lyr-config",
@@ -995,7 +995,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-render"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "crcbl-app",
  "crcbl-font",
@@ -1012,7 +1012,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-shell"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "crcbl-shell",
  "lyr-config",
@@ -1020,7 +1020,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-sources"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "block2",
  "crcbl-image",
@@ -1049,7 +1049,7 @@ dependencies = [
 
 [[package]]
 name = "lyr-wm"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "serde",
  "serde_json",
