@@ -69,4 +69,5 @@ deletes its file and its line.
 - [Scope pull-request CI to what changed](ci-scope-by-changed-files.md)
 - [Release paths nobody has run](release-paths-not-run.md)
 - [lyr has no page on kryptic-sh.github.io](site-entry.md)
+- [Move to crcbl 0.23 and hjkl 0.49](crcbl-hjkl-majors.md)
 - [Major updates waiting in the Windows crates](windows-crate-majors.md)
