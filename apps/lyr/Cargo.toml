@@ -36,7 +36,7 @@ anyhow = { version = "1.0.105" }
 clap = { version = "4.6.10", features = ["derive"] }
 clap_complete = "4.6.12"
 clap_mangen = "0.3.4"
-crcbl-shell = "=0.22.0"
+crcbl-shell = "=0.23.0"
 hjkl-xdg = "0.46.0"
 interprocess = "2.4.10"
 jiff = "1.0.3"

@@ -10,7 +10,7 @@ authors.workspace = true
 readme.workspace = true
 
 [dependencies]
-crcbl-shell = "=0.22.0"
+crcbl-shell = "=0.23.0"
 lyr-config.workspace = true
 
 [lints]
